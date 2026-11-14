@@ -7,7 +7,7 @@ Das ganze Spiel steckt in `index.html` – kein Build, kein Server nötig.
 
 - **Handy/Tablet:** Finger ziehen = fliegen, EMP-Knopf = Bombe
 - **PC:** Pfeile/WASD oder Maus = fliegen, Leertaste/Rechtsklick = EMP, P = Pause, M = Ton
-- **Gamepad:** Stick = fliegen, A = EMP
+- **Gamepad:** Stick/Steuerkreuz = fliegen, ✕/○/□ (A/B/X) = EMP, ✕ (A) = bestätigen, Options/Start = Pause; Vibration, wo der Browser sie unterstützt
 
 Das Schiff feuert automatisch.
 

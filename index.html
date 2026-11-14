@@ -81,13 +81,13 @@ function initAudio(){
   }catch(e){AC=null;}
 }
 function tone(f,d,type,vol,f2,delay){
-  if(!AC||save.mute)return;
+  if(!AC||save.mute||AC.state!=='running')return; // steht der Kontext noch (Start per Gamepad ohne Tippen), nichts vormerken
   try{var t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);
   if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+0.02);}catch(e){}
 }
 function noise(d,vol,freq){
-  if(!AC||save.mute)return;
+  if(!AC||save.mute||AC.state!=='running')return;
   try{var t=AC.currentTime,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=nbuf;f.type='lowpass';
   f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(80,t+d);
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d+0.02);}catch(e){}
@@ -101,6 +101,19 @@ var sfx={
   warn:function(){for(var i=0;i<3;i++)tone(440,0.22,'square',0.08,330,i*0.4);},
   win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,0.22,'triangle',0.14,0,i*0.13);});}
 };
+
+// ---------- Controller-Feedback ----------
+// [stark, schwach, ms]; shot fehlt absichtlich (Dauerfeuer)
+var FB={boom:[0,0.3,70],boomBig:[0.7,0.5,240],hurt:[1,0.6,300],pick:[0,0.45,90],bomb:[1,1,650],boss:[1,1,900],warn:[0.5,0.3,1000],win:[0.4,0.7,450]};
+var pad=null,padIn=null,fbEnd=0,fbPow=0,ovT=0;
+function feedback(ev){
+  var f=FB[ev],v=pad&&pad.vibrationActuator,now=Date.now();
+  if(!f||!v||!v.playEffect)return;
+  if(now<fbEnd&&f[0]+f[1]<fbPow)return; // ein schwächerer Effekt bricht den laufenden stärkeren nicht ab
+  fbEnd=now+f[2];fbPow=f[0]+f[1];
+  try{var pr=v.playEffect('dual-rumble',{duration:f[2],strongMagnitude:f[0],weakMagnitude:f[1]});if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
+}
+Object.keys(sfx).forEach(function(k){var f=sfx[k];sfx[k]=function(a){f(a);feedback(k==='boom'&&a?'boomBig':k);};});
 
 // ---------- Zustand ----------
 var state='menu',time=0,lvl=1,sect=SECT[0];
@@ -247,7 +260,7 @@ function kill(e){
   if(e.t==='boss'){
     explode(e,true);
     for(var i=0;i<6;i++)burst(e.x+(Math.random()-0.5)*120,e.y+(Math.random()-0.5)*60,18,i%2?'#ffffff':'#ff9a3d',300,1);
-    eb.length=0;flash=0.4;shake=24;
+    eb.length=0;flash=0.4;shake=24;feedback('boss');
     for(var j=0;j<en.length;j++)if(!en[j].dead&&en[j]!==e){en[j].dead=true;explode(en[j],false);}
     floatText(e.x,e.y,'+'+(e.sc*m),'#ffd23d');
     pu.push({x:e.x-30,y:e.y,k:'H'});pu.push({x:e.x+30,y:e.y,k:P.wl<5?'W':'S'});
@@ -305,20 +318,20 @@ function menu(){
   showOv('<h1>STERNENJÄGER</h1><div class="sub">12 SEKTOREN · 3 BOSSE</div>'+
    '<button class="b pri" data-a="lv'+save.unl+'">'+(save.unl>1?'Weiter: Sektor '+save.unl:'Start')+'</button>'+
    '<div class="grid">'+g+'</div>'+(save.hi?'<p>Rekord: '+fmt(save.hi)+'</p>':'')+
-   '<div class="keys"><b>Handy/Tablet:</b> Finger ziehen = fliegen, EMP-Knopf = Bombe.<br><b>PC:</b> Pfeile/WASD oder Maus = fliegen, Leertaste/Rechtsklick = EMP, P = Pause.<br><b>Gamepad:</b> Stick = fliegen, A = EMP.<br>Das Schiff feuert von selbst. Sammle <b style="color:#4dffb8">W</b> (Waffe), <b style="color:#ff7a9c">+</b> (Hülle), <b style="color:#ffd23d">E</b> (EMP). Abschuss-Serien erhöhen den Multiplikator.</div>');
+   '<div class="keys"><b>Handy/Tablet:</b> Finger ziehen = fliegen, EMP-Knopf = Bombe.<br><b>PC:</b> Pfeile/WASD oder Maus = fliegen, Leertaste/Rechtsklick = EMP, P = Pause.<br><b>Gamepad:</b> Stick/Steuerkreuz = fliegen, ✕/○/□ (A/B/X) = EMP, ✕ (A) = bestätigen, Options/Start = Pause. Vibration, wo der Browser sie unterstützt.<br>Das Schiff feuert von selbst. Sammle <b style="color:#4dffb8">W</b> (Waffe), <b style="color:#ff7a9c">+</b> (Hülle), <b style="color:#ffd23d">E</b> (EMP). Abschuss-Serien erhöhen den Multiplikator.</div>');
 }
-function showOv(h){ov.innerHTML='<div class="card">'+h+'</div>';ov.classList.remove('hide');}
+function showOv(h){ovT=Date.now();ov.innerHTML='<div class="card">'+h+'</div>';ov.classList.remove('hide');}
 function hideOv(){ov.classList.add('hide');ov.innerHTML='';}
 function ui(on){bBomb.classList.toggle('hide',!on);bPause.classList.toggle('hide',!on);bMute.classList.toggle('hide',!on&&state!=='pause');}
 
 // ---------- Update ----------
 function pollPad(){
   try{var g=navigator.getGamepads?navigator.getGamepads():[];
-    for(var i=0;i<g.length;i++){var p=g[i];if(!p||!p.buttons)continue;
+    for(var i=0;i<g.length;i++){var p=g[i];if(!p||!p.buttons)continue;pad=p;
       var ax=p.axes[0]||0,ay=p.axes[1]||0,B=function(k){return p.buttons[k]&&p.buttons[k].pressed;};
       if(Math.abs(ax)<0.2)ax=0;if(Math.abs(ay)<0.2)ay=0;
       if(B(14))ax=-1;if(B(15))ax=1;if(B(12))ay=-1;if(B(13))ay=1;
-      var b=!!(B(0)||B(1)||B(2));if(b&&!padB)bomb();padB=b;
+      var b=!!(B(0)||B(1)||B(2));if(b&&!padB){if(state==='play')bomb();else if(B(0)&&Date.now()-ovT>500)primary();}padB=b; // 500 ms Sperre: EMP-Druck überspringt kein Ergebnis
       var ps=!!B(9);if(ps&&!padP){if(state==='play')pause();else if(state==='pause')resume();}padP=ps;
       return {x:ax,y:ay};}
   }catch(e){}
@@ -379,7 +392,7 @@ function update(dt){
   if(!P.dead){
     var mx=0,my=0;
     if(keys.l)mx-=1;if(keys.r)mx+=1;if(keys.u)my-=1;if(keys.d)my+=1;
-    var gp=pollPad();if(gp&&(gp.x||gp.y)){mx=gp.x;my=gp.y;}
+    var gp=padIn;if(gp&&(gp.x||gp.y)){mx=gp.x;my=gp.y;}
     if(mx||my){useMouse=false;var l=Math.sqrt(mx*mx+my*my);if(l>1){mx/=l;my/=l;}P.x+=mx*350*dt;P.y+=my*350*dt;}
     else if(useMouse&&mouseT){dx=mouseT.x-P.x;dy=mouseT.y-P.y;d=Math.sqrt(dx*dx+dy*dy);var stp=950*dt;
       if(d<=stp){P.x=mouseT.x;P.y=mouseT.y;}else{P.x+=dx/d*stp;P.y+=dy/d*stp;}}
@@ -615,7 +628,7 @@ function resize(){
 window.addEventListener('resize',resize);
 var lastT=0;
 function frame(t){
-  var dt=Math.min(0.034,(t-lastT)/1000||0);lastT=t;
+  var dt=Math.min(0.034,(t-lastT)/1000||0);lastT=t;padIn=pollPad();
   if(state==='play')update(dt);else if(state==='menu'){time+=dt;updStars(dt);}
   render();requestAnimationFrame(frame);
 }
@@ -637,6 +650,9 @@ if(hash==='#test'){
     for(n=1;n<=NL;n++){startLevel(n,'new');st=0;
       while(state==='play'&&st<60*600){bot(true);update(1/60);st++;}
       out.push('M'+n+' '+state+' '+Math.round(st/60)+'s hp'+Math.round(P.hp)+' wave'+waveIdx+'/'+waves.length+' boss'+bossSpawned);}
+    var fbN=0;pad={vibrationActuator:{playEffect:function(){fbN++;}}};fbEnd=0;
+    feedback('bomb');feedback('boom');feedback('boss');feedback('boom');feedback('shot');pad=null;
+    out.push('FB '+(fbN===2?'ok':'FEHLER '+fbN+' statt 2 Effekte'));
   }catch(err){out.push('ERR '+(err&&err.stack||err));}
   var pre=document.createElement('pre');pre.id='testout';pre.textContent=out.join('\n');document.body.appendChild(pre);
 }else if(hash.indexOf('#shot')===0){
