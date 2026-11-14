@@ -108,9 +108,11 @@ var FB={boom:[0,0.3,70],boomBig:[0.7,0.5,240],hurt:[1,0.6,300],pick:[0,0.45,90],
 var pad=null,padIn=null,fbEnd=0,fbPow=0,ovT=0;
 function feedback(ev){
   var f=FB[ev],v=pad&&pad.vibrationActuator,now=Date.now();
-  if(!f||!v||!v.playEffect)return;
+  var nat=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.fb; // native Hülle (ios/)
+  if(!f||!(nat||v&&v.playEffect))return;
   if(now<fbEnd&&f[0]+f[1]<fbPow)return; // ein schwächerer Effekt bricht den laufenden stärkeren nicht ab
   fbEnd=now+f[2];fbPow=f[0]+f[1];
+  if(nat){nat.postMessage(f);return;}
   try{var pr=v.playEffect('dual-rumble',{duration:f[2],strongMagnitude:f[0],weakMagnitude:f[1]});if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
 }
 Object.keys(sfx).forEach(function(k){var f=sfx[k];sfx[k]=function(a){f(a);feedback(k==='boom'&&a?'boomBig':k);};});
