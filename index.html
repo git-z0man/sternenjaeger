@@ -453,6 +453,8 @@ var sfx={
   boom:function(big,kind,x){xBoom(kind||(big?'heavy':'fighter'),x);},
   hurt:function(){if(!sOk())return;var t=AC.currentTime,out=sOut(P.x);
     nz(out,nbuf,t,0.32,0.7,'lowpass',1400,120);nz(out,nbufB,t,0.4,0.8,'lowpass',300,60);ton(out,'sawtooth',190,t,0.32,0.12,48);ton(out,'square',95,t,0.18,0.06,60);},
+  deflect:function(x){if(time-lastHit<0.05||!sOk())return;lastHit=time;var t=AC.currentTime,out=sOut(x);
+    ton(out,'triangle',1900+Math.random()*300,t,0.12,0.06,1100);nz(out,nbuf,t,0.08,0.12,'bandpass',6000,2500,3);},
   low:function(){if(!sOk())return;var t=AC.currentTime;ton(master,'square',880,t,0.08,0.03);ton(master,'square',660,t+0.12,0.1,0.03);},
   pick:function(k){if(!sOk())return;var t=AC.currentTime,out=sOut(P.x),i;
     if(k==='W'){[523,659,784,1047,1319].forEach(function(f,i){ton(out,'square',f,t+i*0.045,0.09,0.05);});}
@@ -486,7 +488,7 @@ Object.keys(sfx).forEach(function(k){var f=sfx[k];sfx[k]=function(a){f.apply(nul
 
 // ---------- Zustand ----------
 var state='menu',time=0,lvl=1,sect=SECT[0];
-var P={x:240,y:650,hp:100,wl:1,bombs:2,inv:0,cd:0,dead:false,shield:0};
+var P={x:240,y:650,hp:100,wl:1,bombs:2,inv:0,cd:0,dead:false,shield:0,px:240,py:650,bank:0,thr:0,hitA:0,hitT:0,shc:'#7fe3ff'};
 var en=[],pb=[],eb=[],pu=[],parts=[],rings=[],texts=[],stars=[],fl=[],sm=[],sh=[],chain=[],hitStop=0,lowT=0;
 var score=0,combo=0,comboT=0,snap={score:0,wl:1};
 var waves=[],waveIdx=0,pend=[],wT=0,lastD=0,idle=0,wavesDone=false,bossSpawned=false,bossWarn=0,doneT=0,deadT=0,startDelay=0,waveGap=3;
@@ -605,7 +607,7 @@ function startLevel(n,mode,keepOv){ // mode: 'new' | 'next' | 'retry'
   else{P.wl=Math.max(P.wl,baseWl(n));P.bombs=Math.max(P.bombs,2);}
   snap={score:score,wl:P.wl};
   skyN=n;trans=null;satK=satT=1;debris=[];warp=Math.max(warp,0);setAcc(n);if(pl.n!==n)setPl(n);
-  P.x=W/2;P.y=H-130;P.hp=100;P.inv=1.5;P.cd=0;P.dead=false;P.shield=0;
+  P.x=W/2;P.y=H-130;P.px=P.x;P.py=P.y;P.bank=0;P.thr=0;P.hitT=0;P.hp=100;P.inv=1.5;P.cd=0;P.dead=false;P.shield=0;
   en=[];pb=[];eb=[];pu=[];parts=[];rings=[];texts=[];fl=[];sm=[];sh=[];chain=[];hitStop=0;lowT=0;
   combo=0;comboT=0;kills=0;dropC=0;shake=0;flash=0;
   waves=buildWaves(n);waveIdx=0;pend=[];wT=0;lastD=0;idle=0;wavesDone=false;bossSpawned=false;bossWarn=0;doneT=0;deadT=0;
@@ -664,8 +666,9 @@ function kill(e){
     pu.push({x:e.x,y:e.y,k:kk});
   }
 }
-function hurt(d){
+function hurt(d,ix,iy){
   if(P.inv>0||god||P.dead)return;
+  shieldHit(ix,iy,0.6);
   P.hp-=d;P.inv=1.1;shake=Math.max(shake,11);flash=Math.max(flash,0.12);combo=0;sfx.hurt();
   burst(P.x,P.y,12,'#7fe3ff',200,0.5);
   if(P.hp<=0){P.hp=0;P.dead=true;deadT=0;spawnDebris();burst(P.x,P.y,50,'#7fe3ff',340,1);burst(P.x,P.y,30,'#ffffff',240,0.8);streaks(P.x,P.y,30,'#d6ecff',520,0.6);ring(P.x,P.y,200,'#7fe3ff',0.7);light(P.x,P.y,220,'#7fe3ff',0.7);smoke(P.x,P.y,10,26);shake=22;hitStop=0.12;sfx.boom(true,'player',P.x);}
@@ -674,6 +677,20 @@ function spawnDebris(){
   debris=[];var cs=['#d6ecff','#d6ecff','#2ad4ff','#0b4f7a','#d6ecff','#2ad4ff','#9fb8cc'];
   for(var i=0;i<cs.length;i++){var a=i*TAU/cs.length+Math.random()*0.5,v=30+Math.random()*50;
     debris.push({x:P.x,y:P.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,rot:Math.random()*TAU,vr:(Math.random()-0.5)*2.2,s:4+Math.random()*6,c:cs[i]});}
+}
+function flightFx(dt){ // Schräglage, Schub, Abgas und Steuerdüsen aus der echten Bewegung
+  if(dt<=0)return;var vx=(P.x-P.px)/dt,vy=(P.y-P.py)/dt;P.px=P.x;P.py=P.y;
+  var tb=Math.max(-1,Math.min(1,vx/380)),tt=Math.max(-1,Math.min(1,-vy/320));
+  P.bank+=(tb-P.bank)*Math.min(1,dt*9);P.thr+=(tt-P.thr)*Math.min(1,dt*7);
+  if(parts.length<400&&Math.random()<0.7)parts.push({x:P.x+(Math.random()-0.5)*4,y:P.y+18,vx:(Math.random()-0.5)*20-vx*0.15,vy:110+Math.random()*60+Math.max(0,P.thr)*120,life:0.22,max:0.22,c:Math.random()<0.5?'#ff8a2a':'#ffd27a',s:2+Math.max(0,P.thr)*1.5});
+  if(Math.abs(vx)>160&&parts.length<400&&Math.random()<0.6){var sd=vx>0?-1:1;
+    parts.push({x:P.x+sd*-19,y:P.y+12,vx:sd*-150+(Math.random()-0.5)*30,vy:(Math.random()-0.5)*40,life:0.14,max:0.14,c:'#e8f6ff',s:1.4,ln:1});}
+}
+function shieldHit(ix,iy,k){ // Deflektorschild: Einschlag an der Trefferstelle, Wellen, Vibration
+  if(ix==null){ix=P.x;iy=P.y-30;}
+  P.hitA=Math.atan2(iy-P.y,ix-P.x);P.hitT=Math.max(P.hitT,k||0.4);P.shc=P.shield>0?'#ffd23d':'#7fe3ff';
+  var hx=P.x+Math.cos(P.hitA)*28,hy=P.y+Math.sin(P.hitA)*30;
+  streaks(hx,hy,6,P.shield>0?'#fff3a0':'#bff4ff',260,0.25);light(hx,hy,40,P.shc,0.2);
 }
 function pick(u){
   sfx.pick(u.k);light(u.x,u.y,60,'#ffffff',0.25);
@@ -957,7 +974,8 @@ function update(dt){
     else if(useMouse&&mouseT){dx=mouseT.x-P.x;dy=mouseT.y-P.y;d=Math.sqrt(dx*dx+dy*dy);var stp=950*dt;
       if(d<=stp){P.x=mouseT.x;P.y=mouseT.y;}else{P.x+=dx/d*stp;P.y+=dy/d*stp;}}
     P.x=Math.max(16,Math.min(W-16,P.x));P.y=Math.max(70,Math.min(H-26,P.y));
-    if(P.inv>0)P.inv-=dt;if(P.shield>0)P.shield-=dt;
+    if(P.inv>0)P.inv-=dt;if(P.shield>0)P.shield-=dt;if(P.hitT>0)P.hitT-=dt;
+    flightFx(dt);
     P.cd-=dt;if(P.cd<=0)fire();
     if(P.hp<=25&&!god){lowT-=dt;if(lowT<=0){lowT=1.3;sfx.low();}}else lowT=0;
   }else{deadT+=dt;if(deadT>1.5){gameOver();return;}}
@@ -985,8 +1003,8 @@ function update(dt){
   for(i=0;i<en.length;i++){e=en[i];if(e.dead)continue;updEnemy(e,dt);
     if(e.gone||e.dead||P.dead)continue;
     dx=e.x-P.x;dy=e.y-P.y;
-    if(e.t==='boss'){if(Math.abs(dx)<78&&Math.abs(dy)<46)hurt(25);}
-    else{d=e.r*0.8+10;if(dx*dx+dy*dy<d*d){if(P.inv<=0||P.shield>0){hurt(22);damage(e,60);}}}
+    if(e.t==='boss'){if(Math.abs(dx)<78&&Math.abs(dy)<46)hurt(25,e.x,e.y+30);}
+    else{d=e.r*0.8+10;if(dx*dx+dy*dy<d*d){if(P.inv<=0||P.shield>0){if(P.shield>0)shieldHit(e.x,e.y,0.4);hurt(22,e.x,e.y);damage(e,60);}}}
   }
   // Spielerschüsse
   for(i=pb.length-1;i>=0;i--){b=pb[i];b.x+=b.vx*dt;b.y+=b.vy*dt;var hit=false;
@@ -999,7 +1017,9 @@ function update(dt){
   // Gegnerschüsse
   for(i=eb.length-1;i>=0;i--){b=eb[i];b.x+=b.vx*dt;b.y+=b.vy*dt;var rm=false;
     if(b.y<-30||b.y>H+30||b.x<-30||b.x>W+30)rm=true;
-    else if(!P.dead){dx=b.x-P.x;dy=b.y-P.y;d=b.r+5;if(dx*dx+dy*dy<d*d){if(P.inv<=0&&!god){hurt(14);rm=true;}else if(P.shield>0)rm=true;}}
+    else if(!P.dead){dx=b.x-P.x;dy=b.y-P.y;d=b.r+5;var ds=dx*dx+dy*dy;
+      if((P.inv>0||P.shield>0)&&ds<30*30){shieldHit(b.x,b.y,0.3);sfx.deflect(b.x);rm=true;} // Schild lenkt ab
+      else if(ds<d*d&&P.inv<=0&&!god){hurt(14,b.x,b.y);rm=true;}}
     if(rm){eb[i]=eb[eb.length-1];eb.pop();}
   }
   // Aufräumen
@@ -1036,6 +1056,8 @@ function updAmbient(dt){
     if(launchT>=0.7){var L=launchTo;launchTo=null;startLevel(L.n,L.mode);}
   }else{if(warp>0)warp=Math.max(0,warp-dt*1.6);
     if(!P.dead){P.x+=(shipT.x-P.x)*Math.min(1,dt*3);P.y+=(shipT.y-P.y)*Math.min(1,dt*3);}}
+  if(state==='launch'){P.thr+=(1-P.thr)*Math.min(1,dt*6);P.px=P.x;P.py=P.y;}else{P.bank*=Math.pow(0.02,dt);P.thr*=Math.pow(0.05,dt);P.px=P.x;P.py=P.y;}
+  if(P.hitT>0)P.hitT-=dt;
   if(cnt){cnt.t+=dt;k=RM.matches?1:Math.min(1,cnt.t/0.9);var e=1-Math.pow(1-k,3);
     for(var i=0;i<cnt.els.length;i++){var el=cnt.els[i],v=fmt(+el.getAttribute('data-to')*e);if(el.textContent!==v)el.textContent=v;}
     if(k>=1)cnt=null;}
@@ -1078,17 +1100,31 @@ function drawBoss(b){
 }
 function drawPlayer(){
   if(P.dead)return;
-  if(P.inv>0&&P.shield<=0&&Math.floor(time*20)%2===0)return;
-  ctx.save();ctx.translate(P.x,P.y);
+  var hk=Math.max(0,P.hitT)/0.6,jit=RM.matches?0:hk*3,jx=(Math.random()-0.5)*jit,jy=(Math.random()-0.5)*jit,bk=P.bank,ab=Math.abs(bk);
+  ctx.save();ctx.translate(P.x+jx,P.y+jy);
+  ctx.save();ctx.rotate(bk*0.2);ctx.scale(1-ab*0.3,1); // Schräglage: Rollen und Gieren aus der Seitwärtsbewegung
+  var fl=1+P.thr*0.7;
   ctx.globalCompositeOperation='lighter';
-  ctx.fillStyle='#ff8a2a';poly([-6,13,0,24+Math.random()*12,6,13]);ctx.fill();
-  ctx.fillStyle='#fff3a0';poly([-3,13,0,18+Math.random()*6,3,13]);ctx.fill();
+  ctx.fillStyle='#ff8a2a';poly([-6,13,0,13+(11+Math.random()*12)*fl,6,13]);ctx.fill();
+  ctx.fillStyle='#fff3a0';poly([-3,13,0,13+(5+Math.random()*6)*fl,3,13]);ctx.fill();
   ctx.globalCompositeOperation='source-over';
   ctx.fillStyle='#d6ecff';poly([0,-21,7,-3,19,10,19,16,6,12,0,16,-6,12,-19,16,-19,10,-7,-3]);ctx.fill();
+  if(ab>0.05){ctx.fillStyle='rgba(11,40,70,'+(ab*0.55)+')';if(bk>0)poly([0,-21,-7,-3,-19,10,-19,16,-6,12,0,16]);else poly([0,-21,7,-3,19,10,19,16,6,12,0,16]);ctx.fill();}
   ctx.fillStyle='#2ad4ff';poly([19,10,19,16,12,14]);ctx.fill();poly([-19,10,-19,16,-12,14]);ctx.fill();
-  ctx.fillStyle='#0b4f7a';ctx.beginPath();ctx.ellipse(0,-4,3.5,7,0,0,TAU);ctx.fill();
-  ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(0,2,2,0,TAU);ctx.fill();
-  if(P.shield>0){ctx.strokeStyle='rgba(255,210,61,'+Math.min(1,P.shield)+')';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,0,27+Math.sin(time*18)*2,0,TAU);ctx.stroke();}
+  ctx.fillStyle='#0b4f7a';ctx.beginPath();ctx.ellipse(bk*1.5,-4,3.5,7,0,0,TAU);ctx.fill();
+  ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(bk*1.5,2,2,0,TAU);ctx.fill();
+  ctx.restore();
+  // Deflektorschild: sichtbar, solange er schützt; Einschlag als Bogen mit Wellen
+  var on=Math.max(P.shield>0?Math.min(1,P.shield):0,P.inv>0?Math.min(1,P.inv*1.4):0,hk);
+  if(on>0.02){var gold=P.shield>0,sc=gold?'255,210,61':'127,227,255',fl2=0.75+Math.random()*0.25,i,R=27+(RM.matches?0:Math.sin(time*18)*1.2);
+    ctx.globalCompositeOperation='lighter';
+    var gr=ctx.createRadialGradient(0,0,R*0.55,0,0,R);gr.addColorStop(0,'rgba('+sc+',0)');gr.addColorStop(1,'rgba('+sc+','+(0.16*on*fl2)+')');
+    ctx.fillStyle=gr;ctx.beginPath();ctx.arc(0,0,R,0,TAU);ctx.fill();
+    ctx.strokeStyle='rgba('+sc+','+(0.5*on*fl2)+')';ctx.lineWidth=1.5;ctx.beginPath();
+    for(i=0;i<=6;i++){var an=i*TAU/6+time*0.8;ctx.lineTo(Math.cos(an)*R,Math.sin(an)*R*1.05);}ctx.stroke();
+    if(hk>0){var ha=P.hitA;ctx.strokeStyle='rgba(255,255,255,'+(0.9*hk)+')';ctx.lineWidth=2+3*hk;ctx.beginPath();ctx.arc(0,0,R,ha-0.7,ha+0.7);ctx.stroke();
+      for(i=1;i<=2;i++){var rr=R+(1-hk)*12*i;ctx.strokeStyle='rgba('+sc+','+(0.55*hk/i)+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,rr,ha-1-i*0.3,ha+1+i*0.3);ctx.stroke();}}
+    ctx.globalCompositeOperation='source-over';}
   ctx.restore();
 }
 function drawPU(u){
