@@ -113,6 +113,8 @@ button{font:inherit;color:inherit}
 .arc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;text-align:left}
 .arc>div:nth-child(2){text-align:center}
 .arc .tools{justify-self:end}
+.ttl .arc{margin-inline:calc(var(--gut) - var(--side,var(--gut)));width:auto;align-self:stretch}
+@container (max-width:369px){.arc .tools{grid-row:1;grid-column:1/-1}.arc>div:nth-child(1){grid-row:2;grid-column:1}.arc>div:nth-child(2){grid-row:2;grid-column:2}.arc{row-gap:6px}}
 .arc .al{display:block;font:800 max(11px,calc(var(--u)*13px)) Orbitron,system-ui,sans-serif;letter-spacing:.14em;color:var(--acc)}
 .arc b{display:block;margin-top:.15em;font:700 max(14px,calc(var(--u)*18px)) Orbitron,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--fg)}
 .logo{margin-top:auto}
@@ -590,7 +592,7 @@ function menu(back){
   var first=save.unl===1&&!save.hi;
   showOv('<div class="scene"><div class="top"><h1 class="title">Sternenjäger</h1>'+
     '<div class="tools"><button type="button" class="ib" data-a="title" aria-label="Zum Startbildschirm">'+ICO.back+'</button>'+muteBtn()+'</div></div>'+
-    '<p class="by">nach <b>Old Zitterhand</b></p><p class="rec" id="mRec"></p>'+
+    '<p class="by">Idee: <b>Old Zitterhand</b></p><p class="rec" id="mRec"></p>'+
     '<div class="low"><h2 class="sec"><span class="num" id="mNum"></span><span class="nm" id="mName"></span></h2>'+
     '<p class="meta" id="mMeta"></p><p class="vh" aria-live="polite" id="mLive"></p>'+
     '<div class="slot" aria-hidden="true"></div>'+
@@ -666,7 +668,7 @@ function title(){
   showOv('<div class="scene ttl" id="ttl">'+
     '<div class="arc"><div><span class="al">1UP</span><b>'+(save.last?fmt(save.last):'00')+'</b></div><div><span class="al">HI</span><b>'+(save.hi?fmt(save.hi):'00')+'</b></div>'+
       '<div class="tools"><button type="button" class="ib" data-a="help" aria-label="Steuerung">'+ICO.help+'</button>'+muteBtn()+'</div></div>'+
-    '<div class="logo"><h1 class="big">Sternenjäger</h1><p class="by">nach <b>Old Zitterhand</b></p>'+
+    '<div class="logo"><h1 class="big">Sternenjäger</h1><p class="by">Idee: <b>Old Zitterhand</b></p>'+
       (won?'<p class="won"><i class="dia" aria-hidden="true"></i>Sonnensystem gesichert'+(save.wins>1?' · '+save.wins+'×':'')+'</p>':'')+'</div>'+
     '<section class="board" aria-labelledby="bT"><h2 class="bh" id="bT">Bestenliste</h2>'+(li?'<ol>'+li+'</ol>':'<p class="none">Noch keine Läufe. Zeit für den ersten.</p>')+'</section>'+
     '<div class="go"><button type="button" class="press" data-a="press"><span>Start drücken</span></button><p class="gl">'+goLine+'</p>'+
