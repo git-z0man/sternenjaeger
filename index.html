@@ -28,11 +28,13 @@ button{font:inherit;color:inherit}
 /* Overlays: liegen direkt auf der Spielwelt */
 #ov{position:absolute;inset:0;z-index:5;pointer-events:none;transition:opacity .25s cubic-bezier(.2,.7,.2,1)}
 #ov.out{opacity:0}
-.scene{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--gut);padding-bottom:max(8px,calc(var(--u)*12px));text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.scene{--side:max(var(--gut),calc((100cqw - var(--u)*480px)/2 + var(--gut)));position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--gut) var(--side);padding-bottom:max(8px,calc(var(--u)*12px));text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .scene button,.scene .tools{pointer-events:auto}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:max(4px,calc(var(--u)*6px))}
 .title{margin:0;white-space:nowrap;font-size:clamp(14px,calc((100cqw - 2*var(--gut) - 114px)/10.4),calc(var(--u)*30px));font-weight:900;letter-spacing:.06em;line-height:1;text-transform:uppercase}
-.rec{margin:.6em 0 0;font:600 max(12px,calc(var(--u)*13px))/1.3 Orbitron,system-ui,sans-serif;color:var(--fg2);letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.by{margin:0;text-wrap:balance;font:500 max(12px,calc(var(--u)*13px))/1.35 'Segoe UI',system-ui,sans-serif;color:var(--fg2)}
+.by b{color:var(--fg);font-weight:600}
+.rec{margin:.35em 0 0;font:600 max(12px,calc(var(--u)*13px))/1.3 Orbitron,system-ui,sans-serif;color:var(--fg2);letter-spacing:.05em;font-variant-numeric:tabular-nums}
 .tools{display:flex;gap:8px}
 .ib{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:rgba(3,6,13,.4);cursor:pointer;padding:0;color:var(--fg)}
 .ib svg{width:20px;height:20px}
@@ -164,13 +166,13 @@ function initAudio(){
   }catch(e){AC=null;}
 }
 function tone(f,d,type,vol,f2,delay){
-  if(!AC||save.mute)return;
+  if(!AC||save.mute||AC.state!=='running')return; // steht der Kontext noch (Start per Gamepad ohne Tippen), nichts vormerken
   try{var t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);
   if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+0.02);}catch(e){}
 }
 function noise(d,vol,freq){
-  if(!AC||save.mute)return;
+  if(!AC||save.mute||AC.state!=='running')return;
   try{var t=AC.currentTime,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=nbuf;f.type='lowpass';
   f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(80,t+d);
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d+0.02);}catch(e){}
@@ -184,6 +186,21 @@ var sfx={
   warn:function(){for(var i=0;i<3;i++)tone(440,0.22,'square',0.08,330,i*0.4);},
   win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,0.22,'triangle',0.14,0,i*0.13);});}
 };
+
+// ---------- Controller-Feedback ----------
+// [stark, schwach, ms]; shot fehlt absichtlich (Dauerfeuer)
+var FB={boom:[0,0.3,70],boomBig:[0.7,0.5,240],hurt:[1,0.6,300],pick:[0,0.45,90],bomb:[1,1,650],boss:[1,1,900],warn:[0.5,0.3,1000],win:[0.4,0.7,450]};
+var pad=null,padIn=null,fbEnd=0,fbPow=0;
+function feedback(ev){
+  var f=FB[ev],v=pad&&pad.vibrationActuator,now=Date.now();
+  var nat=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.fb; // native Hülle (ios/)
+  if(!f||!(nat||v&&v.playEffect))return;
+  if(now<fbEnd&&f[0]+f[1]<fbPow)return; // ein schwächerer Effekt bricht den laufenden stärkeren nicht ab
+  fbEnd=now+f[2];fbPow=f[0]+f[1];
+  if(nat){nat.postMessage(f);return;}
+  try{var pr=v.playEffect('dual-rumble',{duration:f[2],strongMagnitude:f[0],weakMagnitude:f[1]});if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
+}
+Object.keys(sfx).forEach(function(k){var f=sfx[k];sfx[k]=function(a){f(a);feedback(k==='boom'&&a?'boomBig':k);};});
 
 // ---------- Zustand ----------
 var state='menu',time=0,lvl=1,sect=SECT[0];
@@ -284,7 +301,7 @@ var ECOL={drone:'#ff5d73',fighter:'#ffa63d',kami:'#ff3df0',heavy:'#a98bff',weave
 // ---------- Spielablauf ----------
 function baseWl(n){return Math.min(4,1+Math.floor(n/3));}
 function startLevel(n,mode){ // mode: 'new' | 'next' | 'retry'
-  lvl=n;sect=SECT[n-1];
+  lvl=n;sect=SECT[n-1];resize(true);
   if(mode==='new'){score=0;P.wl=baseWl(n);P.bombs=2;}
   else if(mode==='retry'){score=snap.score;P.wl=snap.wl;P.bombs=2;}
   else{P.wl=Math.max(P.wl,baseWl(n));P.bombs=Math.max(P.bombs,2);}
@@ -332,7 +349,7 @@ function kill(e){
   if(e.t==='boss'){
     explode(e,true);
     for(var i=0;i<6;i++)burst(e.x+(Math.random()-0.5)*120,e.y+(Math.random()-0.5)*60,18,i%2?'#ffffff':'#ff9a3d',300,1);
-    eb.length=0;flash=0.4;shake=24;
+    eb.length=0;flash=0.4;shake=24;feedback('boss');
     for(var j=0;j<en.length;j++)if(!en[j].dead&&en[j]!==e){en[j].dead=true;explode(en[j],false);}
     floatText(e.x,e.y,'+'+(e.sc*m),'#ffd23d');
     pu.push({x:e.x-30,y:e.y,k:'H'});pu.push({x:e.x+30,y:e.y,k:P.wl<5?'W':'S'});
@@ -443,8 +460,9 @@ function menu(back){
   P.dead=false;P.inv=0;P.shield=0;satT=1;trans=null;warp=0;
   sel=back?Math.max(1,Math.min(save.unl,skyN)):save.unl;skyN=sel;setPl(sel);
   var first=save.unl===1&&!save.hi;
-  showOv('<div class="scene"><div class="top"><div><h1 class="title">Sternenjäger</h1><p class="rec" id="mRec"></p></div>'+
+  showOv('<div class="scene"><div class="top"><h1 class="title">Sternenjäger</h1>'+
     '<div class="tools"><button type="button" class="ib" data-a="help" aria-label="Steuerung">'+ICO.help+'</button>'+muteBtn()+'</div></div>'+
+    '<p class="by">nach <b>Old Zitterhand</b></p><p class="rec" id="mRec"></p>'+
     '<div class="low"><h2 class="sec"><span class="num" id="mNum"></span><span class="nm" id="mName"></span></h2>'+
     '<p class="meta" id="mMeta"></p><p class="vh" aria-live="polite" id="mLive"></p>'+
     '<div class="slot" aria-hidden="true"></div>'+
@@ -481,7 +499,7 @@ function openHelp(){
   d.innerHTML='<div class="box"><h2 class="dh" id="hT">Steuerung</h2><dl class="keys">'+
     '<dt>Handy und Tablet</dt><dd>Finger ziehen zum Fliegen, EMP-Knopf für die Bombe. Im Menü wischen, um den Sektor zu wechseln.</dd>'+
     '<dt>Tastatur und Maus</dt><dd>Pfeiltasten, WASD oder Maus zum Fliegen. Leertaste oder Rechtsklick für EMP, P für Pause, M für Ton. Im Menü wechseln Pfeiltasten den Sektor, Enter startet.</dd>'+
-    '<dt>Gamepad</dt><dd>Stick zum Fliegen, A für EMP, Start für Pause.</dd>'+
+    '<dt>Gamepad</dt><dd>Stick oder Steuerkreuz zum Fliegen, ✕/○/□ (A/B/X) für EMP, ✕ (A) bestätigt, Options/Start für Pause. Im Menü wählt der Stick den Sektor. Vibration, wo der Browser sie unterstützt.</dd>'+
     '<dt>Im Einsatz</dt><dd>Das Schiff feuert von selbst. Abschuss-Serien erhöhen den Multiplikator bis ×8.</dd></dl>'+
     '<ul class="pus">'+[['W','Waffe','#4dffb8'],['+','Hülle','#ff7a9c'],['E','EMP','#ffd23d'],['★','Punkte','#7fe3ff']].map(function(p){
       return '<li><span class="hx" style="--c:'+p[2]+'" aria-hidden="true"><b>'+p[0]+'</b></span>'+p[1]+'</li>';}).join('')+'</ul>'+
@@ -532,12 +550,12 @@ function setAcc(n){stage.style.setProperty('--acc',accFor(SECT[n-1].hue));}
 // ---------- Update ----------
 function pollPad(){
   try{var g=navigator.getGamepads?navigator.getGamepads():[];
-    for(var i=0;i<g.length;i++){var p=g[i];if(!p||!p.buttons)continue;
+    for(var i=0;i<g.length;i++){var p=g[i];if(!p||!p.buttons)continue;pad=p;
       var ax=p.axes[0]||0,ay=p.axes[1]||0,B=function(k){return p.buttons[k]&&p.buttons[k].pressed;};
       if(Math.abs(ax)<0.2)ax=0;if(Math.abs(ay)<0.2)ay=0;
       if(B(14))ax=-1;if(B(15))ax=1;if(B(12))ay=-1;if(B(13))ay=1;
-      var b=!!(B(0)||B(1)||B(2));if(b&&!padB)bomb();padB=b;
-      var ps=!!B(9);if(ps&&!padP){if(state==='play')pause();else if(state==='pause')resume();}padP=ps;
+      var b=!!(B(0)||B(1)||B(2));if(b&&!padB){if(state==='play')bomb();else if(B(0)&&performance.now()-ovT>500)primary();}padB=b; // 500 ms Sperre: EMP-Druck überspringt kein Ergebnis
+      var ps=!!B(9);if(ps&&!padP){if(state==='play')pause();else if(state==='pause')resume();else if(performance.now()-ovT>500)primary();}padP=ps;
       return {x:ax,y:ay};}
   }catch(e){}
   return null;
@@ -598,7 +616,7 @@ function update(dt){
   if(!P.dead){
     var mx=0,my=0;
     if(keys.l)mx-=1;if(keys.r)mx+=1;if(keys.u)my-=1;if(keys.d)my+=1;
-    var gp=pollPad();if(gp&&(gp.x||gp.y)){mx=gp.x;my=gp.y;}
+    var gp=padIn;if(gp&&(gp.x||gp.y)){mx=gp.x;my=gp.y;}
     if(mx||my){useMouse=false;var l=Math.sqrt(mx*mx+my*my);if(l>1){mx/=l;my/=l;}P.x+=mx*350*dt;P.y+=my*350*dt;}
     else if(useMouse&&mouseT){dx=mouseT.x-P.x;dy=mouseT.y-P.y;d=Math.sqrt(dx*dx+dy*dy);var stp=950*dt;
       if(d<=stp){P.x=mouseT.x;P.y=mouseT.y;}else{P.x+=dx/d*stp;P.y+=dy/d*stp;}}
@@ -929,21 +947,17 @@ function act(a){
 }
 ov.addEventListener('click',function(e){var t=e.target;while(t&&t!==ov&&!(t.getAttribute&&t.getAttribute('data-a')))t=t.parentNode;if(t&&t!==ov&&!t.disabled)act(t.getAttribute('data-a'));});
 document.addEventListener('visibilitychange',function(){if(document.hidden)pause();});
-function padMenu(dt){
-  try{var g=navigator.getGamepads?navigator.getGamepads():[];
-    for(var i=0;i<g.length;i++){var p=g[i];if(!p||!p.buttons)continue;
-      var B=function(k){return !!(p.buttons[k]&&p.buttons[k].pressed);},ax=p.axes[0]||0;
-      if(B(14))ax=-1;if(B(15))ax=1;
-      if(Math.abs(ax)>0.5){if(padNav<=0){if(state==='menu')setSel(sel+(ax>0?1:-1));padNav=0.28;}else padNav-=dt;}else padNav=0;
-      var a=B(0);if(a&&!padB){if(helpOpen)closeHelp();else primary();}padB=a||B(1)||B(2);
-      var st=B(9);if(st&&!padP){if(state==='pause')resume();else primary();}padP=st;
-      return;}
-  }catch(e){}
+function padMenu(dt){ // Sektorwahl per Stick/Steuerkreuz; Knöpfe laufen über pollPad
+  var p=pad;if(!p||state!=='menu'){padNav=0;return;}
+  var ax=(padIn&&padIn.x)||0;
+  if(Math.abs(ax)>0.5){if(padNav<=0){setSel(sel+(ax>0?1:-1));padNav=0.28;}else padNav-=dt;}else padNav=0;
 }
 
 // ---------- Rahmen ----------
-function resize(){
+function resize(force){
   var cw=window.innerWidth||360,ch=window.innerHeight||640;
+  // Querformat: das Feld wird breiter (Hochformat bleibt 480). Wellen und Sterne hängen an W, daher nie mitten im Sektor umstellen.
+  if(force||state==='menu'){var nw=cw>ch?Math.round(Math.max(480,Math.min(960,640*cw/ch))):480;if(nw!==W){W=nw;initStars();}}
   H=Math.round(Math.max(640,Math.min(980,W*ch/cw)));
   scale=Math.min(cw/W,ch/H);dpr=Math.min(window.devicePixelRatio||1,2);
   stage.style.width=Math.floor(W*scale)+'px';stage.style.height=Math.floor(H*scale)+'px';stage.style.setProperty('--u',scale.toFixed(4));
@@ -951,10 +965,10 @@ function resize(){
   P.y=Math.min(P.y,H-26);
   if(state!=='play'){if(pl.n)setPl(pl.n);layoutShip();if(state==='menu'){P.x=shipT.x;P.y=shipT.y;}}
 }
-window.addEventListener('resize',resize);
+window.addEventListener('resize',function(){resize();});
 var lastT=0;
 function frame(t){
-  var dt=Math.min(0.034,(t-lastT)/1000||0);lastT=t;
+  var dt=Math.min(0.034,(t-lastT)/1000||0);lastT=t;padIn=pollPad();
   if(state==='play')update(dt);else if(state!=='pause'&&state!=='frozen')updAmbient(dt);
   if(state!=='play')padMenu(dt);
   render();requestAnimationFrame(frame);
@@ -965,7 +979,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lay
 // ---------- Selbsttest (nur lokal mit #test / #shotN) ----------
 var hash=location.hash||'';
 function bot(mortal){
-  P.x=W/2+Math.sin(time*1.3)*190;P.y=H-120;
+  P.x=W/2+Math.sin(time*1.3)*(W/2-50);P.y=H-120;
   if(mortal&&P.hp<45&&P.bombs>0)bomb();
 }
 if(hash==='#test'){
@@ -978,6 +992,9 @@ if(hash==='#test'){
     for(n=1;n<=NL;n++){startLevel(n,'new');st=0;
       while(state==='play'&&st<60*600){bot(true);update(1/60);st++;}
       out.push('M'+n+' '+state+' '+Math.round(st/60)+'s hp'+Math.round(P.hp)+' wave'+waveIdx+'/'+waves.length+' boss'+bossSpawned);}
+    var fbN=0;pad={vibrationActuator:{playEffect:function(){fbN++;}}};fbEnd=0;
+    feedback('bomb');feedback('boom');feedback('boss');feedback('boom');feedback('shot');pad=null;
+    out.push('FB '+(fbN===2?'ok':'FEHLER '+fbN+' statt 2 Effekte'));
   }catch(err){out.push('ERR '+(err&&err.stack||err));}
   var pre=document.createElement('pre');pre.id='testout';pre.textContent=out.join('\n');document.body.appendChild(pre);
 }else if(hash.indexOf('#shot')===0){
