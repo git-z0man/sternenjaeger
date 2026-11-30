@@ -1,0 +1,34 @@
+# Erzeugt das Xcode-Projekt: cd ios && xcodegen
+name: Sternenjaeger
+options:
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  Sternenjaeger:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - path: ../index.html
+        buildPhase: resources
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Sternenjäger
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        GCSupportsControllerUserInteraction: true
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.z0man.sternenjaeger
+        TARGETED_DEVICE_FAMILY: "2"
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
