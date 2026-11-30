@@ -1,0 +1,886 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:44:49.443Z",
+  "title": "Design System: Sternenjäger",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Deep Ink",
+        "canonical": "oklch(12.1% 0.019 259.0)",
+        "tonalRamp": [
+          "oklch(15% 0.003 259.0)",
+          "oklch(25% 0.007 259.0)",
+          "oklch(35% 0.012 259.0)",
+          "oklch(47% 0.018 259.0)",
+          "oklch(59% 0.019 259.0)",
+          "oklch(71% 0.014 259.0)",
+          "oklch(83% 0.008 259.0)",
+          "oklch(95% 0.003 259.0)"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Ice White",
+        "canonical": "oklch(96.5% 0.019 235.7)",
+        "tonalRamp": [
+          "oklch(15% 0.003 235.7)",
+          "oklch(25% 0.007 235.7)",
+          "oklch(35% 0.012 235.7)",
+          "oklch(47% 0.018 235.7)",
+          "oklch(59% 0.019 235.7)",
+          "oklch(71% 0.014 235.7)",
+          "oklch(83% 0.008 235.7)",
+          "oklch(95% 0.003 235.7)"
+        ]
+      },
+      "fg2": {
+        "role": "neutral",
+        "displayName": "Frost Grey",
+        "canonical": "oklch(84.5% 0.032 236.4)",
+        "tonalRamp": [
+          "oklch(15% 0.005 236.4)",
+          "oklch(25% 0.012 236.4)",
+          "oklch(35% 0.020 236.4)",
+          "oklch(47% 0.030 236.4)",
+          "oklch(59% 0.032 236.4)",
+          "oklch(71% 0.024 236.4)",
+          "oklch(83% 0.014 236.4)",
+          "oklch(95% 0.005 236.4)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline"
+      },
+      "stage-fill": {
+        "role": "neutral",
+        "displayName": "Stage Fill",
+        "canonical": "oklch(14.4% 0.024 260.2)",
+        "tonalRamp": [
+          "oklch(15% 0.004 260.2)",
+          "oklch(25% 0.009 260.2)",
+          "oklch(35% 0.015 260.2)",
+          "oklch(47% 0.022 260.2)",
+          "oklch(59% 0.024 260.2)",
+          "oklch(71% 0.017 260.2)",
+          "oklch(83% 0.010 260.2)",
+          "oklch(95% 0.004 260.2)"
+        ]
+      },
+      "hull-fill": {
+        "role": "neutral",
+        "displayName": "Hull Fill",
+        "canonical": "oklch(17.2% 0.033 258.3)",
+        "tonalRamp": [
+          "oklch(15% 0.005 258.3)",
+          "oklch(25% 0.012 258.3)",
+          "oklch(35% 0.020 258.3)",
+          "oklch(47% 0.030 258.3)",
+          "oklch(59% 0.033 258.3)",
+          "oklch(71% 0.024 258.3)",
+          "oklch(83% 0.014 258.3)",
+          "oklch(95% 0.005 258.3)"
+        ]
+      },
+      "accent-default": {
+        "role": "primary",
+        "displayName": "Stage Ice",
+        "canonical": "oklch(86.5% 0.101 218.1)",
+        "tonalRamp": [
+          "oklch(15% 0.015 218.1)",
+          "oklch(25% 0.038 218.1)",
+          "oklch(35% 0.063 218.1)",
+          "oklch(47% 0.094 218.1)",
+          "oklch(59% 0.101 218.1)",
+          "oklch(71% 0.074 218.1)",
+          "oklch(83% 0.043 218.1)",
+          "oklch(95% 0.015 218.1)"
+        ]
+      },
+      "accent-s01-lunar-orbit": {
+        "role": "primary",
+        "displayName": "Sector Accent 01 (lunar orbit)",
+        "canonical": "oklch(71.6% 0.141 250.7)",
+        "tonalRamp": [
+          "oklch(15% 0.021 250.7)",
+          "oklch(25% 0.053 250.7)",
+          "oklch(35% 0.088 250.7)",
+          "oklch(47% 0.130 250.7)",
+          "oklch(59% 0.141 250.7)",
+          "oklch(71% 0.102 250.7)",
+          "oklch(83% 0.060 250.7)",
+          "oklch(95% 0.021 250.7)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "accent-s02-mars": {
+        "role": "primary",
+        "displayName": "Sector Accent 02 (mars)",
+        "canonical": "oklch(71.6% 0.164 34.8)",
+        "tonalRamp": [
+          "oklch(15% 0.025 34.8)",
+          "oklch(25% 0.061 34.8)",
+          "oklch(35% 0.102 34.8)",
+          "oklch(47% 0.152 34.8)",
+          "oklch(59% 0.164 34.8)",
+          "oklch(71% 0.119 34.8)",
+          "oklch(83% 0.070 34.8)",
+          "oklch(95% 0.025 34.8)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "accent-s03-asteroid-belt": {
+        "role": "primary",
+        "displayName": "Sector Accent 03 (asteroid belt)",
+        "canonical": "oklch(82.4% 0.133 74.7)",
+        "tonalRamp": [
+          "oklch(15% 0.020 74.7)",
+          "oklch(25% 0.050 74.7)",
+          "oklch(35% 0.083 74.7)",
+          "oklch(47% 0.123 74.7)",
+          "oklch(59% 0.133 74.7)",
+          "oklch(71% 0.097 74.7)",
+          "oklch(83% 0.057 74.7)",
+          "oklch(95% 0.020 74.7)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "accent-s04-jupiter": {
+        "role": "primary",
+        "displayName": "Sector Accent 04 (jupiter)",
+        "canonical": "oklch(77.7% 0.137 56.4)",
+        "tonalRamp": [
+          "oklch(15% 0.021 56.4)",
+          "oklch(25% 0.051 56.4)",
+          "oklch(35% 0.085 56.4)",
+          "oklch(47% 0.126 56.4)",
+          "oklch(59% 0.137 56.4)",
+          "oklch(71% 0.099 56.4)",
+          "oklch(83% 0.058 56.4)",
+          "oklch(95% 0.021 56.4)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "accent-s05-europa": {
+        "role": "primary",
+        "displayName": "Sector Accent 05 (europa)",
+        "canonical": "oklch(84.9% 0.121 209.2)",
+        "tonalRamp": [
+          "oklch(15% 0.018 209.2)",
+          "oklch(25% 0.045 209.2)",
+          "oklch(35% 0.076 209.2)",
+          "oklch(47% 0.112 209.2)",
+          "oklch(59% 0.121 209.2)",
+          "oklch(71% 0.088 209.2)",
+          "oklch(83% 0.051 209.2)",
+          "oklch(95% 0.018 209.2)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "accent-s06-saturn": {
+        "role": "primary",
+        "displayName": "Sector Accent 06 (saturn)",
+        "canonical": "oklch(89.6% 0.151 97.7)",
+        "tonalRamp": [
+          "oklch(15% 0.023 97.7)",
+          "oklch(25% 0.057 97.7)",
+          "oklch(35% 0.094 97.7)",
+          "oklch(47% 0.140 97.7)",
+          "oklch(59% 0.151 97.7)",
+          "oklch(71% 0.110 97.7)",
+          "oklch(83% 0.064 97.7)",
+          "oklch(95% 0.023 97.7)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "accent-s07-titan": {
+        "role": "primary",
+        "displayName": "Sector Accent 07 (titan)",
+        "canonical": "oklch(89.0% 0.211 134.6)",
+        "tonalRamp": [
+          "oklch(15% 0.030 134.6)",
+          "oklch(25% 0.075 134.6)",
+          "oklch(35% 0.125 134.6)",
+          "oklch(47% 0.185 134.6)",
+          "oklch(59% 0.200 134.6)",
+          "oklch(71% 0.145 134.6)",
+          "oklch(83% 0.085 134.6)",
+          "oklch(95% 0.030 134.6)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "accent-s08-uranus": {
+        "role": "primary",
+        "displayName": "Sector Accent 08 (uranus)",
+        "canonical": "oklch(88.6% 0.145 172.9)",
+        "tonalRamp": [
+          "oklch(15% 0.022 172.9)",
+          "oklch(25% 0.054 172.9)",
+          "oklch(35% 0.090 172.9)",
+          "oklch(47% 0.134 172.9)",
+          "oklch(59% 0.145 172.9)",
+          "oklch(71% 0.105 172.9)",
+          "oklch(83% 0.061 172.9)",
+          "oklch(95% 0.022 172.9)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "accent-s09-neptune": {
+        "role": "primary",
+        "displayName": "Sector Accent 09 (neptune)",
+        "canonical": "oklch(71.2% 0.142 275.1)",
+        "tonalRamp": [
+          "oklch(15% 0.021 275.1)",
+          "oklch(25% 0.053 275.1)",
+          "oklch(35% 0.089 275.1)",
+          "oklch(47% 0.132 275.1)",
+          "oklch(59% 0.142 275.1)",
+          "oklch(71% 0.103 275.1)",
+          "oklch(83% 0.061 275.1)",
+          "oklch(95% 0.021 275.1)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "accent-s10-kuiper": {
+        "role": "primary",
+        "displayName": "Sector Accent 10 (kuiper)",
+        "canonical": "oklch(72.2% 0.183 309.4)",
+        "tonalRamp": [
+          "oklch(15% 0.027 309.4)",
+          "oklch(25% 0.069 309.4)",
+          "oklch(35% 0.114 309.4)",
+          "oklch(47% 0.169 309.4)",
+          "oklch(59% 0.183 309.4)",
+          "oklch(71% 0.133 309.4)",
+          "oklch(83% 0.078 309.4)",
+          "oklch(95% 0.027 309.4)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "accent-s11-oort": {
+        "role": "primary",
+        "displayName": "Sector Accent 11 (oort)",
+        "canonical": "oklch(74.0% 0.213 335.9)",
+        "tonalRamp": [
+          "oklch(15% 0.030 335.9)",
+          "oklch(25% 0.075 335.9)",
+          "oklch(35% 0.125 335.9)",
+          "oklch(47% 0.185 335.9)",
+          "oklch(59% 0.200 335.9)",
+          "oklch(71% 0.145 335.9)",
+          "oklch(83% 0.085 335.9)",
+          "oklch(95% 0.030 335.9)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "accent-s12-mothership": {
+        "role": "primary",
+        "displayName": "Sector Accent 12 (mothership)",
+        "canonical": "oklch(72.4% 0.160 13.9)",
+        "tonalRamp": [
+          "oklch(15% 0.024 13.9)",
+          "oklch(25% 0.060 13.9)",
+          "oklch(35% 0.100 13.9)",
+          "oklch(47% 0.148 13.9)",
+          "oklch(59% 0.160 13.9)",
+          "oklch(71% 0.116 13.9)",
+          "oklch(83% 0.068 13.9)",
+          "oklch(95% 0.024 13.9)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "pickup-weapon": {
+        "role": "tertiary",
+        "displayName": "Pickup Weapon",
+        "canonical": "oklch(89.4% 0.175 162.0)",
+        "tonalRamp": [
+          "oklch(15% 0.026 162.0)",
+          "oklch(25% 0.065 162.0)",
+          "oklch(35% 0.109 162.0)",
+          "oklch(47% 0.161 162.0)",
+          "oklch(59% 0.175 162.0)",
+          "oklch(71% 0.127 162.0)",
+          "oklch(83% 0.074 162.0)",
+          "oklch(95% 0.026 162.0)"
+        ]
+      },
+      "pickup-hull": {
+        "role": "tertiary",
+        "displayName": "Pickup Hull",
+        "canonical": "oklch(74.3% 0.164 5.8)",
+        "tonalRamp": [
+          "oklch(15% 0.025 5.8)",
+          "oklch(25% 0.062 5.8)",
+          "oklch(35% 0.103 5.8)",
+          "oklch(47% 0.152 5.8)",
+          "oklch(59% 0.164 5.8)",
+          "oklch(71% 0.119 5.8)",
+          "oklch(83% 0.070 5.8)",
+          "oklch(95% 0.025 5.8)"
+        ]
+      },
+      "pickup-emp": {
+        "role": "tertiary",
+        "displayName": "Pickup Emp",
+        "canonical": "oklch(87.9% 0.163 91.1)",
+        "tonalRamp": [
+          "oklch(15% 0.024 91.1)",
+          "oklch(25% 0.061 91.1)",
+          "oklch(35% 0.102 91.1)",
+          "oklch(47% 0.151 91.1)",
+          "oklch(59% 0.163 91.1)",
+          "oklch(71% 0.118 91.1)",
+          "oklch(83% 0.069 91.1)",
+          "oklch(95% 0.024 91.1)"
+        ]
+      },
+      "pickup-score": {
+        "role": "tertiary",
+        "displayName": "Pickup Score",
+        "canonical": "oklch(86.5% 0.101 218.1)",
+        "tonalRamp": [
+          "oklch(15% 0.015 218.1)",
+          "oklch(25% 0.038 218.1)",
+          "oklch(35% 0.063 218.1)",
+          "oklch(47% 0.094 218.1)",
+          "oklch(59% 0.101 218.1)",
+          "oklch(71% 0.074 218.1)",
+          "oklch(83% 0.043 218.1)",
+          "oklch(95% 0.015 218.1)"
+        ]
+      },
+      "player-hull": {
+        "role": "tertiary",
+        "displayName": "Player Hull",
+        "canonical": "oklch(93.3% 0.035 244.2)",
+        "tonalRamp": [
+          "oklch(15% 0.005 244.2)",
+          "oklch(25% 0.013 244.2)",
+          "oklch(35% 0.022 244.2)",
+          "oklch(47% 0.032 244.2)",
+          "oklch(59% 0.035 244.2)",
+          "oklch(71% 0.025 244.2)",
+          "oklch(83% 0.015 244.2)",
+          "oklch(95% 0.005 244.2)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "player-trim": {
+        "role": "tertiary",
+        "displayName": "Player Trim",
+        "canonical": "oklch(80.7% 0.141 220.6)",
+        "tonalRamp": [
+          "oklch(15% 0.021 220.6)",
+          "oklch(25% 0.053 220.6)",
+          "oklch(35% 0.088 220.6)",
+          "oklch(47% 0.130 220.6)",
+          "oklch(59% 0.141 220.6)",
+          "oklch(71% 0.102 220.6)",
+          "oklch(83% 0.060 220.6)",
+          "oklch(95% 0.021 220.6)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "player-canopy": {
+        "role": "tertiary",
+        "displayName": "Player Canopy",
+        "canonical": "oklch(41.2% 0.095 243.6)",
+        "tonalRamp": [
+          "oklch(15% 0.014 243.6)",
+          "oklch(25% 0.036 243.6)",
+          "oklch(35% 0.059 243.6)",
+          "oklch(47% 0.088 243.6)",
+          "oklch(59% 0.095 243.6)",
+          "oklch(71% 0.069 243.6)",
+          "oklch(83% 0.040 243.6)",
+          "oklch(95% 0.014 243.6)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "player-shot": {
+        "role": "tertiary",
+        "displayName": "Player Shot",
+        "canonical": "oklch(90.1% 0.094 208.3)",
+        "tonalRamp": [
+          "oklch(15% 0.014 208.3)",
+          "oklch(25% 0.035 208.3)",
+          "oklch(35% 0.059 208.3)",
+          "oklch(47% 0.087 208.3)",
+          "oklch(59% 0.094 208.3)",
+          "oklch(71% 0.068 208.3)",
+          "oklch(83% 0.040 208.3)",
+          "oklch(95% 0.014 208.3)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "enemy-drone": {
+        "role": "tertiary",
+        "displayName": "Enemy Drone",
+        "canonical": "oklch(69.6% 0.196 15.9)",
+        "tonalRamp": [
+          "oklch(15% 0.029 15.9)",
+          "oklch(25% 0.074 15.9)",
+          "oklch(35% 0.123 15.9)",
+          "oklch(47% 0.182 15.9)",
+          "oklch(59% 0.196 15.9)",
+          "oklch(71% 0.142 15.9)",
+          "oklch(83% 0.083 15.9)",
+          "oklch(95% 0.029 15.9)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "enemy-fighter": {
+        "role": "tertiary",
+        "displayName": "Enemy Fighter",
+        "canonical": "oklch(79.7% 0.155 66.0)",
+        "tonalRamp": [
+          "oklch(15% 0.023 66.0)",
+          "oklch(25% 0.058 66.0)",
+          "oklch(35% 0.097 66.0)",
+          "oklch(47% 0.143 66.0)",
+          "oklch(59% 0.155 66.0)",
+          "oklch(71% 0.112 66.0)",
+          "oklch(83% 0.066 66.0)",
+          "oklch(95% 0.023 66.0)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "enemy-kamikaze": {
+        "role": "tertiary",
+        "displayName": "Enemy Kamikaze",
+        "canonical": "oklch(71.4% 0.285 331.6)",
+        "tonalRamp": [
+          "oklch(15% 0.030 331.6)",
+          "oklch(25% 0.075 331.6)",
+          "oklch(35% 0.125 331.6)",
+          "oklch(47% 0.185 331.6)",
+          "oklch(59% 0.200 331.6)",
+          "oklch(71% 0.145 331.6)",
+          "oklch(83% 0.085 331.6)",
+          "oklch(95% 0.030 331.6)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "enemy-heavy": {
+        "role": "tertiary",
+        "displayName": "Enemy Heavy",
+        "canonical": "oklch(71.3% 0.166 293.7)",
+        "tonalRamp": [
+          "oklch(15% 0.025 293.7)",
+          "oklch(25% 0.062 293.7)",
+          "oklch(35% 0.104 293.7)",
+          "oklch(47% 0.153 293.7)",
+          "oklch(59% 0.166 293.7)",
+          "oklch(71% 0.120 293.7)",
+          "oklch(83% 0.070 293.7)",
+          "oklch(95% 0.025 293.7)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "enemy-weaver": {
+        "role": "tertiary",
+        "displayName": "Enemy Weaver",
+        "canonical": "oklch(89.4% 0.175 162.0)",
+        "tonalRamp": [
+          "oklch(15% 0.026 162.0)",
+          "oklch(25% 0.065 162.0)",
+          "oklch(35% 0.109 162.0)",
+          "oklch(47% 0.161 162.0)",
+          "oklch(59% 0.175 162.0)",
+          "oklch(71% 0.127 162.0)",
+          "oklch(83% 0.074 162.0)",
+          "oklch(95% 0.026 162.0)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "enemy-mine": {
+        "role": "tertiary",
+        "displayName": "Enemy Mine",
+        "canonical": "oklch(87.9% 0.163 91.1)",
+        "tonalRamp": [
+          "oklch(15% 0.024 91.1)",
+          "oklch(25% 0.061 91.1)",
+          "oklch(35% 0.102 91.1)",
+          "oklch(47% 0.151 91.1)",
+          "oklch(59% 0.163 91.1)",
+          "oklch(71% 0.118 91.1)",
+          "oklch(83% 0.069 91.1)",
+          "oklch(95% 0.024 91.1)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "enemy-rock": {
+        "role": "tertiary",
+        "displayName": "Enemy Rock",
+        "canonical": "oklch(70.6% 0.048 61.5)",
+        "tonalRamp": [
+          "oklch(15% 0.007 61.5)",
+          "oklch(25% 0.018 61.5)",
+          "oklch(35% 0.030 61.5)",
+          "oklch(47% 0.045 61.5)",
+          "oklch(59% 0.048 61.5)",
+          "oklch(71% 0.035 61.5)",
+          "oklch(83% 0.021 61.5)",
+          "oklch(95% 0.007 61.5)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "boss-1": {
+        "role": "tertiary",
+        "displayName": "Boss 1",
+        "canonical": "oklch(77.6% 0.159 59.0)",
+        "tonalRamp": [
+          "oklch(15% 0.024 59.0)",
+          "oklch(25% 0.059 59.0)",
+          "oklch(35% 0.099 59.0)",
+          "oklch(47% 0.147 59.0)",
+          "oklch(59% 0.159 59.0)",
+          "oklch(71% 0.115 59.0)",
+          "oklch(83% 0.067 59.0)",
+          "oklch(95% 0.024 59.0)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "boss-2": {
+        "role": "tertiary",
+        "displayName": "Boss 2",
+        "canonical": "oklch(81.9% 0.129 221.8)",
+        "tonalRamp": [
+          "oklch(15% 0.019 221.8)",
+          "oklch(25% 0.048 221.8)",
+          "oklch(35% 0.081 221.8)",
+          "oklch(47% 0.119 221.8)",
+          "oklch(59% 0.129 221.8)",
+          "oklch(71% 0.093 221.8)",
+          "oklch(83% 0.055 221.8)",
+          "oklch(95% 0.019 221.8)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "boss-3": {
+        "role": "tertiary",
+        "displayName": "Boss 3",
+        "canonical": "oklch(68.0% 0.211 15.1)",
+        "tonalRamp": [
+          "oklch(15% 0.030 15.1)",
+          "oklch(25% 0.075 15.1)",
+          "oklch(35% 0.125 15.1)",
+          "oklch(47% 0.185 15.1)",
+          "oklch(59% 0.200 15.1)",
+          "oklch(71% 0.145 15.1)",
+          "oklch(83% 0.085 15.1)",
+          "oklch(95% 0.030 15.1)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "boss-rage": {
+        "role": "tertiary",
+        "displayName": "Boss Rage",
+        "canonical": "oklch(64.5% 0.241 27.4)",
+        "tonalRamp": [
+          "oklch(15% 0.030 27.4)",
+          "oklch(25% 0.075 27.4)",
+          "oklch(35% 0.125 27.4)",
+          "oklch(47% 0.185 27.4)",
+          "oklch(59% 0.200 27.4)",
+          "oklch(71% 0.145 27.4)",
+          "oklch(83% 0.085 27.4)",
+          "oklch(95% 0.030 27.4)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "hud-label": {
+        "role": "tertiary",
+        "displayName": "Hud Label",
+        "canonical": "oklch(91.3% 0.053 229.1)",
+        "tonalRamp": [
+          "oklch(15% 0.008 229.1)",
+          "oklch(25% 0.020 229.1)",
+          "oklch(35% 0.033 229.1)",
+          "oklch(47% 0.049 229.1)",
+          "oklch(59% 0.053 229.1)",
+          "oklch(71% 0.038 229.1)",
+          "oklch(83% 0.023 229.1)",
+          "oklch(95% 0.008 229.1)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "hud-danger": {
+        "role": "tertiary",
+        "displayName": "Hud Danger",
+        "canonical": "oklch(68.0% 0.211 15.1)",
+        "tonalRamp": [
+          "oklch(15% 0.030 15.1)",
+          "oklch(25% 0.075 15.1)",
+          "oklch(35% 0.125 15.1)",
+          "oklch(47% 0.185 15.1)",
+          "oklch(59% 0.200 15.1)",
+          "oklch(71% 0.145 15.1)",
+          "oklch(83% 0.085 15.1)",
+          "oklch(95% 0.030 15.1)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Sector Numeral",
+        "purpose": "Two-digit sector number in the accent on menu and result screens."
+      },
+      "headline": {
+        "displayName": "Sector Name",
+        "purpose": "Sector name or result statement under the numeral."
+      },
+      "dialog-headline": {
+        "displayName": "Dialog Headline",
+        "purpose": "Pause and Controls dialog titles."
+      },
+      "title": {
+        "displayName": "Game Title",
+        "purpose": "Container-fitted game name, top left of the menu."
+      },
+      "label-primary": {
+        "displayName": "Primary Label",
+        "purpose": "Primary hex button text."
+      },
+      "label-secondary": {
+        "displayName": "Secondary Label",
+        "purpose": "Secondary hex button text."
+      },
+      "label-small": {
+        "displayName": "Badge Label",
+        "purpose": "Badges and inline boss tag."
+      },
+      "numeric": {
+        "displayName": "Record Line",
+        "purpose": "Overall record under the title."
+      },
+      "body": {
+        "displayName": "Briefing",
+        "purpose": "Meta lines, stats labels, controls descriptions."
+      },
+      "body-small": {
+        "displayName": "Hint",
+        "purpose": "One-time first-run control hint."
+      }
+    },
+    "shadows": [
+      {
+        "name": "scene-text",
+        "value": "0 1px 3px rgba(0,0,0,.6)",
+        "purpose": "Legibility text-shadow on all scene text over the sky; removed on filled controls."
+      },
+      {
+        "name": "scrim-results",
+        "value": "linear-gradient(rgba(3,6,13,0) 15%H, rgba(3,6,13,.55) 60%H)",
+        "purpose": "Canvas scrim behind clear, game-over and win screens."
+      },
+      {
+        "name": "scrim-pause",
+        "value": "rgba(3,6,13,.82)",
+        "purpose": "Pause dialog backdrop."
+      },
+      {
+        "name": "scrim-help",
+        "value": "rgba(3,6,13,.92)",
+        "purpose": "Controls dialog backdrop; scene behind is hidden."
+      }
+    ],
+    "motion": [
+      {
+        "name": "overlay-fade",
+        "value": "opacity .25s cubic-bezier(.2,.7,.2,1)",
+        "purpose": "Overlay enter/exit."
+      },
+      {
+        "name": "accent-change",
+        "value": "background-color .3s, color .3s",
+        "purpose": "Primary button and numeral re-tint when the sector changes."
+      },
+      {
+        "name": "press",
+        "value": "transform .08s; translateY(1px)",
+        "purpose": "Primary button press."
+      },
+      {
+        "name": "station",
+        "value": "transform .2s",
+        "purpose": "Route station grow on current."
+      },
+      {
+        "name": "sector-slide",
+        "value": "0.5s easeInOutCubic; ±70% width offset, incoming fades up",
+        "purpose": "Sector selection in the menu. Reduced motion: 0.5s crossfade, no offset."
+      },
+      {
+        "name": "launch-streaks",
+        "value": "warp ramps over 0.55s; stars ×15 speed, streak length up to 60u×layer; start at 0.7s",
+        "purpose": "Start. Reduced motion: no streaks."
+      },
+      {
+        "name": "camera-pan",
+        "value": "hold 1.2s, then 1.3s easeInOutCubic; out by +H, in from −0.85H; warp pulse sin(πe)×0.85",
+        "purpose": "After sector cleared. Reduced motion: 0.6s crossfade."
+      },
+      {
+        "name": "next-reveal",
+        "value": "opacity .4s",
+        "purpose": "Next-target line appears when the pan lands."
+      },
+      {
+        "name": "count-up",
+        "value": "0.9s ease-out cubic",
+        "purpose": "Stats values. Reduced motion: instant."
+      },
+      {
+        "name": "saturation",
+        "value": "exponential approach, rate 2.5/s",
+        "purpose": "Sky desaturation on game over (0.28) and restore (1)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stage-height-min",
+        "value": "640 units"
+      },
+      {
+        "name": "stage-height-max",
+        "value": "980 units"
+      },
+      {
+        "name": "stage-width",
+        "value": "480 units, scaled by --u"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Hex-ended bar filled with the sector accent; one per screen.",
+      "html": "<button class=\"ds-pri\">Starten</button>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-pri{position:relative;isolation:isolate;display:block;width:320px;min-height:58px;border:0;padding:0 1.4em;cursor:pointer;background:var(--acc);color:var(--ink);font-family:Orbitron,'Segoe UI',system-ui,sans-serif;font-weight:800;font-size:18px;letter-spacing:.14em;text-transform:uppercase;transition:background-color .3s,transform .08s;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%);} .ds-pri::before{content:'';position:absolute;inset:3px;z-index:-1;background:var(--acc);clip-path:inherit;display:none} .ds-pri:hover{background:var(--fg)} .ds-pri:active{transform:translateY(1px)} .ds-pri:focus-visible{outline:none;background:var(--fg)} .ds-pri:focus-visible::before{display:block}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hex-ended bar with a hairline rim over a dark hull interior.",
+      "html": "<button class=\"ds-sb\">Menü</button>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-sb{position:relative;isolation:isolate;display:block;width:320px;min-height:52px;border:0;padding:0 1em;cursor:pointer;background:var(--line);color:var(--fg);font-family:Orbitron,'Segoe UI',system-ui,sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%);} .ds-sb::before{content:'';position:absolute;inset:1.5px;z-index:-1;background:#07101e;clip-path:inherit} .ds-sb:hover{background:var(--fg)} .ds-sb:focus-visible{outline:none;background:var(--fg);color:var(--ink)} .ds-sb:focus-visible::before{display:none}"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "44px circle with hairline ring and 20px stroke icon.",
+      "html": "<button class=\"ds-ib\" aria-label=\"Ton\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 9h4l5-4v14l-5-4H4z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/></svg></button>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-ib{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:rgba(3,6,13,.4);cursor:pointer;padding:0;color:var(--fg)} .ds-ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round} .ds-ib:hover{border-color:var(--fg)} .ds-ib:focus-visible{outline:2px solid var(--fg);outline-offset:3px}"
+    },
+    {
+      "name": "Lock Notice",
+      "kind": "custom",
+      "refersTo": "lock-notice",
+      "description": "Non-interactive hex bar replacing Start on a locked sector.",
+      "html": "<p class=\"ds-lockd\"><svg viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"1.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg><span>Freigabe nach Sektor 4</span></p>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-lockd{display:flex;align-items:center;justify-content:center;gap:.6em;width:320px;min-height:58px;margin:0;padding:0 1.2em;background:rgba(3,6,13,.55);color:var(--fg2);font-family:Orbitron,'Segoe UI',system-ui,sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%);} .ds-lockd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"
+    },
+    {
+      "name": "Sector Heading",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Accent numeral, uppercase name and sans meta line, set directly on the sky.",
+      "html": "<div class=\"ds-sky\"><h2 class=\"ds-sec\"><span class=\"ds-num\">04</span><span class=\"ds-nm\">Jupiter-Station</span></h2><p class=\"ds-meta\"><span class=\"ds-tag\">Bosskampf</span>Gesichert · Bestwert <b>24.510</b></p></div>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-sky{padding:24px;background:linear-gradient(hsl(26,60%,5%),hsl(56,55%,13%));--acc:#f89e59;color:var(--fg);text-shadow:0 1px 3px rgba(0,0,0,.6)} .ds-sec{margin:0;display:flex;flex-direction:column;line-height:1;font-family:Orbitron,'Segoe UI',system-ui,sans-serif;} .ds-num{font-size:76px;font-weight:900;color:var(--acc);letter-spacing:-.02em;font-variant-numeric:tabular-nums} .ds-nm{margin-top:.2em;font-size:30px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;line-height:1.08} .ds-meta{margin:.75em 0 0;font:500 15px/1.45 'Segoe UI',system-ui,sans-serif;color:var(--fg2)} .ds-meta b{color:var(--fg);font-weight:600} .ds-tag{font:800 .82em Orbitron,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-right:.6em}"
+    },
+    {
+      "name": "Route Bar",
+      "kind": "nav",
+      "refersTo": "route-station",
+      "description": "Twelve stations in sector hues on a gradient line; diamonds, boss hexagons, hollow when locked, chevron under the current one.",
+      "html": "<ol class=\"ds-route\"><li><span class=\"ds-st  done\" style=\"--h:hsl(210 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  done\" style=\"--h:hsl(12 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  done\" style=\"--h:hsl(36 85% 62%)\"><i></i></span></li><li><span class=\"ds-st boss open\" aria-current=\"true\" style=\"--h:hsl(26 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  lk\" style=\"--h:hsl(188 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  lk\" style=\"--h:hsl(50 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  lk\" style=\"--h:hsl(95 85% 62%)\"><i></i></span></li><li><span class=\"ds-st boss lk\" style=\"--h:hsl(165 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  lk\" style=\"--h:hsl(232 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  lk\" style=\"--h:hsl(275 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  lk\" style=\"--h:hsl(312 85% 62%)\"><i></i></span></li><li><span class=\"ds-st boss lk\" style=\"--h:hsl(352 85% 62%)\"><i></i></span></li></ol>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-route{position:relative;display:flex;align-items:center;list-style:none;margin:0;padding:0;height:44px;width:340px;background:#050a14} .ds-route::before{content:\"\";position:absolute;left:4%;right:4%;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,hsl(210 80% 60%),hsl(12 80% 60%),hsl(36 80% 60%),hsl(26 80% 60%),hsl(188 80% 60%),hsl(50 80% 60%),hsl(95 80% 60%),hsl(165 80% 60%),hsl(232 80% 60%),hsl(275 80% 60%),hsl(312 80% 60%),hsl(352 80% 60%));opacity:.55} .ds-route li{flex:1;display:flex;justify-content:center} .ds-st{position:relative;width:100%;max-width:44px;height:44px;display:grid;place-items:center} .ds-st i{display:block;width:10px;height:10px;transform:rotate(45deg);background:var(--h);transition:transform .2s} .ds-st.boss i{width:16px;height:15px;transform:none;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)} .ds-st.open i{box-shadow:0 0 0 2px var(--fg)} .ds-st.boss.open i{box-shadow:inset 0 0 0 3px var(--fg)} .ds-st.lk i{background:#050a14;box-shadow:inset 0 0 0 2px var(--h);opacity:.7} .ds-st[aria-current=true] i{transform:rotate(45deg) scale(1.45)} .ds-st.boss[aria-current=true] i{transform:scale(1.3)} .ds-st[aria-current=true]::after{content:\"\";position:absolute;left:50%;bottom:0;width:12px;height:10px;margin-left:-6px;background:var(--fg);clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%)}"
+    },
+    {
+      "name": "Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Accent-filled square label for an earned result.",
+      "html": "<span class=\"ds-badge\">Neuer Bestwert</span>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-badge{display:inline-block;padding:.4em .75em;background:var(--acc);color:var(--ink);font-family:Orbitron,'Segoe UI',system-ui,sans-serif;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}"
+    },
+    {
+      "name": "Pickup Chip",
+      "kind": "chip",
+      "refersTo": "pickup-chip",
+      "description": "Pointy hexagon mirroring the in-game power-up.",
+      "html": "<span class=\"ds-hx\" style=\"--c:#4dffb8\"><b>W</b></span> <span class=\"ds-hx\" style=\"--c:#ff7a9c\"><b>+</b></span> <span class=\"ds-hx\" style=\"--c:#ffd23d\"><b>E</b></span> <span class=\"ds-hx\" style=\"--c:#7fe3ff\"><b>★</b></span>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-hx{display:inline-grid;width:30px;height:30px;place-items:center;background:var(--c);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)} .ds-hx b{display:grid;place-items:center;width:26px;height:26px;background:#040c18;color:var(--c);font-family:Orbitron,'Segoe UI',system-ui,sans-serif;font-weight:700;font-size:13px;clip-path:inherit}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sky Is the Menu",
+    "overview": "Every out-of-play screen is the game world itself. The selected sector fills the portrait stage exactly as it looks in flight: a two-stop sky gradient in the sector's hue, that sector's planet, a three-layer star field, and the player's flat polygon ship idling in the lower third. Type and controls sit straight on that sky with only a 1px legibility shadow beneath them. Nothing floats on a card; nothing glows.\n\nThe system is driven by one number per sector: its hue. From that hue the code derives the sky, the route station colour, the route line segment, and the interactive accent (lifted until it clears 7.5:1 against ink). Change sectors and the whole screen re-tints; the layout never moves. Orbitron carries everything that is a name, a number, or a command; a plain system sans carries the sentences between them.\n\nMotion is the second identity layer: choosing a sector slides the panorama sideways, launching stretches the stars into streaks, and clearing a sector pans the camera down onto the next one. With reduced motion, each of these becomes a crossfade.",
+    "keyCharacteristics": [
+      "Portrait stage 480 units wide, height 640–980, scaled as a whole by one unit (`--u`).",
+      "Sector hue is the only variable colour; everything else is ink, two foregrounds, and one hairline.",
+      "Hex-ended text buttons echo the hexagonal power-ups; icon buttons are plain circles.",
+      "Flat: no box shadows on UI, no cards, scrims only behind dialogs and result screens.",
+      "Big tabular sector numerals in the accent, uppercase Orbitron names, quiet sans meta lines."
+    ],
+    "rules": [
+      {
+        "name": "The One Hue Rule",
+        "body": "A sector supplies exactly one hue; sky, station, route segment and accent are all derived from it. Never pick a sector colour by eye.",
+        "section": "colors"
+      },
+      {
+        "name": "The 7.5 Floor Rule",
+        "body": "Any accent that fills a control or colours text must reach 7.5:1 against ink. Derive it by lifting lightness, never by darkening the ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dim, Don't Hide Rule",
+        "body": "A locked sector is shown, not hidden: sky saturation ×0.45, planet near-grey (saturation 0.08) at 42% opacity with a dashed hue outline. Game over drops saturation to 0.28.",
+        "section": "colors"
+      },
+      {
+        "name": "The Floor-and-Scale Rule",
+        "body": "Every UI size is `max(floor px, n × --u)`: it scales with the stage but never falls below a legible floor on small phones.",
+        "section": "typography"
+      },
+      {
+        "name": "The Numbers Are Tabular Rule",
+        "body": "Sector numerals, scores, records and stats values always use tabular figures so count-ups don't jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Card Rule",
+        "body": "Text and controls sit on the sky or on a scrim, never in a box with its own background, border or radius. Dialog content (`.box`) has no fill at all.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Light Is Additive Rule",
+        "body": "In play, explosions, sparks and EMP rings use additive (`lighter`) blending; that is the game's own light. UI elements never get glows or outer shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** derive every new sector colour from its hue with `accFor()` and the sky formula; check the 7.5:1 floor against #03060d.",
+      "**Do** place new screens on the sector sky with the numeral, name and meta column at the lower left and the primary action at full width above the route bar.",
+      "**Do** use hex-ended bars for every text button and 44px circles for icon-only buttons.",
+      "**Do** size UI type and spacing as `max(floor, n × --u)` so the stage scales as one piece.",
+      "**Do** use an ink scrim (`rgba(3,6,13,.55–.92)`) when text must sit over busy sky; increase the alpha rather than adding a surface.",
+      "**Do** give every motion a reduced-motion crossfade."
+    ],
+    "donts": [
+      "**Don't** put UI text or controls on cards, panels or rounded boxes with a border and fill.",
+      "**Don't** add glows, outer shadows or neon rims to UI chrome; additive light belongs to in-game effects only.",
+      "**Don't** hand-pick sector accents or reuse one sector's accent on another's screen.",
+      "**Don't** set sentences in Orbitron or names and numbers in the body sans.",
+      "**Don't** hide locked sectors; dim and outline them instead."
+    ]
+  }
+}
