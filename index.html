@@ -706,8 +706,6 @@ function flightFx(dt){ // Schräglage, Schub, Abgas und Steuerdüsen aus der ech
   var tb=Math.max(-1,Math.min(1,vx/380)),tt=Math.max(-1,Math.min(1,-vy/320));
   P.bank+=(tb-P.bank)*Math.min(1,dt*9);P.thr+=(tt-P.thr)*Math.min(1,dt*7);
   if(parts.length<400&&Math.random()<0.7)parts.push({x:P.x+(Math.random()-0.5)*4,y:P.y+18,vx:(Math.random()-0.5)*20-vx*0.15,vy:110+Math.random()*60+Math.max(0,P.thr)*120,life:0.22,max:0.22,c:Math.random()<0.5?'#ff8a2a':'#ffd27a',s:2+Math.max(0,P.thr)*1.5});
-  if(Math.abs(vx)>160&&parts.length<400&&Math.random()<0.6){var sd=vx>0?-1:1;
-    parts.push({x:P.x+sd*-19,y:P.y+12,vx:sd*-150+(Math.random()-0.5)*30,vy:(Math.random()-0.5)*40,life:0.14,max:0.14,c:'#e8f6ff',s:1.4,ln:1});}
 }
 function shieldHit(ix,iy,k){ // Deflektorschild: Einschlag an der Trefferstelle, Wellen, Vibration
   if(ix==null){ix=P.x;iy=P.y-30;}
@@ -1133,7 +1131,8 @@ function drawPlayer(){
   ctx.fillStyle='#fff3a0';poly([-3,13,0,13+(5+Math.random()*6)*fl,3,13]);ctx.fill();
   ctx.globalCompositeOperation='source-over';
   ctx.fillStyle='#d6ecff';poly([0,-21,7,-3,19,10,19,16,6,12,0,16,-6,12,-19,16,-19,10,-7,-3]);ctx.fill();
-  if(ab>0.05){ctx.fillStyle='rgba(11,40,70,'+(ab*0.55)+')';if(bk>0)poly([0,-21,-7,-3,-19,10,-19,16,-6,12,0,16]);else poly([0,-21,7,-3,19,10,19,16,6,12,0,16]);ctx.fill();}
+  if(ab>0.05){var sx=bk>0?-19:19,sg=ctx.createLinearGradient(sx,0,-sx*0.35,0); // weicher Schatten von der abgewandten Flügelspitze zur Mitte, ohne Kante
+    sg.addColorStop(0,'rgba(11,40,70,'+(ab*0.6)+')');sg.addColorStop(1,'rgba(11,40,70,0)');ctx.fillStyle=sg;poly([0,-21,7,-3,19,10,19,16,6,12,0,16,-6,12,-19,16,-19,10,-7,-3]);ctx.fill();}
   ctx.fillStyle='#2ad4ff';poly([19,10,19,16,12,14]);ctx.fill();poly([-19,10,-19,16,-12,14]);ctx.fill();
   ctx.fillStyle='#0b4f7a';ctx.beginPath();ctx.ellipse(bk*1.5,-4,3.5,7,0,0,TAU);ctx.fill();
   ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(bk*1.5,2,2,0,TAU);ctx.fill();
