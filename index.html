@@ -113,7 +113,7 @@ button{font:inherit;color:inherit}
 .arc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;text-align:left}
 .arc>div:nth-child(2){text-align:center}
 .arc .tools{justify-self:end}
-.ttl .arc{margin-inline:calc(var(--gut) - var(--side,var(--gut)));width:auto;align-self:stretch}
+.ttl .arc{margin-inline:max(calc(var(--gut) - var(--side,var(--gut))),calc(min(0px,100cqw - 2*var(--side,var(--gut)) - 400px)/2));width:auto;align-self:stretch}
 @container (max-width:369px){.arc .tools{grid-row:1;grid-column:1/-1}.arc>div:nth-child(1){grid-row:2;grid-column:1}.arc>div:nth-child(2){grid-row:2;grid-column:2}.arc{row-gap:6px}}
 .arc .al{display:block;font:800 max(11px,calc(var(--u)*13px)) Orbitron,system-ui,sans-serif;letter-spacing:.14em;color:var(--acc)}
 .arc b{display:block;margin-top:.15em;font:700 max(14px,calc(var(--u)*18px)) Orbitron,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--fg)}
