@@ -1115,7 +1115,7 @@ function drawPlayer(){
   ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(bk*1.5,2,2,0,TAU);ctx.fill();
   ctx.restore();
   // Deflektorschild: sichtbar, solange er schützt; Einschlag als Bogen mit Wellen
-  var on=Math.max(P.shield>0?Math.min(1,P.shield):0,P.inv>0?Math.min(1,P.inv*1.4):0,hk);
+  var on=Math.max(P.shield>0?Math.min(1,P.shield):0,hk); // nur sichtbar, wenn er etwas abwehrt (oder beim EMP)
   if(on>0.02){var gold=P.shield>0,sc=gold?'255,210,61':'127,227,255',fl2=0.75+Math.random()*0.25,i,R=27+(RM.matches?0:Math.sin(time*18)*1.2);
     ctx.globalCompositeOperation='lighter';
     var gr=ctx.createRadialGradient(0,0,R*0.55,0,0,R);gr.addColorStop(0,'rgba('+sc+',0)');gr.addColorStop(1,'rgba('+sc+','+(0.16*on*fl2)+')');
