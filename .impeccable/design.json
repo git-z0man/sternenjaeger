@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T14:31:20.000Z",
+  "generatedAt": "2026-12-03T12:00:00.000Z",
   "title": "Design System: Sternenjäger",
   "extensions": {
     "colorMeta": {
@@ -290,6 +290,70 @@
         ],
         "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
       },
+      "accent-s13-jump-gate": {
+        "role": "primary",
+        "displayName": "Sector Accent 13 (jump gate)",
+        "canonical": "oklch(87.1% 0.197 150.9)",
+        "tonalRamp": [
+          "oklch(15% 0.030 150.9)",
+          "oklch(25% 0.074 150.9)",
+          "oklch(35% 0.123 150.9)",
+          "oklch(47% 0.183 150.9)",
+          "oklch(59% 0.197 150.9)",
+          "oklch(71% 0.143 150.9)",
+          "oklch(83% 0.084 150.9)",
+          "oklch(95% 0.030 150.9)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "accent-s14-dark-cloud": {
+        "role": "primary",
+        "displayName": "Sector Accent 14 (dark cloud)",
+        "canonical": "oklch(72.9% 0.149 293.9)",
+        "tonalRamp": [
+          "oklch(15% 0.022 293.9)",
+          "oklch(25% 0.056 293.9)",
+          "oklch(35% 0.093 293.9)",
+          "oklch(47% 0.138 293.9)",
+          "oklch(59% 0.149 293.9)",
+          "oklch(71% 0.108 293.9)",
+          "oklch(83% 0.063 293.9)",
+          "oklch(95% 0.022 293.9)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "accent-s15-binary-star": {
+        "role": "primary",
+        "displayName": "Sector Accent 15 (binary star)",
+        "canonical": "oklch(93.5% 0.180 116.4)",
+        "tonalRamp": [
+          "oklch(15% 0.027 116.4)",
+          "oklch(25% 0.068 116.4)",
+          "oklch(35% 0.113 116.4)",
+          "oklch(47% 0.167 116.4)",
+          "oklch(59% 0.180 116.4)",
+          "oklch(71% 0.131 116.4)",
+          "oklch(83% 0.077 116.4)",
+          "oklch(95% 0.027 116.4)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
+      "accent-s16-throne-world": {
+        "role": "primary",
+        "displayName": "Sector Accent 16 (throne world)",
+        "canonical": "oklch(72.3% 0.187 351.4)",
+        "tonalRamp": [
+          "oklch(15% 0.028 351.4)",
+          "oklch(25% 0.070 351.4)",
+          "oklch(35% 0.117 351.4)",
+          "oklch(47% 0.173 351.4)",
+          "oklch(59% 0.187 351.4)",
+          "oklch(71% 0.136 351.4)",
+          "oklch(83% 0.080 351.4)",
+          "oklch(95% 0.028 351.4)"
+        ],
+        "note": "Resolved value of accFor(hue): HSL 92% saturation, lightness raised from 66% until ≥7.5:1 against ink. Computed at runtime, set as --acc."
+      },
       "pickup-weapon": {
         "role": "tertiary",
         "displayName": "Pickup Weapon",
@@ -526,6 +590,38 @@
         ],
         "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
       },
+      "enemy-lancer": {
+        "role": "tertiary",
+        "displayName": "Enemy Lancer",
+        "canonical": "oklch(72.7% 0.143 257.1)",
+        "tonalRamp": [
+          "oklch(15% 0.021 257.1)",
+          "oklch(25% 0.054 257.1)",
+          "oklch(35% 0.089 257.1)",
+          "oklch(47% 0.132 257.1)",
+          "oklch(59% 0.143 257.1)",
+          "oklch(71% 0.103 257.1)",
+          "oklch(83% 0.061 257.1)",
+          "oklch(95% 0.021 257.1)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "enemy-turret": {
+        "role": "tertiary",
+        "displayName": "Enemy Turret",
+        "canonical": "oklch(89.2% 0.135 89.3)",
+        "tonalRamp": [
+          "oklch(15% 0.020 89.3)",
+          "oklch(25% 0.051 89.3)",
+          "oklch(35% 0.084 89.3)",
+          "oklch(47% 0.125 89.3)",
+          "oklch(59% 0.135 89.3)",
+          "oklch(71% 0.098 89.3)",
+          "oklch(83% 0.057 89.3)",
+          "oklch(95% 0.020 89.3)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
       "boss-1": {
         "role": "tertiary",
         "displayName": "Boss 1",
@@ -571,6 +667,54 @@
           "oklch(71% 0.145 15.1)",
           "oklch(83% 0.085 15.1)",
           "oklch(95% 0.030 15.1)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "boss-4": {
+        "role": "tertiary",
+        "displayName": "Boss 4 (Die Krone)",
+        "canonical": "oklch(89.2% 0.135 89.3)",
+        "tonalRamp": [
+          "oklch(15% 0.020 89.3)",
+          "oklch(25% 0.051 89.3)",
+          "oklch(35% 0.084 89.3)",
+          "oklch(47% 0.125 89.3)",
+          "oklch(59% 0.135 89.3)",
+          "oklch(71% 0.098 89.3)",
+          "oklch(83% 0.057 89.3)",
+          "oklch(95% 0.020 89.3)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "boss-4-dark": {
+        "role": "tertiary",
+        "displayName": "Boss 4 Inlay",
+        "canonical": "oklch(30.5% 0.058 83.4)",
+        "tonalRamp": [
+          "oklch(15% 0.009 83.4)",
+          "oklch(25% 0.022 83.4)",
+          "oklch(35% 0.036 83.4)",
+          "oklch(47% 0.054 83.4)",
+          "oklch(59% 0.058 83.4)",
+          "oklch(71% 0.042 83.4)",
+          "oklch(83% 0.025 83.4)",
+          "oklch(95% 0.009 83.4)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "boss-4-core": {
+        "role": "tertiary",
+        "displayName": "Boss 4 Core",
+        "canonical": "oklch(74.2% 0.215 340.1)",
+        "tonalRamp": [
+          "oklch(15% 0.030 340.1)",
+          "oklch(25% 0.075 340.1)",
+          "oklch(35% 0.125 340.1)",
+          "oklch(47% 0.185 340.1)",
+          "oklch(59% 0.200 340.1)",
+          "oklch(71% 0.145 340.1)",
+          "oklch(83% 0.085 340.1)",
+          "oklch(95% 0.030 340.1)"
         ],
         "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
       },
@@ -634,7 +778,7 @@
       },
       "dialog-headline": {
         "displayName": "Dialog Headline",
-        "purpose": "Pause and Controls dialog titles."
+        "purpose": "Pause and Controls dialog titles; \"Einstellungen\" at max(18px, 28u)."
       },
       "title": {
         "displayName": "Game Title",
@@ -658,7 +802,7 @@
       },
       "leaderboard": {
         "displayName": "Leaderboard",
-        "purpose": "Rank, score and sector rows of the title-screen leaderboard, tabular."
+        "purpose": "Rank, initials, score and sector rows of the title-screen leaderboard, tabular."
       },
       "label-primary": {
         "displayName": "Primary Label",
@@ -670,7 +814,15 @@
       },
       "label-small": {
         "displayName": "Badge Label",
-        "purpose": "Badges and inline boss tag."
+        "purpose": "Badges and inline boss tag; settings group headings at 0.2em in the accent."
+      },
+      "label-segment": {
+        "displayName": "Segment Label",
+        "purpose": "Options of a segmented control."
+      },
+      "setting-name": {
+        "displayName": "Setting Name",
+        "purpose": "Name of a settings row; slider percent readout at the same size, tabular."
       },
       "numeric": {
         "displayName": "Record Line",
@@ -681,12 +833,16 @@
         "purpose": "Meta lines, stats labels, controls descriptions."
       },
       "body-small": {
-        "displayName": "Hint",
-        "purpose": "One-time first-run control hint."
+        "displayName": "Setting Explanation",
+        "purpose": "The single explanation line under a setting name, Frost Grey."
       },
       "byline": {
         "displayName": "Byline",
         "purpose": "\"Idee: Old Zitterhand\" under the title and the logo; prefix Frost Grey, name Ice White 600."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Savegame code textarea only; the one monospace in the system."
       }
     },
     "shadows": [
@@ -703,7 +859,12 @@
       {
         "name": "scrim-pause",
         "value": "rgba(3,6,13,.82)",
-        "purpose": "Pause dialog backdrop."
+        "purpose": "Pause dialog and settings page backdrop; the scene behind the settings page is hidden."
+      },
+      {
+        "name": "scrim-radio",
+        "value": "rgba(3,6,13,.72)",
+        "purpose": "Rectangle behind the in-flight radio line, drawn on the canvas under ships and bullets."
       },
       {
         "name": "scrim-help",
@@ -714,6 +875,11 @@
         "name": "scrim-title",
         "value": "rgba(3,6,13,.6)",
         "purpose": "Veil over the whole demo frame on the title screen; the page body around the stage dims to the same .6."
+      },
+      {
+        "name": "scrim-code-field",
+        "value": "rgba(3,6,13,.6)",
+        "purpose": "Ground of the savegame code textarea, with a 1px Hairline border."
       }
     ],
     "motion": [
@@ -776,6 +942,31 @@
         "name": "attract-cycle",
         "value": "~32s per demo sector, next unlocked sector (min. three in rotation)",
         "purpose": "Title-screen demo flight; demo sound effects muted."
+      },
+      {
+        "name": "radio-line",
+        "value": "fade in 0.2s, hold 4s (hints 5.5s), fade out ~0.3s",
+        "purpose": "In-flight radio message; waits while more than 40 enemy bullets are on screen."
+      },
+      {
+        "name": "hazard-pulse",
+        "value": "opacity .35 + .4·|sin(14t)| (Sprungblitz), .4 + .5·|sin(12t)| (Sonnenwind), 1s warning",
+        "purpose": "Hazard warnings in the sector accent. Reduced motion: steady mid opacity."
+      },
+      {
+        "name": "bolt-strike",
+        "value": "additive column, 0.4s linear fade",
+        "purpose": "Sprungblitz strike after its warning."
+      },
+      {
+        "name": "fx-scale",
+        "value": "shake × fx, flash alpha × fx; fx 0–1 in steps of 0.1",
+        "purpose": "\"Wackeln und Blitze\" setting; multiplies on top of reduced motion (shake ×0.25, flash cap .2 instead of .6)."
+      },
+      {
+        "name": "emp-charge",
+        "value": "conic-gradient(rgba(255,210,61,.28) calc(var(--ch) * 1turn), rgba(60,44,6,.55) 0)",
+        "purpose": "Graze charge towards the next EMP, shown inside the EMP button."
       }
     ],
     "breakpoints": [
@@ -794,12 +985,17 @@
       {
         "name": "container-narrow",
         "value": "max-width 399px (container)",
-        "purpose": "Top-tool icon buttons 40px with 4px gaps (drift under 44px); arcade line widens into the gutters up to 400px."
+        "purpose": "Top-tool icon buttons 40px with 4px gaps (drift under 44px); route markers shrink to 8px diamonds and 12×11 boss hexagons; arcade line widens into the gutters up to 400px."
       },
       {
         "name": "container-tiny",
         "value": "max-width 369px (container)",
         "purpose": "Arcade tools take their own row above 1UP/HI."
+      },
+      {
+        "name": "container-leaderboard",
+        "value": "max-width 349px (container)",
+        "purpose": "Leaderboard drops its letter codes; last column narrows from 5.6em to 4.2em."
       },
       {
         "name": "stage-short",
@@ -824,7 +1020,7 @@
         {
           "name": "play",
           "bpm": 138,
-          "use": "flight; +0/+3/+5 semitones for sectors 1–4/5–8/9–12"
+          "use": "flight; +0/+3/+5/+7 semitones for sectors 1–4/5–8/9–12/13–16"
         },
         {
           "name": "boss",
@@ -835,7 +1031,12 @@
       "rules": [
         "Silent during the boss warning and while the ship is dead.",
         "Pause runs the current song through a 520 Hz lowpass.",
-        "Music (key N, note / slashed-note icon) and sound effects (key M, speaker icon) toggle separately."
+        "Music (key N) and sound effects (key M, speaker icon) toggle separately; each has its own volume slider on the settings page.",
+        "From combo ×4 the play song adds a second voice an octave below the lead and an off-beat hi-hat, switched on a bar line.",
+        "Boss rage raises the key by a whole tone at the next bar.",
+        "Critical hull runs the music through a 2.4 kHz lowpass.",
+        "Graze tick, medal chime and combo-step chime take their pitches from the chord sounding at that moment.",
+        "8-bit voices only."
       ]
     }
   },
@@ -855,6 +1056,14 @@
       "description": "Hex-ended bar with a hairline rim over a dark hull interior.",
       "html": "<button class=\"ds-sb\">Menü</button>",
       "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-sb{position:relative;isolation:isolate;display:block;width:320px;min-height:52px;border:0;padding:0 1em;cursor:pointer;background:var(--line);color:var(--fg);font-family:Orbitron,'Segoe UI',system-ui,sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%);} .ds-sb::before{content:'';position:absolute;inset:1.5px;z-index:-1;background:#07101e;clip-path:inherit} .ds-sb:hover{background:var(--fg)} .ds-sb:focus-visible{outline:none;background:var(--fg);color:var(--ink)} .ds-sb:focus-visible::before{display:none}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segment",
+      "description": "One bar with hexagon-cut outer ends and 2px gaps; the selected segment is filled with the sector accent. Difficulty row above Starten and every switch on the settings page.",
+      "html": "<div class=\"ds-sg ds-dif\" role=\"radiogroup\" aria-label=\"Schwierigkeit\"><button type=\"button\" role=\"radio\" aria-checked=\"false\">Einsteiger</button><button type=\"button\" role=\"radio\" aria-checked=\"true\">Arcade</button><button type=\"button\" role=\"radio\" aria-checked=\"false\">Veteran</button></div>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-sg{display:flex;gap:2px;--cut:12px} .ds-sg button{position:relative;isolation:isolate;flex:1 1 auto;min-height:44px;border:0;padding:0 .9em;cursor:pointer;background:var(--line);color:var(--fg);font:700 13px Orbitron,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap} .ds-sg button::before{content:'';position:absolute;inset:1.5px;z-index:-1;background:#07101e;clip-path:inherit} .ds-sg button:first-child{clip-path:polygon(var(--cut) 0,100% 0,100% 100%,var(--cut) 100%,0 50%)} .ds-sg button:last-child{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% 50%,calc(100% - var(--cut)) 100%,0 100%)} .ds-sg button:hover{background:var(--fg)} .ds-sg button[aria-checked=true]{background:var(--acc);color:var(--ink)} .ds-sg button[aria-checked=true]::before,.ds-sg button:focus-visible::before{display:none} .ds-sg button:focus-visible{outline:none;background:var(--fg);color:var(--ink)} .ds-dif{width:320px} .ds-dif button{flex:1 1 0;padding:0 .4em} .ds-dif button:first-child{flex-grow:1.25}"
     },
     {
       "name": "Icon Button",
@@ -884,9 +1093,9 @@
       "name": "Route Bar",
       "kind": "nav",
       "refersTo": "route-station",
-      "description": "Twelve stations in sector hues on a gradient line; diamonds, boss hexagons, hollow when locked, chevron under the current one.",
-      "html": "<ol class=\"ds-route\"><li><span class=\"ds-st  done\" style=\"--h:hsl(210 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  done\" style=\"--h:hsl(12 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  done\" style=\"--h:hsl(36 85% 62%)\"><i></i></span></li><li><span class=\"ds-st boss open\" aria-current=\"true\" style=\"--h:hsl(26 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  lk\" style=\"--h:hsl(188 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  lk\" style=\"--h:hsl(50 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  lk\" style=\"--h:hsl(95 85% 62%)\"><i></i></span></li><li><span class=\"ds-st boss lk\" style=\"--h:hsl(165 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  lk\" style=\"--h:hsl(232 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  lk\" style=\"--h:hsl(275 85% 62%)\"><i></i></span></li><li><span class=\"ds-st  lk\" style=\"--h:hsl(312 85% 62%)\"><i></i></span></li><li><span class=\"ds-st boss lk\" style=\"--h:hsl(352 85% 62%)\"><i></i></span></li></ol>",
-      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-route{position:relative;display:flex;align-items:center;list-style:none;margin:0;padding:0;height:44px;width:340px;background:#050a14} .ds-route::before{content:\"\";position:absolute;left:4%;right:4%;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,hsl(210 80% 60%),hsl(12 80% 60%),hsl(36 80% 60%),hsl(26 80% 60%),hsl(188 80% 60%),hsl(50 80% 60%),hsl(95 80% 60%),hsl(165 80% 60%),hsl(232 80% 60%),hsl(275 80% 60%),hsl(312 80% 60%),hsl(352 80% 60%));opacity:.55} .ds-route li{flex:1;display:flex;justify-content:center} .ds-st{position:relative;width:100%;max-width:44px;height:44px;display:grid;place-items:center} .ds-st i{display:block;width:10px;height:10px;transform:rotate(45deg);background:var(--h);transition:transform .2s} .ds-st.boss i{width:16px;height:15px;transform:none;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)} .ds-st.open i{box-shadow:0 0 0 2px var(--fg)} .ds-st.boss.open i{box-shadow:inset 0 0 0 3px var(--fg)} .ds-st.lk i{background:#050a14;box-shadow:inset 0 0 0 2px var(--h);opacity:.7} .ds-st[aria-current=true] i{transform:rotate(45deg) scale(1.45)} .ds-st.boss[aria-current=true] i{transform:scale(1.3)} .ds-st[aria-current=true]::after{content:\"\";position:absolute;left:50%;bottom:0;width:12px;height:10px;margin-left:-6px;background:var(--fg);clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%)}"
+      "description": "Sixteen stations in sector hues on a gradient line; diamonds, boss hexagons (4, 8, 12, 16), hollow when locked, chevron under the current one.",
+      "html": "<ol class=\"ds-route\"><li><span class=\"ds-st done\" style=\"--h:hsl(210 85% 62%)\"><i></i></span></li><li><span class=\"ds-st done\" style=\"--h:hsl(12 85% 62%)\"><i></i></span></li><li><span class=\"ds-st done\" style=\"--h:hsl(36 85% 62%)\"><i></i></span></li><li><span class=\"ds-st boss open\" aria-current=\"true\" style=\"--h:hsl(26 85% 62%)\"><i></i></span></li><li><span class=\"ds-st lk\" style=\"--h:hsl(188 85% 62%)\"><i></i></span></li><li><span class=\"ds-st lk\" style=\"--h:hsl(50 85% 62%)\"><i></i></span></li><li><span class=\"ds-st lk\" style=\"--h:hsl(95 85% 62%)\"><i></i></span></li><li><span class=\"ds-st boss lk\" style=\"--h:hsl(165 85% 62%)\"><i></i></span></li><li><span class=\"ds-st lk\" style=\"--h:hsl(232 85% 62%)\"><i></i></span></li><li><span class=\"ds-st lk\" style=\"--h:hsl(275 85% 62%)\"><i></i></span></li><li><span class=\"ds-st lk\" style=\"--h:hsl(312 85% 62%)\"><i></i></span></li><li><span class=\"ds-st boss lk\" style=\"--h:hsl(352 85% 62%)\"><i></i></span></li><li><span class=\"ds-st lk\" style=\"--h:hsl(140 85% 62%)\"><i></i></span></li><li><span class=\"ds-st lk\" style=\"--h:hsl(255 85% 62%)\"><i></i></span></li><li><span class=\"ds-st lk\" style=\"--h:hsl(68 85% 62%)\"><i></i></span></li><li><span class=\"ds-st boss lk\" style=\"--h:hsl(330 85% 62%)\"><i></i></span></li></ol>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-route{position:relative;display:flex;align-items:center;list-style:none;margin:0;padding:0;height:44px;width:340px;background:#050a14} .ds-route::before{content:\"\";position:absolute;left:4%;right:4%;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,hsl(210 80% 60%),hsl(12 80% 60%),hsl(36 80% 60%),hsl(26 80% 60%),hsl(188 80% 60%),hsl(50 80% 60%),hsl(95 80% 60%),hsl(165 80% 60%),hsl(232 80% 60%),hsl(275 80% 60%),hsl(312 80% 60%),hsl(352 80% 60%),hsl(140 80% 60%),hsl(255 80% 60%),hsl(68 80% 60%),hsl(330 80% 60%));opacity:.55} .ds-route li{flex:1;display:flex;justify-content:center} .ds-st{position:relative;width:100%;max-width:44px;height:44px;display:grid;place-items:center} .ds-st i{display:block;width:10px;height:10px;transform:rotate(45deg);background:var(--h);transition:transform .2s} .ds-st.boss i{width:16px;height:15px;transform:none;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)} .ds-st.open i{box-shadow:0 0 0 2px var(--fg)} .ds-st.boss.open i{box-shadow:inset 0 0 0 3px var(--fg)} .ds-st.lk i{background:#050a14;box-shadow:inset 0 0 0 2px var(--h);opacity:.7} .ds-st[aria-current=true] i{transform:rotate(45deg) scale(1.45)} .ds-st.boss[aria-current=true] i{transform:scale(1.3)} .ds-st[aria-current=true]::after{content:\"\";position:absolute;left:50%;bottom:0;width:12px;height:10px;margin-left:-6px;background:var(--fg);clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%)}"
     },
     {
       "name": "Badge",
@@ -932,9 +1141,25 @@
       "name": "Leaderboard",
       "kind": "custom",
       "refersTo": "leaderboard",
-      "description": "Up to five runs as a centred max-content table; accent diamond for a won run, newest run in accent.",
-      "html": "<section class=\"ds-board\"><h2 class=\"ds-bh\">Bestenliste</h2><ol><li class=\"ds-nw\"><span class=\"ds-rk\">1.</span><span class=\"ds-sc\">473.200</span><span class=\"ds-sx\">S12<i class=\"ds-dia\"></i></span></li><li><span class=\"ds-rk\">2.</span><span class=\"ds-sc\">41.350</span><span class=\"ds-sx\">S08</span></li></ol></section>",
-      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-board{text-align:center} .ds-bh{margin:0 0 .6em;font:800 14px Orbitron,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--fg2)} .ds-board ol{width:max-content;list-style:none;margin:0 auto;padding:0;font:700 17px/1 Orbitron,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--fg)} .ds-board li{display:grid;grid-template-columns:2em 7.2em 4.2em;align-items:center;gap:.6em;padding:.38em 0;border-bottom:1px solid rgba(200,230,255,.16)} .ds-board li:last-child{border-bottom:0} .ds-rk{color:var(--fg2);text-align:left} .ds-sc{text-align:right} .ds-sx{display:flex;align-items:center;justify-content:flex-end;gap:.45em;color:var(--fg2);font-size:.82em} .ds-dia{display:inline-block;width:.62em;height:.62em;transform:rotate(45deg);background:var(--acc)} .ds-nw .ds-rk,.ds-nw .ds-sc{color:var(--acc)}"
+      "description": "Runs as a centred max-content table: rank, initials, score, sector; accent diamond for a won run, accent hexagon for a run without retry, muted letter codes for difficulty and assists; newest run in accent.",
+      "html": "<section class=\"ds-board\"><h2 class=\"ds-bh\">Bestenliste</h2><ol><li class=\"ds-nw\"><span class=\"ds-rk\">1.</span><span class=\"ds-in\">OZH</span><span class=\"ds-sc\">473.200</span><span class=\"ds-sx\">S16<i class=\"ds-dia\"></i><i class=\"ds-hxm\"></i><span class=\"ds-kz\">V</span></span></li><li><span class=\"ds-rk\">2.</span><span class=\"ds-in\">AAA</span><span class=\"ds-sc\">41.350</span><span class=\"ds-sx\">S08<span class=\"ds-kz\">EH</span></span></li><li><span class=\"ds-rk\">3.</span><span class=\"ds-in\">···</span><span class=\"ds-sc\">18.900</span><span class=\"ds-sx\">S05</span></li></ol></section>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-board{text-align:center} .ds-bh{margin:0 0 .6em;font:800 14px Orbitron,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--fg2)} .ds-board ol{width:max-content;list-style:none;margin:0 auto;padding:0;font:700 17px/1 Orbitron,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--fg)} .ds-board li{display:grid;grid-template-columns:1.5em 2.7em 6.2em 5.6em;align-items:center;gap:.6em;padding:.38em 0;border-bottom:1px solid rgba(200,230,255,.16)} .ds-board li:last-child{border-bottom:0} .ds-rk{color:var(--fg2);text-align:left} .ds-in{text-align:left;letter-spacing:.08em} .ds-sc{text-align:right} .ds-sx{display:flex;align-items:center;justify-content:flex-end;gap:.45em;color:var(--fg2);font-size:.82em} .ds-dia{display:inline-block;width:.62em;height:.62em;transform:rotate(45deg);background:var(--acc)} .ds-hxm{display:inline-block;width:1.05em;height:.95em;background:var(--acc);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)} .ds-kz{letter-spacing:.06em} .ds-nw .ds-rk,.ds-nw .ds-sc,.ds-nw .ds-in{color:var(--acc)}"
+    },
+    {
+      "name": "Settings Rows",
+      "kind": "custom",
+      "refersTo": "slider",
+      "description": "Settings page rows: accent group heading, Orbitron name with one sans explanation line, a segmented switch or a slider with a hexagon thumb, hairline between rows.",
+      "html": "<div class=\"ds-set\"><h3 class=\"ds-gh\">Spiel</h3><div class=\"ds-sr\"><div class=\"ds-sl\"><span class=\"ds-sn\">Geschossformen</span><span class=\"ds-sd\">Unterscheidet Geschosse zusätzlich zur Farbe durch Kreis, Raute und Dreieck.</span></div><div class=\"ds-sg\" role=\"radiogroup\"><button type=\"button\" role=\"radio\" aria-checked=\"true\">Aus</button><button type=\"button\" role=\"radio\" aria-checked=\"false\">An</button></div></div><div class=\"ds-sr\"><div class=\"ds-sl\"><span class=\"ds-sn\">Wackeln und Blitze</span><span class=\"ds-sd\">Stärke von Bildwackeln und hellen Blitzen.</span></div><div class=\"ds-rw\"><input type=\"range\" class=\"ds-rg\" min=\"0\" max=\"100\" step=\"10\" value=\"70\" aria-label=\"Wackeln und Blitze\"><output>70 %</output></div></div></div>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-sg{display:flex;gap:2px;--cut:12px} .ds-sg button{position:relative;isolation:isolate;flex:1 1 auto;min-height:44px;border:0;padding:0 .9em;cursor:pointer;background:var(--line);color:var(--fg);font:700 13px Orbitron,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap} .ds-sg button::before{content:'';position:absolute;inset:1.5px;z-index:-1;background:#07101e;clip-path:inherit} .ds-sg button:first-child{clip-path:polygon(var(--cut) 0,100% 0,100% 100%,var(--cut) 100%,0 50%)} .ds-sg button:last-child{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% 50%,calc(100% - var(--cut)) 100%,0 100%)} .ds-sg button:hover{background:var(--fg)} .ds-sg button[aria-checked=true]{background:var(--acc);color:var(--ink)} .ds-sg button[aria-checked=true]::before,.ds-sg button:focus-visible::before{display:none} .ds-sg button:focus-visible{outline:none;background:var(--fg);color:var(--ink)} .ds-set{width:380px;color:var(--fg)} .ds-gh{margin:0 0 .1em;font:800 12px Orbitron,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)} .ds-sr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:.75em 0;border-bottom:1px solid rgba(200,230,255,.16)} .ds-sl{flex:1 1 11em;min-width:0} .ds-sn{display:block;font:700 14px Orbitron,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase} .ds-sd{display:block;margin:.25em 0 0;font:500 14px/1.4 'Segoe UI',system-ui,sans-serif;color:var(--fg2)} .ds-sr .ds-sg{flex:0 0 auto} .ds-rw{display:flex;align-items:center;gap:10px;flex:0 0 auto} .ds-rw output{min-width:3.2em;text-align:right;font:700 14px Orbitron,system-ui,sans-serif;font-variant-numeric:tabular-nums} .ds-rg{-webkit-appearance:none;appearance:none;width:150px;height:44px;margin:0;background:none;cursor:pointer} .ds-rg::-webkit-slider-runnable-track{height:2px;background:var(--line)} .ds-rg::-moz-range-track{height:2px;background:var(--line)} .ds-rg::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:22px;margin-top:-10px;border:0;border-radius:0;background:var(--acc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)} .ds-rg::-moz-range-thumb{width:20px;height:22px;border:0;border-radius:0;background:var(--acc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)} .ds-rg:focus-visible{outline:2px solid var(--fg);outline-offset:0}"
+    },
+    {
+      "name": "Initials Field",
+      "kind": "input",
+      "refersTo": "initials-field",
+      "description": "Three-character initials on result screens: no box, a 2px accent underline.",
+      "html": "<label class=\"ds-inr\">Initialen für die Bestenliste<input class=\"ds-ini\" maxlength=\"3\" autocomplete=\"off\" spellcheck=\"false\" value=\"OZH\"></label>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-inr{display:flex;align-items:center;gap:.9em;font:500 15px/1.3 'Segoe UI',system-ui,sans-serif;color:var(--fg2)} .ds-ini{width:3.6em;padding:.2em 0;border:0;border-bottom:2px solid var(--acc);border-radius:0;background:none;color:var(--fg);font:700 1.25em Orbitron,system-ui,sans-serif;letter-spacing:.22em;text-indent:.22em;text-align:center;text-transform:uppercase;caret-color:var(--acc)} .ds-ini::selection{background:var(--acc);color:var(--ink)} .ds-ini:focus-visible{outline:2px solid var(--fg);outline-offset:4px}"
     }
   ],
   "narrative": {
@@ -943,8 +1168,8 @@
     "keyCharacteristics": [
       "Portrait stage 480 units wide, height 640–980, scaled as a whole by one unit (`--u`).",
       "Sector hue is the only variable colour; everything else is ink, two foregrounds, and one hairline.",
-      "Hex-ended text buttons echo the hexagonal power-ups; icon buttons are plain circles.",
-      "Flat: no box shadows on UI, no cards, scrims only behind dialogs, result screens and the title demo.",
+      "Hex-ended text buttons and segmented controls echo the hexagonal power-ups; icon buttons are plain circles.",
+      "Flat: no box shadows on UI, no cards, scrims only behind dialogs, result screens, the title demo and the in-flight radio line.",
       "The title screen is a dimmed live demo with arcade furniture (1UP/HI, leaderboard, blinking START), centred where every other screen is left-aligned.",
       "Big tabular sector numerals in the accent, uppercase Orbitron names, quiet sans meta lines."
     ],
@@ -988,17 +1213,22 @@
     "dos": [
       "**Do** derive every new sector colour from its hue with `accFor()` and the sky formula; check the 7.5:1 floor against #03060d.",
       "**Do** place new screens on the sector sky with the numeral, name and meta column at the lower left and the primary action at full width above the route bar.",
-      "**Do** use hex-ended bars for every text button and 44px circles for icon-only buttons; the title screen's START call and underlined text links are its only exception.",
+      "**Do** use hex-ended bars for every text button and 44px circles for icon-only buttons; the title screen's START call and underlined text links (also the savegame actions on the settings page) are the only exception.",
+      "**Do** use the segmented control for a choice between two or three values, on/off included, and the hexagon-thumb slider for a 0–100 % level; mark the selected segment with the accent fill and ink text.",
       "**Do** size UI type and spacing as `max(floor, n × --u)` so the stage scales as one piece.",
       "**Do** use an ink scrim (`rgba(3,6,13,.55–.92)`) when text must sit over busy sky; increase the alpha rather than adding a surface.",
-      "**Do** give every motion a reduced-motion crossfade, and stop any blinking under reduced motion."
+      "**Do** give every motion a reduced-motion crossfade, and stop any blinking or pulsing under reduced motion; scale shake and flash by the player's \"Wackeln und Blitze\" setting on top.",
+      "**Do** draw a sector's own hazard in that sector's accent and show a marked warning before it can hit.",
+      "**Do** keep in-flight messages on the radio line at the bottom edge, drawn under ships and bullets."
     ],
     "donts": [
       "**Don't** put UI text or controls on cards, panels or rounded boxes with a border and fill.",
       "**Don't** add glows, outer shadows or neon rims to UI chrome; additive light belongs to in-game effects only.",
       "**Don't** hand-pick sector accents or reuse one sector's accent on another's screen.",
       "**Don't** set sentences in Orbitron or names and numbers in the body sans.",
-      "**Don't** hide locked sectors; dim and outline them instead."
+      "**Don't** hide locked sectors; dim and outline them instead.",
+      "**Don't** add toggle switches, checkboxes, dropdowns or round slider knobs; a switch is a two-segment control and a thumb is a hexagon.",
+      "**Don't** add a setting that does not remove a barrier, depend on device or hand, or change what a score is worth."
     ]
   }
 }
