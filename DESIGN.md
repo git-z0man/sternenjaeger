@@ -21,6 +21,10 @@ colors:
   accent-s10-kuiper: "#c780fa"
   accent-s11-oort: "#f96cdd"
   accent-s12-mothership: "#f97687"
+  accent-s13-jump-gate: "#59f88e"
+  accent-s14-dark-cloud: "#ad93fb"
+  accent-s15-binary-star: "#e3f859"
+  accent-s16-throne-world: "#f96cb3"
   pickup-weapon: "#4dffb8"
   pickup-hull: "#ff7a9c"
   pickup-emp: "#ffd23d"
@@ -36,9 +40,14 @@ colors:
   enemy-weaver: "#4dffb8"
   enemy-mine: "#ffd23d"
   enemy-rock: "#b79a82"
+  enemy-lancer: "#6aa8ff"
+  enemy-turret: "#ffd76a"
   boss-1: "#ff9a3d"
   boss-2: "#4dd6ff"
   boss-3: "#ff4f6d"
+  boss-4: "#ffd76a"
+  boss-4-dark: "#3d2c05"
+  boss-4-core: "#ff6ad5"
   boss-rage: "#ff2d2d"
   hud-label: "#bfeaff"
   hud-danger: "#ff4f6d"
@@ -110,6 +119,16 @@ typography:
     fontSize: "max(11px, calc(var(--u) * 12px))"
     fontWeight: 800
     letterSpacing: "0.12em"
+  label-segment:
+    fontFamily: "Orbitron, 'Segoe UI', system-ui, sans-serif"
+    fontSize: "max(11px, calc(var(--u) * 13px))"
+    fontWeight: 700
+    letterSpacing: "0.06em"
+  setting-name:
+    fontFamily: "Orbitron, 'Segoe UI', system-ui, sans-serif"
+    fontSize: "max(13px, calc(var(--u) * 14px))"
+    fontWeight: 700
+    letterSpacing: "0.06em"
   numeric:
     fontFamily: "Orbitron, 'Segoe UI', system-ui, sans-serif"
     fontSize: "max(12px, calc(var(--u) * 13px))"
@@ -132,16 +151,22 @@ typography:
     fontSize: "max(12px, calc(var(--u) * 13px))"
     fontWeight: 500
     lineHeight: 1.35
+  code:
+    fontFamily: "ui-monospace, Menlo, Consolas, monospace"
+    fontSize: "12px"
+    lineHeight: 1.4
 rounded:
   none: "0"
   round: "50%"
 spacing:
   route-gap: "2px"
+  segment-gap: "2px"
   xs: "8px"
   sm: "10px"
   md: "12px"
   gutter: "max(16px, calc(var(--u) * 24px))"
   hex-cut: "max(12px, calc(var(--u) * 16px))"
+  hex-cut-segment: "max(9px, calc(var(--u) * 12px))"
 components:
   button-primary:
     backgroundColor: "{colors.accent-default}"
@@ -201,6 +226,41 @@ components:
     typography: "{typography.label-small}"
     rounded: "{rounded.none}"
     padding: ".45em .9em"
+  segment:
+    backgroundColor: "{colors.hull-fill}"
+    textColor: "{colors.fg}"
+    typography: "{typography.label-segment}"
+    rounded: "{rounded.none}"
+    padding: "0 .9em"
+    height: "44px"
+  segment-selected:
+    backgroundColor: "{colors.accent-default}"
+    textColor: "{colors.ink}"
+  segment-focus:
+    backgroundColor: "{colors.fg}"
+    textColor: "{colors.ink}"
+  slider:
+    width: "150px"
+    height: "44px"
+  slider-thumb:
+    backgroundColor: "{colors.accent-default}"
+    rounded: "{rounded.none}"
+    width: "20px"
+    height: "22px"
+  initials-field:
+    textColor: "{colors.fg}"
+    rounded: "{rounded.none}"
+    padding: ".2em 0"
+    width: "3.6em"
+  code-field:
+    textColor: "{colors.fg}"
+    typography: "{typography.code}"
+    rounded: "{rounded.none}"
+    padding: "8px"
+  clean-run-mark:
+    backgroundColor: "{colors.accent-default}"
+    width: "1.05em"
+    height: ".95em"
 ---
 
 # Design System: Sternenjäger
@@ -220,8 +280,8 @@ The way in is an arcade cabinet in attract mode. Before the sector select, the g
 **Key Characteristics:**
 - Portrait stage 480 units wide, height 640–980, scaled as a whole by one unit (`--u`).
 - Sector hue is the only variable colour; everything else is ink, two foregrounds, and one hairline.
-- Hex-ended text buttons echo the hexagonal power-ups; icon buttons are plain circles.
-- Flat: no box shadows on UI, no cards, scrims only behind dialogs, result screens and the title demo.
+- Hex-ended text buttons and segmented controls echo the hexagonal power-ups; icon buttons are plain circles.
+- Flat: no box shadows on UI, no cards, scrims only behind dialogs, result screens, the title demo and the in-flight radio line.
 - The title screen is a dimmed live demo with arcade furniture (1UP/HI, leaderboard, blinking START), centred where every other screen is left-aligned.
 - Big tabular sector numerals in the accent, uppercase Orbitron names, quiet sans meta lines.
 
@@ -230,12 +290,12 @@ The way in is an arcade cabinet in attract mode. Before the sector select, the g
 A near-black ink world with pale ice-blue text and one hue that changes with every sector.
 
 ### Primary
-- **Sector Accent** (`--acc`, one value per sector, `accent-s01…s12`): filled primary buttons, the sector numeral, the inline boss tag, result badges, and on the title screen the 1UP/HI labels, the START call, the win pill, the win diamonds and the newest leaderboard row (there it follows the sector the demo is flying). It is never authored by hand. `accFor(hue)` takes the sector hue at 92% saturation and raises HSL lightness from 66% in 2% steps until the colour reaches 7.5:1 against ink (#03060d). Warm and green hues stop at 66%; Neptune, Kuiper, Oort and Mothership rise to 70–76%. Ink text on the accent therefore always clears 7.5:1 as well.
+- **Sector Accent** (`--acc`, one value per sector, `accent-s01…s16`): filled primary buttons, the selected segment of a segmented control, the slider thumb, settings group headings, the underline of the initials field, the sector numeral, the inline boss tag, result badges, and on the title screen the 1UP/HI labels, the START call, the win pill, the win diamonds, the clean-run hexagons and the newest leaderboard row (there it follows the sector the demo is flying). In flight the canvas resolves the same value for the sector hazards and the sender label of the radio line. It is never authored by hand. `accFor(hue)` takes the sector hue at 92% saturation and raises HSL lightness from 66% in 2% steps until the colour reaches 7.5:1 against ink (#03060d). Warm and green hues stop at 66% (Sprungtor and Doppelstern among them); Neptune, Kuiper, Oort, Mothership and Thronwelt rise to 70–76%, Dunkelwolke to 78%. Ink text on the accent therefore always clears 7.5:1 as well.
 - **Stage Ice** (`accent-default`): the fallback accent on `#stage` before a sector is set, the in-flight sector banner, the score pickup, and the player's hit bursts.
 
 ### Secondary
-- **Sector Hue Family**: each sector's raw hue also drives values derived inline rather than stored: the sky (`hsl(h, 60%·sat, 5%)` to `hsl(h+30, 55%·sat, 13%)` top to bottom, mirrored onto the page body around the stage through `--sky0/--sky1`), the route station (`hsl(h 85% 62%)`), the route line (a 12-stop gradient at `hsl(h 80% 60%)`), and the dashed outline round a locked planet (`hsl(h, 60%, 70%)`).
-- **Planet Pigments** (`SECT[].pc = [hue, saturation weight]`): each planet uses its own hue, which is deliberately not the sky hue (Lunar grey-blue 215/10, Mars rust 12/62, Jupiter ochre 34/52, Europa ice 200/22, Neptune deep blue 220/68…). Bodies are radial gradients from 40% to 17% lightness with a crescent shadow at 5%, so planets stay darker than all text.
+- **Sector Hue Family**: each sector's raw hue also drives values derived inline rather than stored: the sky (`hsl(h, 60%·sat, 5%)` to `hsl(h+30, 55%·sat, 13%)` top to bottom, mirrored onto the page body around the stage through `--sky0/--sky1`), the route station (`hsl(h 85% 62%)`), the route line (a gradient with one stop per sector, sixteen in all, at `hsl(h 80% 60%)`), and the dashed outline round a locked planet (`hsl(h, 60%, 70%)`; the two bodies that are not discs, the mothership and the jump gate, take no outline).
+- **Planet Pigments** (`SECT[].pc = [hue, saturation weight]`): each planet uses its own hue, which is deliberately not the sky hue (Lunar grey-blue 215/10, Mars rust 12/62, Jupiter ochre 34/52, Europa ice 200/22, Neptune deep blue 220/68…; beyond the jump gate: Sprungtor green 150/40, Dunkelwolke violet 262/26, Doppelstern gold 44/80, Thronwelt magenta 322/46). Bodies are radial gradients from 40% to 17% lightness with a crescent shadow at 5%, so planets stay darker than all text. The Doppelstern's sun is held to the same range (44% to 24%); only small lights are brighter: its blue companion (`hsl(205, 60%, 58%)`), the twelve lamps on the jump gate (66%) and the city lights of the Thronwelt (72%).
 
 ### Tertiary
 - **Pickup Set** (`pickup-weapon`, `pickup-hull`, `pickup-emp`, `pickup-score`): mint, rose, amber and ice. Each is used on the in-game hexagon, its float text, and the hexagon chips in the controls dialog. Mint and amber double as the hull bar's healthy and warning states.
@@ -248,7 +308,9 @@ A near-black ink world with pale ice-blue text and one hue that changes with eve
 - **Hull Fill / Stage Fill** (`hull-fill`, `stage-fill`): the dark interior of secondary buttons and the stage behind the canvas and locked route stations.
 
 ### In-game palette (hard-coded, outside CSS tokens)
-The game world colours live as JS literals, not custom properties: `ECOL` (drone coral, fighter orange, kamikaze magenta, heavy violet, weaver mint, mine amber, rock taupe), `BCOL` boss bullets (#ff9a3d, #ff4fd8, #ffe14d, each with a white core), boss bodies by kind (orange, cyan, red, turning `boss-rage` below 40% HP), the player ship (`player-hull`, `player-trim`, `player-canopy`, flame #ff8a2a/#fff3a0) and the canvas HUD (`hud-label`, white score, amber multiplier). They are recorded here because they are reused, but they do not follow the sector accent. The fixed `accent-default` in-flight banner is the most visible example.
+The game world colours live as JS literals, not custom properties: `ECOL` (drone coral, fighter orange, kamikaze magenta, heavy violet, weaver mint, mine amber, rock taupe, lancer blue `enemy-lancer`, turret gold `enemy-turret`), `BCOL` boss bullets (#ff9a3d, #ff4fd8, #ffe14d, each with a white core), boss bodies by kind (orange, cyan, red, turning `boss-rage` below 40% HP; boss 4, "Die Krone", is gold `boss-4` with a dark inlay `boss-4-dark` and a magenta core `boss-4-core` that turns `boss-rage` in its last phase; its two turrets share the gold, the inlay and the core), the player ship (`player-hull`, `player-trim`, `player-canopy`, flame #ff8a2a/#fff3a0) and the canvas HUD (`hud-label`, white score, amber multiplier). They are recorded here because they are reused, but they do not follow the sector accent. The fixed `accent-default` in-flight banner is the most visible example; the shield ring round the Krone's core while its turrets stand uses the same ice (`rgba(127,227,255,α)`). Neutral marks in play stay off the palette: the hit zone is a white dot on an ink ring, graze sparks are white, the lancer's aim line is a dashed drone coral (`rgba(255,93,115,α)`), and "KETTE GERISSEN" floats in Frost Grey.
+
+Two things in flight do follow the sector: the **sector hazards** of sectors 13–15 (Sprungblitz, Schwerefalle, Sonnenwind marker) and the sender label of the radio line are drawn in `accFor(hue)` of the sector being flown, so a danger that belongs to the place wears the place's colour and never an enemy colour.
 
 ### Named Rules
 **The One Hue Rule.** A sector supplies exactly one hue; sky, station, route segment and accent are all derived from it. Never pick a sector colour by eye.
@@ -265,21 +327,25 @@ The game world colours live as JS literals, not custom properties: `ECOL` (drone
 **Character:** Orbitron is the instrument panel: square, wide, uppercase, used for anything you read at a glance (names, numbers, commands). The system sans is the briefing voice for full sentences, kept small and in Frost Grey so it never competes.
 
 ### Hierarchy
-- **Display** (900, max(44px, 76u), lh 1, −0.02em, tabular): the two-digit sector numeral (`01`–`12`) in the accent. It anchors the menu and every result screen.
+- **Display** (900, max(44px, 76u), lh 1, −0.02em, tabular): the two-digit sector numeral (`01`–`16`) in the accent. It anchors the menu and every result screen.
 - **Headline** (900, max(20px, 30u), lh 1.08, 0.03em, uppercase): sector name or result statement ("Jupiter-Station gesichert"), directly under the numeral. Breaks anywhere rather than overflow.
-- **Dialog Headline** (900, max(26px, 40u), lh 1.05, uppercase): "Pause", "Steuerung".
+- **Dialog Headline** (900, max(26px, 40u), lh 1.05, uppercase): "Pause", "Steuerung". "Einstellungen" uses the same style at max(18px, 28u) so it fits beside its close button.
 - **Title** (900, container-fitted clamp 13px to 30u, 0.06em, uppercase, no wrap): the game name, top left of the sector select, sized to fit next to its three icon buttons.
 - **Logo** (900, container-fitted clamp 24px to 50u, 0.05em, lh 1, uppercase): the game name as the centred logo of the title screen only.
 - **Press** (900, container-fitted clamp 15px to 26u, 0.14em, uppercase, no wrap): the START call, in the accent.
 - **Arcade Label / Value** (800 max(11px, 13u) 0.14em in the accent / 700 max(14px, 18u) tabular in Ice White): the 1UP and HI line.
-- **Leaderboard** (700, max(14px, 17u), lh 1, tabular): leaderboard rows; the sector column at 0.82em. Its heading ("Bestenliste") is Orbitron 800 max(12px, 14u), 0.2em, uppercase, Frost Grey.
+- **Leaderboard** (700, max(14px, 17u), lh 1, tabular): leaderboard rows; initials tracked 0.08em, the sector column at 0.82em, its letter codes tracked 0.06em. Its heading ("Bestenliste") is Orbitron 800 max(12px, 14u), 0.2em, uppercase, Frost Grey.
 - **Label Primary / Secondary** (800 at max(15px, 18u), 0.14em / 700 at max(13px, 15u), 0.1em, uppercase): button text.
-- **Label Small** (800, max(11px, 12u), 0.12em, uppercase): badges and the inline boss tag (0.82em of its line).
+- **Label Small** (800, max(11px, 12u), 0.12em, uppercase): badges and the inline boss tag (0.82em of its line). Settings group headings ("Spiel", "Steuerung", "Ton", "Spielstand") use the same weight and size at 0.2em in the accent.
+- **Label Segment** (700, max(11px, 13u), 0.06em, uppercase, no wrap): the options of a segmented control.
+- **Setting Name** (700, max(13px, 14u), 0.06em, uppercase): the name of a settings row; the slider's percent readout uses the same size, tabular, right-aligned.
 - **Numeric** (600, max(12px, 13u), tabular): the overall record line; stats values use Orbitron 700 at body size, right-aligned.
 - **Body** (Segoe UI 500, max(14px, 15u), lh 1.45, max 34em): meta lines, stats labels, controls text. Emphasised values inside are `fg` 600 tabular.
-- **Body Small** (500, max(13px, 14u), lh 1.4, centred, balanced, max 30em): the one-time first-run hint.
+- **Body Small** (500, max(13px, 14u), lh 1.4, Frost Grey): the single explanation line under a setting name. (The centred first-run hint that used this size is no longer on the menu; first-flight hints now arrive over the radio line.)
+- **Initials** (Orbitron 700 at 1.25em of the Body label beside it, 0.22em, uppercase, centred): the three-character initials field on result screens.
+- **Code** (ui-monospace, Menlo, Consolas; 12px, lh 1.4, break anywhere): the savegame code textarea only. It is the one monospace in the system and is not for UI labels.
 - **Byline** (Segoe UI 500, max(12px, 13u), lh 1.35; max(13px, 15u) under the logo): "Idee: **Old Zitterhand**", prefix in Frost Grey, name in Ice White 600. It appears under the title on the sector select and under the logo on the title screen.
-- **Canvas HUD** (Orbitron px on the 480-unit canvas): labels 700 10px, score 700 18px, float text and multiplier 700 13px, banner 900 34px with 500 15px subline.
+- **Canvas HUD** (Orbitron px on the 480-unit canvas): labels 700 10px, score 700 18px, float text and multiplier 700 13px, banner 900 34px with 500 15px subline, the radio line's sender label 700 10px. The radio text itself is the body sans (500 14px, Ice White), the only sans on the canvas, because it is a sentence.
 
 ### Named Rules
 **The Floor-and-Scale Rule.** Every UI size is `max(floor px, n × --u)`: it scales with the stage but never falls below a legible floor on small phones.
@@ -290,47 +356,69 @@ The game world colours live as JS literals, not custom properties: `ECOL` (drone
 
 The stage is a fixed-width world (480 units) whose height adapts to the viewport between 640 and 980 units; the whole stage then scales by `--u` and is centred. Outside it, the page body repeats the current sky gradient (and dims with dialogs) so letterboxing reads as more sky.
 
-Scenes are full-stage flex columns with `--gut` (max(16px, 24u)) padding on three sides and max(8px, 12u) at the bottom. The menu composition, top to bottom: title and record left / icon buttons right; empty sky with the planet in the upper third (planets alternate left and right at 32% and 68% width); from mid-screen, left-aligned, the numeral, name and meta line; a reserved ship slot (104u, min 62px) where the idle ship is placed from DOM geometry; the primary action at full width; the route bar. Result screens reuse the same lower column with stats in place of the meta line. Gaps are small and fixed: 8px between icon buttons and badges, 10px between action buttons, 12px in the top row, 2px across the route.
+Scenes are full-stage flex columns with `--gut` (max(16px, 24u)) padding on three sides and max(8px, 12u) at the bottom. The menu composition, top to bottom: title and record left / icon buttons right; empty sky with the planet in the upper third (planets alternate left and right at 32% and 68% width); from mid-screen, left-aligned, the numeral, name and meta line; a reserved ship slot (104u, min 62px) where the idle ship is placed from DOM geometry; the difficulty row (a full-width segmented control, 10px above the action); the primary action at full width; the route bar. Result screens reuse the same lower column with stats in place of the meta line. Gaps are small and fixed: 8px between icon buttons and badges, 10px between action buttons, 12px in the top row, 2px across the route.
 
-The **title screen** is the one centred composition: a full-stage column with the 1UP / HI / tools line at the top, the logo block pushed down with `margin-top:auto`, the leaderboard (a max-content table centred in the column, rank 2em / score 7.2em / sector 4.2em), and the START block pushed to the bottom with the goal line and secondary links (gaps 4px × 18px, wrapping). The demo ship's height is placed in the gap between leaderboard and START from DOM geometry. The arcade line is a `1fr auto 1fr` grid (1UP left, HI centred, tools right).
+The **title screen** is the one centred composition: a full-stage column with the 1UP / HI / tools line at the top, the logo block pushed down with `margin-top:auto`, the leaderboard (a max-content table centred in the column, rank 1.5em / initials 2.7em / score 6.2em / sector and marks 5.6em), and the START block pushed to the bottom with the goal line and secondary links (gaps 4px × 18px, wrapping). The demo ship's height is placed in the gap between leaderboard and START from DOM geometry. The arcade line is a `1fr auto 1fr` grid (1UP left, HI centred, tools right).
 
-There are no viewport breakpoints. Landscape and 320px widths are handled by the same scale unit and the container-fitted titles. Three container rules exist: below a 400px container the icon buttons in the top tools shrink to 40px with 4px gaps (a drift under the 44px hit target, recorded here, not a rule to copy) and the arcade line widens into the gutters up to 400px; below 370px the arcade tools take their own row above 1UP/HI. A stage shorter than 600px shows three leaderboard rows instead of five.
+There are no viewport breakpoints. Landscape and 320px widths are handled by the same scale unit and the container-fitted titles. Four container rules exist: below a 400px container the icon buttons in the top tools shrink to 40px with 4px gaps (a drift under the 44px hit target, recorded here, not a rule to copy), the route markers shrink (diamonds 8px, boss hexagons 12×11) so sixteen stations still read as separate points, and the arcade line widens into the gutters up to 400px; below 370px the arcade tools take their own row above 1UP/HI; below 350px the leaderboard drops its letter codes and the last column narrows to 4.2em. A stage shorter than 600px shows three leaderboard rows instead of five.
+
+The **settings page** is the one long screen: a single column (max 470px) aligned to the top of its scrim that scrolls vertically inside the stage. Each row is a wrapping flex line with 8px × 16px gaps: name and explanation take the free width (basis 11em), the control keeps its natural width at the right and drops under the text when the row gets too narrow. Rows are separated by the faint `rgba(200,230,255,.16)` rule used in the leaderboard; group headings sit 1.7em above their first row.
+
+In flight the **radio line** sits at the top, 64 units down, just under the HUD, 456 units wide from 12 units in. It moved there because on a phone the steering finger covers the bottom edge. It speaks only in calm moments (before the first wave, during the boss warning), never during combat.
 
 ## Elevation & Depth
 
 UI chrome is flat. Depth belongs to the world: the sky gradient, the planet's radial shading and crescent shadow, three star layers moving at 22/55/120 units/s, and the ship in front. The only UI shadow is a legibility text shadow (`0 1px 3px rgba(0,0,0,.6)`) on scene text, removed on filled controls.
 
-Darkening is done with ink scrims, never with raised surfaces: result screens get a canvas gradient from transparent at 15% height to `rgba(3,6,13,.55)` at 60%; the pause dialog sits on `rgba(3,6,13,.82)`; the controls dialog on `.92`; the title screen veils the whole demo frame with `rgba(3,6,13,.6)` on the canvas, and the page body around the stage dims to the same `.6`.
+Darkening is done with ink scrims, never with raised surfaces: result screens get a canvas gradient from transparent at 15% height to `rgba(3,6,13,.55)` at 60%; the pause dialog and the settings page sit on `rgba(3,6,13,.82)`; the controls dialog on `.92`; the in-flight radio line is a plain `rgba(3,6,13,.72)` rectangle drawn on the canvas under ships and bullets, so nothing that can hit the player is ever covered; the title screen veils the whole demo frame with `rgba(3,6,13,.6)` on the canvas, and the page body around the stage dims to the same `.6`.
 
 ### Named Rules
 **The No Card Rule.** Text and controls sit on the sky or on a scrim, never in a box with its own background, border or radius. Dialog content (`.box`) has no fill at all.
 
+Settings rows follow this: they are lines of text divided by a hairline, not tiles.
+
 **The Light Is Additive Rule.** In play, explosions, sparks and EMP rings use additive (`lighter`) blending; that is the game's own light. UI elements never get glows or outer shadows.
+
+The Sprungblitz strike is additive too (a 26-unit accent column with a white core, fading over 0.4s); its dashed warning, the Schwerefalle and the Sonnenwind marker are flat fills.
 
 ## Shapes
 
-Two silhouettes and one exception. Text buttons and the lock notice are **hex-ended bars**: a clip-path polygon with pointed ends whose cut is max(12px, 16u). Rims are not borders but a 1.5px (secondary) or 3px (primary focus) inset `::before` layer clipped to the same polygon. Icon buttons are **circles** (44px). The power-up chips and boss stations are **pointy-sided hexagons** matching the in-game pickups. Ordinary route stations are **10px diamonds** (rotated squares); the same rotated square (0.62em, current colour) marks a won campaign in the win pill and on leaderboard rows. The START call is flanked by two **drawn clip-path triangles** pointing inwards (0.55 × 0.7em). Ships and debris are flat filled polygons with no strokes; asteroids are irregular polygons with a 2px rim.
+Two silhouettes and one exception. Text buttons and the lock notice are **hex-ended bars**: a clip-path polygon with pointed ends whose cut is max(12px, 16u). Rims are not borders but a 1.5px (secondary) or 3px (primary focus) inset `::before` layer clipped to the same polygon. A **segmented control** is one such bar cut into pieces: only the outer ends are pointed (cut max(9px, 12u)), inner edges are square, and a 2px gap separates the segments. Icon buttons are **circles** (44px). The power-up chips and boss stations are **pointy-sided hexagons** matching the in-game pickups; the slider thumb is the pickup hexagon at 20×22px, and the leaderboard's clean-run mark is the boss-station hexagon at 1.05 × 0.95em. Ordinary route stations are **10px diamonds** (rotated squares); the same rotated square (0.62em, current colour) marks a won campaign in the win pill and on leaderboard rows. The START call is flanked by two **drawn clip-path triangles** pointing inwards (0.55 × 0.7em). Ships and debris are flat filled polygons with no strokes; asteroids are irregular polygons with a 2px rim.
+
+The hexagon also carries the world beyond the jump gate. Four **planet treatments** leave the plain disc-with-crescent: sector 13 is a jump gate, a twelve-sided ring (slightly tilted and flattened) round a near-black opening with three concentric twelve-sided hairlines and twelve square lamps; sector 14 is a rogue planet whose crescent shadow swallows almost the whole disc (90% opacity, 1.12 r), with six faint cloud ellipses (16% opacity) drifting wider than the body; sector 15 is a dimmed binary star, a large sun with a few dark spots, a small blue companion at 0.3 r and a translucent bridge of matter between them; sector 16 is a ringed world (ring 1.5 × 0.2 r) with 34 small square city lights on its night side. The **sector hazards** are drawn from the same kit: the Sprungblitz is a 2px dashed vertical line (10/12) with a triangle at each end, then a solid column; the Schwerefalle is a rotating hexagon ring (r 27) with an ink core (r 22) and three faint 1.5px arcs out to 150 units, its reach; the Sonnenwind marker is two 4px bars along the top edge that leave the safe gap (116 units) open, each ending in a small triangle. Turrets are hexagons with a barrel; "Die Krone" is a wide crown polygon whose points face the player. With the "Geschossformen" setting on, enemy bullets differ by silhouette as well as colour: circle (orange), diamond (magenta), triangle (yellow).
 
 ## Components
 
 ### Buttons
 - **Shape:** hex-ended bar, no radius (clip-path cut max(12px, 16u)).
-- **Primary:** filled sector accent, ink text, Label Primary, full width, min height max(48px, 58u). One per screen: Starten, Weiter zu Sektor n, Nochmal versuchen, Weiter, Zurück, Zum Startbildschirm (after the campaign is won).
+- **Primary:** filled sector accent, ink text, Label Primary, full width, min height max(48px, 58u). One per screen: Starten, Weiter zu Sektor n, Nochmal versuchen, Weiter, Zurück, Fertig (settings), Zum Startbildschirm (after the campaign is won).
 - **Hover / Focus:** hover fills Ice White. Focus keeps the accent inside but leaves a 3px Ice White hex rim around it. Press nudges 1px down (.08s). Accent changes cross-fade over .3s.
-- **Secondary:** hairline hex rim over a Hull Fill interior, Ice White text, Label Secondary, min height max(44px, 52u). Hover turns the rim white; focus fills it solid white with ink text. Used for Menü, Neustart and the sound and music toggles in the pause dialog (with an inline 18px stroke icon).
+- **Secondary:** hairline hex rim over a Hull Fill interior, Ice White text, Label Secondary, min height max(44px, 52u). Hover turns the rim white; focus fills it solid white with ink text. Used for Neustart and Sektorwahl, for Einstellungen and Ton stumm in the pause dialog (with an inline 18px stroke icon), and for the savegame steps on the settings page (Code kopieren, Spielstand übernehmen, Endgültig löschen, Abbrechen).
 - **Paired actions:** primary and secondary share a wrapping row with 10px gaps; the primary grows, the secondary keeps 1.6em side padding.
 
 ### Icon Buttons
 - **Style:** 44px circle, 1px hairline ring, `rgba(3,6,13,.4)` fill, 20px stroke icon (2px, round caps and joins, inline SVG). Hover turns the ring white. In the route bar they lose ring and fill until hovered.
-- **Top tools:** the sector select carries back (chevron to the title screen; Esc does the same), music and sound; the title screen carries help, music and sound. Music is a note, and the same note with a diagonal slash when off; sound is a speaker with waves. Key N toggles music, M sound.
+- **Top tools:** the sector select and the title screen carry the same three, in this order: Stumm (a speaker with waves; an × replaces the waves when muted), Einstellungen (three slider lines with knobs) and Steuerung (help). Music no longer has a button of its own: key N still toggles it, M toggles sound, and its level is a slider on the settings page.
+- **Close:** the settings page ends its heading row with a close circle (a drawn ×); it does the same as the primary "Fertig" at the foot of the page.
 
 ### Lock Notice
 - Replaces the primary button on a locked sector: the same hex bar in `rgba(3,6,13,.55)` with Frost Grey uppercase text and a lock icon ("Freigabe nach Sektor n"). It is not interactive.
 
+### Segmented Control
+- **Shape:** one bar with hexagon-cut outer ends (cut max(9px, 12u)), 2px gaps, square inner edges; every segment is at least 44px tall with 0.9em side padding and Label Segment text.
+- **Unselected:** built like the secondary button: a Hairline layer with a 1.5px inset Hull Fill (#07101e) interior, Ice White text. Hover turns the rim Ice White.
+- **Selected:** filled with the sector accent, ink text, no rim and no text shadow. The fill, not a text colour, marks the choice.
+- **Focus:** the segment fills solid Ice White with ink text, as on the secondary button.
+- **Use:** every choice between two or three named values. On the sector screen it is the full-width difficulty row above STARTEN ("Einsteiger · Arcade · Veteran", equal thirds with the first segment 1.25× wide, 0.4em padding); arrow keys or the stick up and down step through it, and the meta line names the level its best score belongs to ("Bestwert Arcade"). On the settings page it is every switch, including plain on/off ("Aus · An").
+- It is a radio group: one segment is always selected.
+
+### Slider
+- A 150px range input with a 44px tall hit area, a 2px Hairline track and a 20×22px pointy hexagon thumb in the sector accent; no radius, no fill behind the track. Focus is a 2px Ice White outline. A tabular Orbitron percent readout sits to its right. Values move in steps of 10 from 0 to 100 %. Used for "Wackeln und Blitze", "Musik" and "Effekte".
+
 ### Title Screen (Arcade Attract Mode)
 - **Arcade line:** 1UP (score of the last run) and HI (record), each as an accent Arcade Label over an Ice White tabular Arcade Value; "00" when empty. Tools sit right.
 - **Logo block:** Logo type, Byline, and after the campaign is won a **win pill**: accent fill, ink text, Label Small at max(11px, 13u), square corners, a drawn diamond before "Sonnensystem gesichert" (with "· n×" for repeat wins).
-- **Leaderboard:** up to five runs, sorted by score: rank (Frost Grey), score (Ice White), "S07"-style sector reached (Frost Grey, 0.82em) plus an accent diamond for a won run. The newest run's rank and score turn accent. No fill, no frame; a sans line ("Noch keine Läufe. Zeit für den ersten.") stands in when empty.
+- **Leaderboard:** up to five runs, sorted by score: rank (Frost Grey), three initials (Ice White, "···" for runs saved before initials existed), score (Ice White), then "S07"-style sector reached (Frost Grey, 0.82em). After the sector come the optional marks, in this order: an accent diamond for a won run, a small accent hexagon for a run without a retry, and Frost Grey letter codes (E or V for Einsteiger or Veteran, nothing for Arcade; H for a run with assists). The letter codes drop out below a 350px container; the two drawn marks stay. Each row carries the full wording as its spoken label. The newest run's rank, initials and score turn accent. No fill, no frame; a sans line ("Noch keine Läufe. Zeit für den ersten.") stands in when empty.
 - **START:** text-only button in the accent, Press type between two drawn triangles, min height max(52px, 60u). The label blinks (1.1s, two steps, to 25% opacity) and holds still on hover, on focus, and under reduced motion. Focus is a 2px Ice White outline offset 4px. Under it a Body goal line names where START leads ("Weiter mit **Sektor 07 · Titan-Nebel**").
 - **Text links:** secondary actions (Neues Spiel, Sektorwahl) as underlined Orbitron 700 at max(13px, 15u), 0.12em, uppercase; Hairline underline offset 0.4em, accent on hover; 44px tall.
 
@@ -341,22 +429,37 @@ Two silhouettes and one exception. Text buttons and the lock notice are **hex-en
 ### Stats List
 - Two-column grid (label / right-aligned Orbitron value), max 22em; the total row sits on a hairline rule at 1.2em. Values count up over 0.9s (ease-out cubic).
 
+### Initials Field
+- On a result screen whose run enters the leaderboard, a Body label ("Initialen für die Bestenliste") is followed by a three-character field, 3.6em wide: no box and no fill, only a 2px underline in the accent, Initials type, accent caret, accent selection with ink text. Focus is a 2px Ice White outline offset 4px. The last initials are prefilled.
+
 ### Dialogs
-- Pause and Controls: centred column (max 380px) on an ink scrim, Dialog Headline, Body meta, then actions. The scene behind the Controls dialog is hidden. Controls lists inputs as Orbitron uppercase terms with sans descriptions, then a 2-column list of pickup chips.
+- Pause and Controls: centred column (max 380px) on an ink scrim, Dialog Headline, Body meta, then actions. The scene behind the Controls dialog and the settings page is hidden. Controls lists inputs as Orbitron uppercase terms with sans descriptions, then a 2-column list of pickup chips.
+
+### Settings Page
+- Opened by the Einstellungen icon button (or the secondary button in the pause dialog): the same dialog layer on the `.82` scrim, but top-aligned, max 470px wide and scrolling.
+- **Heading row:** "Einstellungen" left, close circle right.
+- **Group heading:** Label Small at 0.2em in the accent ("Spiel", "Steuerung", "Ton", "Spielstand").
+- **Row:** Setting Name in Orbitron, at most one Body Small explanation line in Frost Grey under it, the control at the right (a segmented control or a slider); a faint hairline under every row. The two volume rows carry no explanation.
+- **Savegame:** the last group has one explanation line that doubles as the status message, three text links (Sichern, Einlesen, Löschen) and, once one is chosen, a code field with a secondary button below it. The **code field** is a textarea in Code type on `rgba(3,6,13,.6)` with a 1px Hairline border, square corners, 8px padding, accent caret and accent selection. It is the only bordered field in the system and exists only because a pasted code needs a visible target.
+- A change takes effect at once and is shown where it can be: moving "Wackeln und Blitze" shakes and flashes the scene behind, moving "Effekte" plays a chime.
+- A setting exists only if it removes a barrier, depends on the device or the hand, or changes what a score is worth. Everything else the game decides itself.
 
 ### Route Bar (signature)
-- Twelve stations on a 2px line drawn as a gradient through all twelve hues at 55% opacity, flanked by ‹ › icon buttons on the interactive menu and inset 46px each side on read-only result screens.
-- **Sector station:** 10px diamond in the station hue. **Boss station:** 16×15 hexagon (sectors 4, 8, 12).
+- Sixteen stations on a 2px line drawn as a gradient through all sixteen hues at 55% opacity, flanked by ‹ › icon buttons on the interactive menu and inset 46px each side on read-only result screens.
+- **Sector station:** 10px diamond in the station hue. **Boss station:** 16×15 hexagon (sectors 4, 8, 12, 16). Below a 400px container the markers shrink to 8px and 12×11.
 - **Open:** diamonds get a 2px Ice White outer ring; boss hexagons a 3px inset ring. **Cleared:** plain fill. **Locked:** hollow: stage-fill interior, 2px hue inset outline, 70% opacity.
 - **Current:** diamond scaled ×1.45 (boss ×1.3) plus a small Ice White chevron pointer under the station. Transform eases .2s.
-- Each station is a 44px hit target with a full spoken label (number, name, boss, status).
+- Each station is a button 44px tall and at most 44px wide with a full spoken label (number, name, boss, status). With sixteen stations sharing the line, each is about 21 units wide on the full stage and narrower on small phones; the ‹ › buttons and the arrow keys remain the comfortable way to step.
 
 ### Pickup Chip
-- 30px pointy hexagon in the pickup colour with a 26px dark (#040c18) inner hexagon carrying the letter in the same colour (W, +, E, ★), mirroring the in-game pickups.
+- 30px pointy hexagon in the pickup colour with a 26px dark (#040c18) inner hexagon carrying the letter in the same colour (W, +, E, ★), mirroring the in-game pickups. In flight the medal pickup trades its star for the number of the chain level it will pay (2 to 10) while a medal chain is running.
 
 ### In-game HUD (canvas and fixed buttons)
 - Drawn on canvas in 480-unit space: hull bar top left (132×14, black 50% track, mint/amber/red fill by HP, `rgba(127,227,255,.6)` 1px frame), weapon level as five 8×10 pips, "SEKTOR n" label, score centred at the top in white, amber ×multiplier with a 2px combo timer, a full-width boss bar (orange, red in rage) and a centred banner for sector start and boss warning.
-- DOM controls: pause and mute as 44px rounded squares top right (`rgba(8,24,44,.7)`, cyan rim); the EMP button as a 72px amber-ringed circle bottom right, dimmed to 30% when empty.
+- DOM controls: pause and mute as 44px rounded squares top right (`rgba(8,24,44,.7)`, cyan rim); the EMP button as a 72px amber-ringed circle bottom right (bottom left when set so), dimmed to 30% when empty. The charge that grazing builds towards the next EMP shows as a conic fill inside the button, clockwise from the top, in `rgba(255,210,61,.28)` over the dark amber ground.
+- **Radio line:** one message at a time under the HUD at the top, drawn under ships and bullets, only in calm moments (before the first wave of a sector and during the boss warning; first-flight hints first, otherwise only on the first visit of a sector): an ink scrim (`rgba(3,6,13,.72)`), the sender in Orbitron 700 10px in the sector accent ("LEITSTELLE", or "HINWEIS" with a small accent hexagon before it for the hints of the first flight), then at most two lines of body sans 14px in Ice White. It holds 4s (hints 5.5s), waits while more than 40 enemy bullets are on screen and is dropped if the wait gets long.
+- **Hit zone:** a white dot (radius 4.5) on an ink ring (radius 7) at the centre of the ship, the only part bullets can hit. It fades in when a bullet comes within 90 units, or stays on with the "Trefferzone" setting.
+- **Hazard warnings:** a hazard announces itself in the sector accent before it can hurt: the Sprungblitz shows its dashed line for 1s before the strike, the Sonnenwind marks its gap at the top edge for 1s before the front arrives. The lancer shows a dashed coral aim line before it fires, and a turret carries a 40×4 gold bar for its own hull.
 
 ### Motion
 - Overlay enter/exit: opacity .25s `cubic-bezier(.2,.7,.2,1)`.
@@ -364,21 +467,29 @@ Two silhouettes and one exception. Text buttons and the lock notice are **hex-en
 - **Launch:** overlay fades out; over 0.55s star speed rises to 15× and the stars stretch into streaks while the ship moves to its start position; play begins at 0.7s.
 - **Camera pan:** 1.2s after "gesichert", the camera pans down 1.3s onto the next sector (old scene exits by the full height, new one enters from −0.85H) with a streak pulse in the middle. The next-target line and the button's accent switch only when the pan lands (.4s fade).
 - **Attract mode:** the demo cycles to the next unlocked sector every ~32s (at least three sectors in rotation); its sound effects are muted.
-- **Reduced motion:** no offsets and no streaks, and the START label does not blink. Slide and pan become crossfades (0.5s / 0.6s) and count-ups jump to their final value.
+- **Radio line:** fades in over 0.2s and out over about 0.3s; it never slides.
+- **Die Krone's shield:** while the turrets stand, a cyan hexagon ring on a dark outline rotates round the core, dashed cyan power lines run from each turret to it and a dashed ring circles each turret; a player shot on the shield flashes the ring white and throws cyan sparks.
+- **Hazard warnings:** the Sprungblitz line and the Sonnenwind marker pulse in opacity (fast, about four times a second) until the hazard arrives.
+- **Shake and flash:** screen shake and white flashes are scaled by the "Wackeln und Blitze" setting (0–100 %); at 0 % there is no flash at all. "Spieltempo" can slow play to 90 % or 80 %.
+- **Reduced motion:** no offsets and no streaks, and the START label does not blink. Slide and pan become crossfades (0.5s / 0.6s) and count-ups jump to their final value. Shake drops to a quarter and flashes are capped at 20% opacity instead of 60%; the player's 0–100 % setting multiplies on top of that. Hazard warnings stop pulsing and hold a steady mid opacity.
 
 ### Audio (8-bit score)
-- Music is synthesised live with Web Audio in arcade-board voices: a 12.5% pulse for the arpeggio, a 25% pulse with vibrato for the lead, a triangle bass and noise drums, plus a piano-like voice (menu) and distorted power-chord fifths in the style of alt-rock guitar (play chorus, boss). Three songs follow the game state: menus and the title at 96 BPM (A and B part), play at 138 BPM (half-time verse, power-chord chorus; transposed by sector group: +0, +3, +5 semitones for sectors 1–4, 5–8, 9–12), boss fight at 156 BPM. The second pass of each song adds an echo voice, a reversed arpeggio and fuller drums.
-- Transitions: songs change on the next beat with a short fade-out; the menu theme remembers where it stopped and re-enters at its next four-bar phrase with a fade-in instead of restarting. Sector secured, ship destroyed and mission complete each play an original stinger on the next eighth note, in the key of the current sector, followed by a short rest before the menu fades back in. Music fades out during the boss warning and when the ship dies. Pause keeps the song running through a 520 Hz lowpass and about −5 dB; after a tab switch it resumes at the next bar. Music sits below the explosions in level. Music and sound effects are switched separately.
+- Music is synthesised live with Web Audio in arcade-board voices: a 12.5% pulse for the arpeggio, a 25% pulse with vibrato for the lead, a triangle bass and noise drums, plus a piano-like voice (menu) and distorted power-chord fifths in the style of alt-rock guitar (play chorus, boss). Three songs follow the game state: menus and the title at 96 BPM (A and B part), play at 138 BPM (half-time verse, power-chord chorus; transposed by sector group: +0, +3, +5, +7 semitones for sectors 1–4, 5–8, 9–12, 13–16), boss fight at 156 BPM. The second pass of each song adds an echo voice, a reversed arpeggio and fuller drums.
+- Transitions: songs change on the next beat with a short fade-out; the menu theme remembers where it stopped and re-enters at its next four-bar phrase with a fade-in instead of restarting. Sector secured, ship destroyed and mission complete each play an original stinger on the next eighth note, in the key of the current sector, followed by a short rest before the menu fades back in. Music fades out during the boss warning and when the ship dies. Pause keeps the song running through a 520 Hz lowpass and about −5 dB; after a tab switch it resumes at the next bar. Music sits below the explosions in level. Music and sound effects are switched separately (keys N and M) and each has its own volume slider on the settings page.
+- The music reacts to the run, always on a bar line so nothing jumps: from combo ×4 the play song adds a second voice an octave below the lead and an off-beat hi-hat; when a boss enters its rage the key rises a whole tone at the next bar; while the hull is critical the music runs through a 2.4 kHz lowpass. Effects sing along: the graze tick, the medal chime and the three-note chime of a combo step take their pitches from the chord sounding at that moment. Radio messages open with a two-tone blip. All of it stays inside the 8-bit voices above.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** derive every new sector colour from its hue with `accFor()` and the sky formula; check the 7.5:1 floor against #03060d.
 - **Do** place new screens on the sector sky with the numeral, name and meta column at the lower left and the primary action at full width above the route bar.
-- **Do** use hex-ended bars for every text button and 44px circles for icon-only buttons; the title screen's START call and underlined text links are its only exception.
+- **Do** use hex-ended bars for every text button and 44px circles for icon-only buttons; the title screen's START call and underlined text links (also the savegame actions on the settings page) are the only exception.
+- **Do** use the segmented control for a choice between two or three values, on/off included, and the hexagon-thumb slider for a 0–100 % level; mark the selected segment with the accent fill and ink text.
 - **Do** size UI type and spacing as `max(floor, n × --u)` so the stage scales as one piece.
 - **Do** use an ink scrim (`rgba(3,6,13,.55–.92)`) when text must sit over busy sky; increase the alpha rather than adding a surface.
-- **Do** give every motion a reduced-motion crossfade, and stop any blinking under reduced motion.
+- **Do** give every motion a reduced-motion crossfade, and stop any blinking or pulsing under reduced motion; scale shake and flash by the player's "Wackeln und Blitze" setting on top.
+- **Do** draw a sector's own hazard in that sector's accent and show a marked warning before it can hit.
+- **Do** keep in-flight messages on the radio line under the HUD, drawn under ships and bullets, and only in calm moments; nothing asks the player to read during combat.
 
 ### Don't:
 - **Don't** put UI text or controls on cards, panels or rounded boxes with a border and fill.
@@ -386,3 +497,5 @@ Two silhouettes and one exception. Text buttons and the lock notice are **hex-en
 - **Don't** hand-pick sector accents or reuse one sector's accent on another's screen.
 - **Don't** set sentences in Orbitron or names and numbers in the body sans.
 - **Don't** hide locked sectors; dim and outline them instead.
+- **Don't** add toggle switches, checkboxes, dropdowns or round slider knobs; a switch is a two-segment control and a thumb is a hexagon.
+- **Don't** add a setting that does not remove a barrier, depend on device or hand, or change what a score is worth.
