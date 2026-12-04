@@ -353,16 +353,55 @@ function musInit(){
   if(MUS||!AC)return;
   try{MUS={g:AC.createGain(),f:AC.createBiquadFilter(),v:AC.createGain(),p12:pulseWave(0.125),p25:pulseWave(0.25)};
     MUS.f.type='lowpass';MUS.f.frequency.value=18000;MUS.d=AC.createGain();MUS.g.gain.value=save.music?0.28*cfg.mv:0;MUS.v.connect(MUS.g);MUS.g.connect(MUS.f);MUS.f.connect(MUS.d);MUS.d.connect(master);
+    // 16-Bit-Teil: Echo wie auf dem SNES (Verzögerung, Rückkopplung, Tiefpass), zwei feste Stereoplätze wie beim Mega Drive, dumpfer Gesamtklang
+    MUS.es=AC.createGain();var dl=AC.createDelay(0.5),fb=AC.createGain(),lp=AC.createBiquadFilter(),wet=AC.createGain();dl.delayTime.value=0.176;fb.gain.value=0.4;lp.type='lowpass';lp.frequency.value=2800;wet.gain.value=0.45;
+    MUS.es.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(wet);wet.connect(MUS.g);
+    MUS.tone=AC.createBiquadFilter();MUS.tone.type='lowpass';MUS.tone.frequency.value=18000;MUS.tone.connect(MUS.v);
+    MUS.pl=AC.createStereoPanner?AC.createStereoPanner():AC.createGain();MUS.pr=AC.createStereoPanner?AC.createStereoPanner():AC.createGain();
+    if(MUS.pl.pan){MUS.pl.pan.value=-0.6;MUS.pr.pan.value=0.6;}MUS.pl.connect(MUS.tone);MUS.pr.connect(MUS.tone);
+    MUS.str=mkWave([1,0.55,0.38,0.27,0.2,0.14,0.1,0.07]);MUS.brs=mkWave([1,0.8,0.62,0.4,0.25,0.12]);MUS.bel=mkWave([1,0,0.35,0,0.2,0,0.1]);MUS.sb=mkWave([1,0.7,0.25,0.1]);
   }catch(e){MUS=null;}
 }
 function musOn(){return !!(AC&&MUS&&save.music&&!save.mute&&AC.state==='running'&&!document.hidden);}
-function mNote(w,f,t,d,v,vib,out){
+// ---------- 16-Bit-Stimmen, ohne Dateien ----------
+function mkWave(h){var n=64,b=AC.createBuffer(1,n,32000),d=b.getChannelData(0),i,k,x; // ein Wellenzug bei 32 kHz, leicht gerastert wie ein BRR-Sample
+  for(i=0;i<n;i++){x=0;for(k=0;k<h.length;k++)x+=h[k]*Math.sin(TAU*(k+1)*i/n);d[i]=Math.round(x*20)/40;}return b;}
+function eSend(g,a){if(a){var s=AC.createGain();s.gain.value=a;g.connect(s);s.connect(MUS.es);}}
+function fmV(f,t,d,v,o,out){ // zwei Operatoren wie beim YM2612: Modulator verstimmt die Frequenz des Trägers, eigene Hüllkurve für die Tiefe
+  var c=AC.createOscillator(),m=AC.createOscillator(),mg=AC.createGain(),g=AC.createGain(),r=o.r||1,ix=o.ix||3,mf=f*r;
+  c.frequency.setValueAtTime(f,t);m.frequency.setValueAtTime(mf,t);mg.gain.setValueAtTime(mf*ix,t);mg.gain.exponentialRampToValueAtTime(mf*ix*(o.sus||0.25)+0.01,t+(o.dec||0.12));
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(o.att||0.004));g.gain.setTargetAtTime(v*(o.hold||0.6),t+0.03,0.15);g.gain.setTargetAtTime(0,t+d,0.04);
+  m.connect(mg);mg.connect(c.frequency);c.connect(g);g.connect(out||MUS.tone);eSend(g,o.e);c.start(t);m.start(t);c.stop(t+d+0.3);m.stop(t+d+0.3);
+}
+function smpV(buf,f,t,d,v,o,out){ // geloopter Wellenzug, Tonhöhe über die Abspielrate
+  var s=AC.createBufferSource(),g=AC.createGain();s.buffer=buf;s.loop=true;s.playbackRate.setValueAtTime(f*buf.length/32000,t);
+  if(o.vib&&d>0.3){var l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5.2;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*buf.length/32000*0.012,t+d*0.6);l.connect(lg);lg.connect(s.playbackRate);l.start(t);l.stop(t+d+0.6);}
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(o.att||0.015));g.gain.setTargetAtTime(v*(o.hold||0.7),t+0.05,o.dk||0.2);g.gain.setTargetAtTime(0,t+d,o.rel||0.08);
+  s.connect(g);g.connect(out||MUS.tone);eSend(g,o.e);s.start(t);s.stop(t+d+0.8);
+}
+var mBank=0,BANK=[0,1,2,3,3]; // 0: 8 Bit, 1: Zusatzchip (FM-Bass, Echo), 2: Mega Drive, 3: SNES
+// Rollen statt Instrumente: die Noten der Stücke bleiben gleich, die Bank entscheidet über den Klang
+function mV(role,f,t,d,v,x,out){
+  var B=mBank,o=out;
+  if(role==='bass'){if(!B)return mNote('triangle',f,t,d,v,false,o);
+    if(B===3)return smpV(MUS.sb,f,t,d,v*0.9,{att:0.006,hold:0.5,dk:0.12},o);
+    return fmV(f,t,d,v*(B===2?0.75:0.7),{r:1,ix:B===2?3.2:2.4,dec:0.09,sus:0.2},o);}
+  if(role==='lead'){if(B===2)return fmV(f,t,d,v*1.25,{r:1,ix:4,dec:0.35,sus:0.55,att:0.025,hold:0.8,e:0.25},o||MUS.pr);
+    if(B===3)return smpV(MUS.brs,f,t,d,v*1.15,{vib:1,att:0.03,hold:0.85,dk:0.4,e:0.5},o);
+    return mNote(MUS.p25,f,t,d,v,true,o,B===1?0.35:0);}
+  if(role==='arp'){if(B===2)return fmV(f,t,d,v*1.3,{r:3.5,ix:1.6,dec:0.06,sus:0.3,e:0.15},o||MUS.pl);
+    if(B===3)return smpV(MUS.bel,f,t,Math.min(d,0.18),v*1.4,{att:0.003,hold:0.35,dk:0.08,rel:0.15,e:0.6},o);
+    return mNote(MUS.p12,f,t,d,v,false,o,B===1?0.2:0);}
+  if(role==='pad'&&B===3)return smpV(MUS.str,f,t,d,v,{att:0.25,hold:0.9,dk:0.8,rel:0.4,e:0.35},o);
+  if(role==='keys')return B===3?smpV(MUS.bel,f,t,0.6,v*1.6,{att:0.003,hold:0.3,dk:0.25,rel:0.3,e:0.5},o):mKeys(f,t,v,o);
+}
+function mNote(w,f,t,d,v,vib,out,es){
   var o=AC.createOscillator(),g=AC.createGain();if(typeof w==='string')o.type=w;else o.setPeriodicWave(w);
   o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.006);
   g.gain.setValueAtTime(v*0.75,t+Math.min(d*0.5,0.07));g.gain.linearRampToValueAtTime(0,t+d);
   if(vib&&d>0.3){var l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5.6;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*0.011,t+d*0.7);
     l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+d+0.02);}
-  o.connect(g);g.connect(out||MUS.v);o.start(t);o.stop(t+d+0.02);
+  o.connect(g);g.connect(out||MUS.v);eSend(g,es);o.start(t);o.stop(t+d+0.02);
 }
 function mKeys(f,t,v,out){ // Klavierartig: Anschlag, dann langsames Abklingen
   var o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),g2=AC.createGain();
@@ -394,27 +433,29 @@ function mDrum(k,t,out){
 function mPlayStep(so,i,t,tr,v){
   var sd=60/so.bpm/4,s=i%16,bar=Math.floor(i/16)%so.bars.length,ch=CH[so.bars[bar]],sec=so.sec[bar],b,l,dr,
     dp=(v&&so.D[sec+'2'])||so.D[sec],bs=so.BS[sec],pw=(v&&so.PW[sec+'2'])||so.PW[sec];
-  if(s%2===0&&(b=bs[s/2])!=null)mNote('triangle',n2f(ch[0]+b+tr),t,sd*1.7,0.2);
-  if(so.keys){if(s%2===0)mKeys(n2f(ch[1][v?3-(s/2)%4:(s/2)%4]+tr),t,so.arp);}
-  else mNote(MUS.p12,n2f(ch[1][v?3-s%4:s%4]+12+tr),t,sd*0.85,so.arp);
+  if(s%2===0&&(b=bs[s/2])!=null)mV('bass',n2f(ch[0]+b+tr),t,sd*1.7,0.2);
+  if(so.keys){if(s%2===0)mV('keys',n2f(ch[1][v?3-(s/2)%4:(s/2)%4]+tr),t,0,so.arp);}
+  else mV('arp',n2f(ch[1][v?3-s%4:s%4]+12+tr),t,sd*0.85,so.arp);
+  if(mBank===3&&s===0)for(var pi=0;pi<3;pi++)mV('pad',n2f(ch[1][pi]+tr),t,sd*15,0.03); // SNES: Streicherfläche je Takt
   if(mHot&&s%2===1)mDrum('h',t); // Serie ab ×4: zweite Stimme und treibende Hi-Hat
-  if((l=so.map[i])){mNote(MUS.p25,n2f(l[1]+tr),t,sd*l[2]*0.92,so.lv,true);
-    if(mHot)mNote(MUS.p12,n2f(l[1]+tr-12),t,sd*l[2]*0.9,so.lv*0.5);
-    if(v&&l[2]>=4)mNote(MUS.p12,n2f(l[1]+tr),t+sd*3,sd*(l[2]-3)*0.9,so.lv*0.35);} // Echo wie auf alten Konsolen, nur im zweiten Durchlauf
+  if((l=so.map[i])){mV('lead',n2f(l[1]+tr),t,sd*l[2]*0.92,so.lv);
+    if(mHot)mV('arp',n2f(l[1]+tr-12),t,sd*l[2]*0.9,so.lv*0.5);
+    if(v&&l[2]>=4&&mBank<2)mNote(MUS.p12,n2f(l[1]+tr),t+sd*3,sd*(l[2]-3)*0.9,so.lv*0.35);} // Echo wie auf alten Konsolen, nur im zweiten Durchlauf (ab Bank 2 macht das echte Echo das)
   if(pw==='m'&&s%2===0||pw==='g'&&/^(0|3|6|8|11|14)$/.test(s)||pw==='s'&&s%8===0)mPow(ch[0]+tr,t,pw==='s'?sd*7.6:pw==='g'&&s%8===6?sd*1.8:sd*0.9,so.pwv);
   if((dr=dp[s])!=='.'){mDrum(dr,t);if(dr==='k'&&s%4===0&&so===SONGS.boss)mDrum('h',t);}
   if(s===0&&so.sec[(bar+so.bars.length-1)%so.bars.length]!==sec)mDrum('c',t); // Becken am Teilwechsel
 }
 function mStinger(kind,t0,tr){ // spielt komplett vorgemerkt über einen eigenen Regler, gibt die Länge zurück
+  if(kind==='win')mBank=3;else if(kind==='clear')mBank=sect.boss?BANK[sect.boss]:0;
   var st=STING[kind],sd=60/st.bpm/4,g=AC.createGain();g.gain.value=0.85;g.connect(MUS.g);
   if(mStg){try{mStg.gain.setTargetAtTime(0,AC.currentTime,0.05);}catch(e){}}mStg=g;
   st.n.forEach(function(e){var t=t0+e[0]*sd,d=e[3]*sd,n=e[2]+tr;
     if(e[1]==='d')mDrum(e[2],t,g);
-    else if(e[1]==='l')mNote(MUS.p25,n2f(n),t,d*0.95,0.085,true,g);
-    else if(e[1]==='h')mNote(MUS.p12,n2f(n),t,d*0.9,0.045,false,g);
-    else if(e[1]==='b')mNote('triangle',n2f(n),t,d*0.95,0.17,false,g);
-    else if(e[1]==='p')mPow(n,t,d,0.032,g);
-    else if(e[1]==='k')mKeys(n2f(n),t,0.055,g);});
+    else if(e[1]==='l')mV('lead',n2f(n),t,d*0.95,0.085,0,g);
+    else if(e[1]==='h')mV('arp',n2f(n),t,d*0.9,0.045,0,g);
+    else if(e[1]==='b')mV('bass',n2f(n),t,d*0.95,0.17,0,g);
+    else if(e[1]==='p'){mPow(n,t,d,0.032,g);if(mBank===3)mV('pad',n2f(n+12),t,d,0.035,0,g);}
+    else if(e[1]==='k')mV('keys',n2f(n),t,0,0.055,0,g);});
   return st.len*sd;
 }
 function wantSong(){ // Musik folgt der Lage
@@ -441,6 +482,8 @@ function startSong(w,t,fade){
     if(st>=so.len){st=0;lp++;}}
   if(mStg&&w!=='menu'){mStg.gain.setTargetAtTime(0,t,0.08);mStg=null;} // ein Stinger macht dem neuen Stück Platz
   mName=w;mSong=so;mStep=st;mLoop=lp;mNext=t;
+  mBank=w==='boss'?BANK[sect.boss]||0:w==='menu'&&(state==='win'||state==='credits')?3:0; // 16 Bit nur für Bosse und das Finale
+  MUS.tone.frequency.setValueAtTime(mBank===3?9000:mBank===2?14000:18000,t);
   mTr=w==='menu'?0:keyOf(state==='launch'&&launchTo?launchTo.n:lvl);
   g.cancelScheduledValues(t+0.0001);g.setValueAtTime(fade?0.0001:1,t);if(fade)g.linearRampToValueAtTime(1,t+fade);
 }
@@ -1853,6 +1896,10 @@ if(hash==='#test'){
   window.__lab=function(n,g){fixSeed=20261203;demo=false;god=g;startLevel(n,'new');var st=0,log=[];
     while(state==='play'&&st<60*400){bot(!g);sim2();st++;if(st%600===0){var bb=null;for(var z=0;z<en.length;z++)if(en[z].t==='boss')bb=en[z];log.push(Math.round(st/60)+':w'+waveIdx+'/'+waves.length+' en'+en.length+' mid'+midSt+(bb?' B'+bb.kind+' hp'+Math.round(bb.hp)+' ph'+bb.phi+(bb.dying?' dy':'')+(bb.leaving?' lv':''):''));}}
     return {state:state,s:Math.round(st/60),hp:Math.round(P.hp),log:log.slice(-12)};};
+  window.__labPlay=function(n,bk){initAudio();god=true;startLevel(n,'new');waves=[];requestAnimationFrame(frame);if(bk!=null)BANK[SECT[n-1].boss]=bk;
+    var an=AC.createAnalyser();an.fftSize=2048;MUS.g.connect(an);var buf=new Float32Array(2048),acc=[],pk=0;
+    var iv=setInterval(function(){if(!bossSpawned)return;an.getFloatTimeDomainData(buf);var s=0;for(var i=0;i<buf.length;i++){s+=buf[i]*buf[i];pk=Math.max(pk,Math.abs(buf[i]));}acc.push(Math.sqrt(s/buf.length));},100);
+    return new Promise(function(res){setTimeout(function(){clearInterval(iv);var m=acc.reduce(function(a,b){return a+b;},0)/(acc.length||1);var o={bank:mBank,song:mName,boss:bossSpawned,rms:+m.toFixed(4),peak:+pk.toFixed(3)};res(o);},12000);});};
   window.__labShot=function(n,age,frac){fixSeed=20261203;demo=false;god=true;startLevel(n,'new');var st=0,bb=null,set=false;
     while(state==='play'&&st<60*400){bot(false);sim2();st++;bb=null;for(var z=0;z<en.length;z++)if(en[z].t==='boss')bb=en[z];
       if(bb&&!set&&frac!=null&&bb.st===1){bb.hp=bb.mhp*frac;set=true;}
