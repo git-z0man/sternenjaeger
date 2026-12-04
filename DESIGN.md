@@ -364,7 +364,7 @@ There are no viewport breakpoints. Landscape and 320px widths are handled by the
 
 The **settings page** is the one long screen: a single column (max 470px) aligned to the top of its scrim that scrolls vertically inside the stage. Each row is a wrapping flex line with 8px × 16px gaps: name and explanation take the free width (basis 11em), the control keeps its natural width at the right and drops under the text when the row gets too narrow. Rows are separated by the faint `rgba(200,230,255,.16)` rule used in the leaderboard; group headings sit 1.7em above their first row.
 
-In flight the **radio line** owns the bottom edge: 368 units wide, 8 units above the bottom, starting 12 units from the left so it ends before the EMP button (it starts at 100 units when the button is set to the left side).
+In flight the **radio line** sits at the top, 64 units down, just under the HUD, 456 units wide from 12 units in. It moved there because on a phone the steering finger covers the bottom edge. It speaks only in calm moments (before the first wave, during the boss warning), never during combat.
 
 ## Elevation & Depth
 
@@ -457,7 +457,7 @@ The hexagon also carries the world beyond the jump gate. Four **planet treatment
 ### In-game HUD (canvas and fixed buttons)
 - Drawn on canvas in 480-unit space: hull bar top left (132×14, black 50% track, mint/amber/red fill by HP, `rgba(127,227,255,.6)` 1px frame), weapon level as five 8×10 pips, "SEKTOR n" label, score centred at the top in white, amber ×multiplier with a 2px combo timer, a full-width boss bar (orange, red in rage) and a centred banner for sector start and boss warning.
 - DOM controls: pause and mute as 44px rounded squares top right (`rgba(8,24,44,.7)`, cyan rim); the EMP button as a 72px amber-ringed circle bottom right (bottom left when set so), dimmed to 30% when empty. The charge that grazing builds towards the next EMP shows as a conic fill inside the button, clockwise from the top, in `rgba(255,210,61,.28)` over the dark amber ground.
-- **Radio line:** one message at a time at the bottom edge, drawn under ships and bullets: an ink scrim (`rgba(3,6,13,.72)`), the sender in Orbitron 700 10px in the sector accent ("LEITSTELLE", or "HINWEIS" with a small accent hexagon before it for the hints of the first flight), then at most two lines of body sans 14px in Ice White. It holds 4s (hints 5.5s), waits while more than 40 enemy bullets are on screen and is dropped if the wait gets long.
+- **Radio line:** one message at a time under the HUD at the top, drawn under ships and bullets, only in calm moments (before the first wave of a sector and during the boss warning; first-flight hints first, otherwise only on the first visit of a sector): an ink scrim (`rgba(3,6,13,.72)`), the sender in Orbitron 700 10px in the sector accent ("LEITSTELLE", or "HINWEIS" with a small accent hexagon before it for the hints of the first flight), then at most two lines of body sans 14px in Ice White. It holds 4s (hints 5.5s), waits while more than 40 enemy bullets are on screen and is dropped if the wait gets long.
 - **Hit zone:** a white dot (radius 4.5) on an ink ring (radius 7) at the centre of the ship, the only part bullets can hit. It fades in when a bullet comes within 90 units, or stays on with the "Trefferzone" setting.
 - **Hazard warnings:** a hazard announces itself in the sector accent before it can hurt: the Sprungblitz shows its dashed line for 1s before the strike, the Sonnenwind marks its gap at the top edge for 1s before the front arrives. The lancer shows a dashed coral aim line before it fires, and a turret carries a 40×4 gold bar for its own hull.
 
@@ -468,6 +468,7 @@ The hexagon also carries the world beyond the jump gate. Four **planet treatment
 - **Camera pan:** 1.2s after "gesichert", the camera pans down 1.3s onto the next sector (old scene exits by the full height, new one enters from −0.85H) with a streak pulse in the middle. The next-target line and the button's accent switch only when the pan lands (.4s fade).
 - **Attract mode:** the demo cycles to the next unlocked sector every ~32s (at least three sectors in rotation); its sound effects are muted.
 - **Radio line:** fades in over 0.2s and out over about 0.3s; it never slides.
+- **Die Krone's shield:** while the turrets stand, a cyan hexagon ring on a dark outline rotates round the core, dashed cyan power lines run from each turret to it and a dashed ring circles each turret; a player shot on the shield flashes the ring white and throws cyan sparks.
 - **Hazard warnings:** the Sprungblitz line and the Sonnenwind marker pulse in opacity (fast, about four times a second) until the hazard arrives.
 - **Shake and flash:** screen shake and white flashes are scaled by the "Wackeln und Blitze" setting (0–100 %); at 0 % there is no flash at all. "Spieltempo" can slow play to 90 % or 80 %.
 - **Reduced motion:** no offsets and no streaks, and the START label does not blink. Slide and pan become crossfades (0.5s / 0.6s) and count-ups jump to their final value. Shake drops to a quarter and flashes are capped at 20% opacity instead of 60%; the player's 0–100 % setting multiplies on top of that. Hazard warnings stop pulsing and hold a steady mid opacity.
@@ -488,7 +489,7 @@ The hexagon also carries the world beyond the jump gate. Four **planet treatment
 - **Do** use an ink scrim (`rgba(3,6,13,.55–.92)`) when text must sit over busy sky; increase the alpha rather than adding a surface.
 - **Do** give every motion a reduced-motion crossfade, and stop any blinking or pulsing under reduced motion; scale shake and flash by the player's "Wackeln und Blitze" setting on top.
 - **Do** draw a sector's own hazard in that sector's accent and show a marked warning before it can hit.
-- **Do** keep in-flight messages on the radio line at the bottom edge, drawn under ships and bullets.
+- **Do** keep in-flight messages on the radio line under the HUD, drawn under ships and bullets, and only in calm moments; nothing asks the player to read during combat.
 
 ### Don't:
 - **Don't** put UI text or controls on cards, panels or rounded boxes with a border and fill.

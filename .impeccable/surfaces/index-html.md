@@ -94,19 +94,21 @@ Constraints: Prinzip 4 aus PRODUCT.md („Das Spiel steht im Vordergrund“). Ni
 
 ### Direction contract (Im Flug)
 
-THESIS: Die Leitstelle spricht leise mit, der Bildschirm gehört dem Flug. Text steht am unteren Rand unter dem Geschehen, kurz, und schweigt, sobald es eng wird. Verweigert werden Dialogkästen mit Porträt, Sprechblasen und alles, was das Spiel anhält.
+THESIS: Die Leitstelle spricht leise mit, der Bildschirm gehört dem Flug. Text steht oben unter der Anzeige, kurz, und spricht nur in ruhigen Momenten; im Gefecht schweigt der Funk. Verweigert werden Dialogkästen mit Porträt, Sprechblasen und alles, was das Spiel anhält.
 
-OWN-WORLD: Funkzeile am unteren Rand auf Tintenschleier, unter Schiff und Geschossen gezeichnet. Absender in Orbitron im Sektorton, Text in Fließschrift, höchstens zwei Zeilen. Hinweise nutzen dieselbe Zeile mit einem Sechseck vor dem Absender. Trefferzone: heller Punkt mit dunklem Rand in der Schiffsmitte. EMP-Ladung als Kreisfüllung am EMP-Knopf. Gefahren kündigen sich im Sektorton an: gestrichelte Linie vor dem Sprungblitz, Balken mit Lücke vor dem Sonnenwind. Licht nur additiv im Spiel, kein Leuchten um Text.
+OWN-WORLD: Funkzeile oben unter der Anzeige auf Tintenschleier (unten liegt auf dem Handy der Finger), unter Schiff und Geschossen gezeichnet. Absender in Orbitron im Sektorton, Text in Fließschrift, höchstens zwei Zeilen. Hinweise nutzen dieselbe Zeile mit einem Sechseck vor dem Absender. Trefferzone: heller Punkt mit dunklem Rand in der Schiffsmitte. EMP-Ladung als Kreisfüllung am EMP-Knopf. Gefahren kündigen sich im Sektorton an: gestrichelte Linie vor dem Sprungblitz, Balken mit Lücke vor dem Sonnenwind. Licht nur additiv im Spiel, kein Leuchten um Text.
 
 STORY: Ich fliege und lese im Augenwinkel, was kommt: ein neuer Gegner, ein Boss, eine Warnung zur Hülle. Im ersten Flug lerne ich Fliegen, EMP, Serie und Streifschuss in dem Moment, in dem ich es brauche. Wenn Geschosse nah sind, sehe ich genau, wo ich getroffen werden kann.
 
 REGELN:
-- Eine Funkzeile steht höchstens 4 Sekunden (Hinweise 5,5) und erscheint nicht bei mehr als 40 Geschossen im Feld; dann wartet sie bis zu 3 Sekunden und entfällt sonst.
-- Jeder der vier Hinweise erscheint einmal und nie wieder.
+- Gesprochen wird nur vor der ersten Welle eines Sektors und während der Boss-Warnung, je Moment eine Zeile. Nutzerentscheidung vom 4. Dezember 2026: Lesen im Gefecht lenkt ab.
+- Zuerst kommt der nächste noch nicht gezeigte Hinweis; sonst spricht die Leitstelle nur beim ersten Anflug eines Sektors. Wiederholte Läufe bleiben still.
+- Eine Funkzeile steht höchstens 4 Sekunden (Hinweise 5,5).
+- Jeder der vier Hinweise erscheint einmal und nie wieder (Reihenfolge: Fliegen, EMP, Trefferzone und Streifschuss, Serie).
 - Die Trefferzone erscheint, wenn ein Geschoss näher als 90 Einheiten ist; mit der Einstellung „Immer“ bleibt sie stehen.
-- Jeder Funkanlass hat drei Textvarianten; zusätzlich gibt es je Sektor eine Zeile für den ersten Anflug.
+- Je Sektor gibt es eine Zeile für den ersten Anflug, für die Boss-Warnung drei Varianten.
 - Jede Gefahr wird mindestens eine Sekunde vorher an der Stelle markiert, an der sie wirkt.
 
-FORM: direkt aus der Vorgabe geformt (kein Seed). Signatur: Die Funkzeile liegt unter dem Geschehen, nicht darüber.
+FORM: direkt aus der Vorgabe geformt (kein Seed). Signatur: Die Funkzeile liegt unter dem Geschehen, nicht darüber, und schweigt im Gefecht.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
