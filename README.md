@@ -11,7 +11,7 @@ Das ganze Spiel steckt in `index.html` – kein Build, kein Server nötig.
 
 Das Schiff feuert automatisch. Getroffen wird nur der helle Punkt in der Schiffsmitte; knapp verfehlte Geschosse (Streifschüsse) geben Punkte und laden den EMP. Im Menü wechseln links/rechts den Sektor und hoch/runter die Stufe (Einsteiger, Arcade, Veteran).
 
-Hältst du das Schiff fast still, bündeln sich die Schüsse zu einem schmalen Strahl. Ab Waffenstufe 3 fliegt eine Drohne mit, ab Stufe 5 zwei (nicht auf der Stufe Einsteiger). Bosse haben Teile, die du zuerst zerstören kannst oder musst; ihr Name und ihr Auftrag stehen beim Auftritt oben.
+Hältst du das Schiff fast still, bündeln sich die Schüsse zu einem schmalen Strahl. Ab Waffenstufe 3 fliegt eine Drohne mit, ab Stufe 5 eine zweite (nicht auf der Stufe Einsteiger). Drohnen fangen Geschosse ab und gehen nach zwei Treffern verloren; Ersatz gibt es selten als Pick-up „D“. Bosse haben Teile, die du zuerst zerstören kannst oder musst; ihr Name und ihr Auftrag stehen beim Auftritt oben.
 
 Der **Tagesflug** auf dem Startbildschirm hat jeden Tag drei neue Sektoren, für alle gleich. Der erste Flug zählt, danach ist Übung; das Ergebnis lässt sich als Text kopieren. Dein bester Versuch je Sektor wird als Replay gespeichert und läuft als Demo auf dem Startbildschirm.
 

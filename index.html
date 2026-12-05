@@ -616,7 +616,7 @@ Object.keys(sfx).forEach(function(k){var f=sfx[k];sfx[k]=function(a){f.apply(nul
 
 // ---------- Zustand ----------
 var state='menu',time=0,lvl=1,sect=SECT[0];
-var P={dk:0,foc:0,still:0,trail:[],dr:[],dcd:0,x:240,y:650,hp:100,wl:1,bombs:2,inv:0,cd:0,dead:false,shield:0,px:240,py:650,bank:0,thr:0,hitA:0,hitT:0,shc:'#7fe3ff'};
+var P={dn:0,dk:0,foc:0,still:0,trail:[],dr:[],dcd:0,x:240,y:650,hp:100,wl:1,bombs:2,inv:0,cd:0,dead:false,shield:0,px:240,py:650,bank:0,thr:0,hitA:0,hitT:0,shc:'#7fe3ff'};
 var en=[],pb=[],eb=[],pu=[],parts=[],rings=[],texts=[],stars=[],fl=[],sm=[],sh=[],chain=[],emp=null,empN=0,hitStop=0,lowT=0;
 var score=0,combo=0,comboT=0,snap={score:0,wl:1};
 var waves=[],waveIdx=0,pend=[],wT=0,lastD=0,idle=0,wavesDone=false,bossSpawned=false,bossWarn=0,doneT=0,deadT=0,startDelay=0,waveGap=3;
@@ -799,10 +799,11 @@ function startLevel(n,mode,keepOv){ // mode: 'new' | 'next' | 'retry'
   lvl=n;sect=SECT[n-1];resize(true);
   runSeed=fixSeed!=null?fixSeed:(Math.random()*4294967296)>>>0;G=mulberry((runSeed^Math.imul(n,2654435761))>>>0);
   if(mode==='new'){runK=0;runG=0;runT=0;score=0;P.wl=baseWl(n);P.bombs=2;dif=rpPlay?rpPlay.q.dif:daily||demo?1:save.dif;runC=0;runH=false;runFrom=n;medal=0;medalTop=0;gzE=0;}
-  else if(mode==='retry'){score=snap.score;P.wl=snap.wl;P.bombs=2;runC++;medal=0;gzE=0;}
+  else if(mode==='retry'){score=snap.score;P.wl=snap.wl;P.dn=snap.dn;P.bombs=2;runC++;medal=0;gzE=0;}
   if(cfg.autoEmp||cfg.speed<1)runH=true; // Lauf mit Hilfen wird in der Bestenliste gekennzeichnet
   else{P.wl=Math.max(P.wl,baseWl(n));P.bombs=Math.max(P.bombs,2);}
-  snap={score:score,wl:P.wl};
+  if(mode==='new')P.dn=dif?(P.wl>=5?2:P.wl>=3?1:0):0;
+  snap={score:score,wl:P.wl,dn:P.dn};
   skyN=n;trans=null;satK=satT=1;debris=[];warp=Math.max(warp,0);setAcc(n);if(pl.n!==n)setPl(n);
   P.x=W/2;P.y=H-130;P.px=P.x;P.py=P.y;P.trail=[];P.dr=[];P.foc=0;P.still=0;P.dcd=0;P.dk=0;P.bq=0;P.bank=0;P.thr=0;P.hitT=0;P.hp=100;P.inv=1.5;P.cd=0;P.dead=false;P.shield=0;
   en=[];pb=[];eb=[];pu=[];parts=[];rings=[];texts=[];fl=[];sm=[];sh=[];chain=[];emp=null;hitStop=0;lowT=0;hz=[];hzT=3;
@@ -822,21 +823,28 @@ function nextWave(){
   pend=waves[waveIdx++].slice();wT=0;idle=0;lastD=pend.length?pend[pend.length-1].d:0;
 }
 function updDrones(dt){ // Begleitdrohnen: ab Waffenstufe 3 eine, ab 5 zwei. Im Flug folgen sie der Spur, beim Bündeln rücken sie neben das Schiff
-  var n=dif===0?0:P.wl>=5?2:P.wl>=3?1:0,i,t=P.trail,L=t.length>>1; // Einsteiger ohne Drohnen: dort wäre das Spiel sonst zu leicht
-  while(P.dr.length<n)P.dr.push({x:P.x,y:P.y+20,a:0});P.dr.length=n;
+  var n=dif===0?0:Math.min(2,P.dn),i,t=P.trail,L=t.length>>1; // Einsteiger ohne Drohnen: dort wäre das Spiel sonst zu leicht
+  while(P.dr.length<n)P.dr.push({x:P.x,y:P.y+20,a:0,hp:2,hf:0});P.dr.length=n;
   for(i=0;i<n;i++){var d=P.dr[i],k=Math.max(0,L-1-(i+1)*18),tx=t.length?t[k*2]:P.x,ty=(t.length?t[k*2+1]:P.y)+10,
       fx=P.x+(i?28:-28),fy=P.y+4,gx=tx+(fx-tx)*P.foc,gy=ty+(fy-ty)*P.foc;
-    d.x+=(gx-d.x)*Math.min(1,dt*14);d.y+=(gy-d.y)*Math.min(1,dt*14);d.a+=dt*3;}
+    d.x+=(gx-d.x)*Math.min(1,dt*14);d.y+=(gy-d.y)*Math.min(1,dt*14);d.a+=dt*3;if(d.hf>0)d.hf-=dt;}
   P.dcd-=dt;if(n&&P.dcd<=0){P.dcd=0.32/n;P.dk=(P.dk+1)%n; // Drohnen zielen selbst und feuern abwechselnd, ruhiger Takt: jede alle 0,32 s auf den nächsten Gegner vor ihr, höchstens 40° zur Seite; beim Bündeln gerade mit
     for(i=P.dk;i<=P.dk;i++){var dd=P.dr[i],a=0,best=1e9;
       if(P.foc<0.5)for(var j=0;j<en.length;j++){var e=en[j];if(e.dead||e.y<-10||e.y>dd.y-20||e.t==='boss'&&(e.dying||e.p4===1))continue;var ex=e.x-dd.x,ey=e.y-dd.y,q=ex*ex+ey*ey;
         if(q<best){var aa=Math.atan2(ex,-ey);if(Math.abs(aa)<0.7){best=q;a=aa;}}}
       pb.push({x:dd.x,y:dd.y-8,vx:Math.sin(a)*760,vy:-Math.cos(a)*760,dm:11,dr:1});}}
 }
-function drawDrones(){
+function droneHit(b){
+  for(var i=0;i<P.dr.length;i++){var d=P.dr[i],dx=b.x-d.x,dy=b.y-d.y,rr=9+b.r*0.6;if(dx*dx+dy*dy>=rr*rr)continue;
+    d.hp--;d.hf=0.25;streaks(d.x,d.y,5,'#d9ffef',220,0.2);sfx.deflect(d.x);
+    if(d.hp<=0){P.dr.splice(i,1);P.dn--;burst(d.x,d.y,16,'#4dffb8',240,0.5);ring(d.x,d.y,40,'#4dffb8',0.35);light(d.x,d.y,50,'#4dffb8',0.3);xBoom('drone',d.x);floatText(d.x,d.y-16,'DROHNE VERLOREN','#b9d0df');}
+    return true;}
+  return false;
+}
+function drawDrones(){ // nach dem ersten Treffer: gelber, flackernder Rand
   if(P.dead||!P.dr.length||!(state==='play'||state==='pause'||state==='frozen'||state==='title'))return;
   for(var i=0;i<P.dr.length;i++){var d=P.dr[i];ctx.save();ctx.translate(d.x,d.y);ctx.rotate(d.a);
-    ctx.fillStyle='#0b4f7a';ngon(6,8);ctx.fill();ctx.strokeStyle='#4dffb8';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#d9ffef';ctx.beginPath();ctx.arc(0,0,2.6,0,TAU);ctx.fill();ctx.restore();}
+    var hurtD=d.hp<2,fl=d.hf>0;ctx.fillStyle=fl?'#ffffff':'#0b4f7a';ngon(6,9);ctx.fill();ctx.strokeStyle=hurtD?(RM.matches||Math.sin(time*16)>0?'#ffd23d':'#8a6a10'):'#4dffb8';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=hurtD?'#ffe9a0':'#d9ffef';ctx.beginPath();ctx.arc(0,0,2.6,0,TAU);ctx.fill();ctx.restore();}
 }
 function fire(){
   var w=P.wl,x=P.x,y=P.y-16;
@@ -900,7 +908,7 @@ function kill(e){
   dropC++;
   if(e.t==='heavy'||dropC>=13||G()<0.06){
     dropC=0;var r=G(),kk;
-    if(P.wl<5&&r<0.42)kk='W';else if(r<0.72)kk=P.hp<100?'H':'S';else if(r<0.9)kk=P.bombs<3?'B':'S';else kk='S';
+    if(dif&&P.dn<2&&r<0.05)kk='D';else if(P.wl<5&&r<0.42)kk='W';else if(r<0.72)kk=P.hp<100?'H':'S';else if(r<0.9)kk=P.bombs<3?'B':'S';else kk='S';
     pu.push({x:e.x,y:e.y,k:kk});
   }
 }
@@ -938,7 +946,8 @@ function shieldHit(ix,iy,k){ // Deflektorschild: Einschlag an der Trefferstelle,
 }
 function pick(u){
   sfx.pick(u.k);light(u.x,u.y,60,'#ffffff',0.25);
-  if(u.k==='W'){if(P.wl<5){P.wl++;floatText(P.x,P.y-30,dif&&(P.wl===3||P.wl===5)?'DROHNE +1':'WAFFE +1','#4dffb8');}else{score+=500;floatText(P.x,P.y-30,'+500','#ffd23d');}}
+  if(u.k==='D'){if(P.dn<2){P.dn++;floatText(P.x,P.y-30,'DROHNE +1','#b6ff6a');}else{score+=500;floatText(P.x,P.y-30,'+500','#ffd23d');}}
+  else if(u.k==='W'){if(P.wl<5){P.wl++;var gd=dif&&(P.wl===3||P.wl===5)&&P.dn<2;if(gd)P.dn++;floatText(P.x,P.y-30,gd?'DROHNE +1':'WAFFE +1','#4dffb8');}else{score+=500;floatText(P.x,P.y-30,'+500','#ffd23d');}}
   else if(u.k==='H'){P.hp=Math.min(100,P.hp+35);floatText(P.x,P.y-30,'HÜLLE +35','#ff7a9c');}
   else if(u.k==='B'){P.bombs=Math.min(3,P.bombs+1);floatText(P.x,P.y-30,'EMP +1','#ffd23d');}
   else{var v=MED[Math.min(medal,MED.length-1)]*mult();medal++;medalTop=Math.max(medalTop,medal);score+=v;floatText(P.x,P.y-30,'+'+fmt(v),'#ffd23d');} // Medaillenkette: jede gefangene Medaille ist mehr wert
@@ -1145,7 +1154,7 @@ function openHelp(){
     '<dt>Tastatur und Maus</dt><dd>Pfeiltasten, WASD oder Maus zum Fliegen. Leertaste oder Rechtsklick für EMP, P für Pause, M für Ton, N für Musik. Im Menü wechseln Pfeiltasten links und rechts den Sektor, hoch und runter die Stufe, Enter startet.</dd>'+
     '<dt>Gamepad</dt><dd>Stick oder Steuerkreuz zum Fliegen, ✕/○/□ (A/B/X) für EMP, ✕ (A) bestätigt, Options/Start für Pause. Im Menü wählt der Stick den Sektor. Vibration, wo der Browser sie unterstützt.</dd>'+
     '<dt>Im Einsatz</dt><dd>Das Schiff feuert von selbst. Abschuss-Serien erhöhen den Multiplikator bis ×8. Getroffen wird nur der helle Punkt in der Schiffsmitte; knapp verfehlte Geschosse geben Punkte und laden den EMP. Medaillen werden mit jeder gefangenen mehr wert.</dd></dl>'+
-    '<ul class="pus">'+[['W','Waffe','#4dffb8'],['+','Hülle','#ff7a9c'],['E','EMP','#ffd23d'],['★','Medaille','#7fe3ff']].map(function(p){
+    '<ul class="pus">'+[['W','Waffe','#4dffb8'],['+','Hülle','#ff7a9c'],['E','EMP','#ffd23d'],['D','Drohne','#b6ff6a'],['★','Medaille','#7fe3ff']].map(function(p){
       return '<li><span class="hx" style="--c:'+p[2]+'" aria-hidden="true"><b>'+p[0]+'</b></span>'+p[1]+'</li>';}).join('')+'</ul>'+
     '<button type="button" class="pri" data-a="helpx">Zurück</button></div>';
   ov.appendChild(d);ov.classList.add('helping');ovT=performance.now();
@@ -1231,7 +1240,7 @@ function layoutDemo(){ // Demo-Schiff fliegt in der Lücke zwischen Bestenliste 
 // ---------- Replays ----------
 // Aufgezeichnet wird je Sektorversuch die Schiffsposition nach jedem Simulationsschritt (auf 1/8 Einheit gerastert) und der Schritt jedes EMP.
 // Zusammen mit Startwert, Stufe und Startzustand spielt die feste Simulation den Flug exakt nach. Gespeichert wird je Sektor der beste Versuch.
-var B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',RPV=4,rec=null,rpPlay=null,RP={};
+var B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',RPV=5,rec=null,rpPlay=null,RP={};
 try{var rv=JSON.parse(localStorage.getItem('sternenjaeger-rp')||'null');if(rv&&rv.v===RPV&&rv.r)RP=rv.r;}catch(e){}
 function vlq(n){var z=n<0?((-n)<<1)|1:n<<1,s='';do{var c=z&31;z>>>=5;if(z)c|=32;s+=B64.charAt(c);}while(z);return s;}
 function rpEnc(a){var s='',z=0,i;function fl(){if(z>=3)s+='*'+vlq(z);else while(z--)s+='AA';z=0;}
@@ -1239,18 +1248,18 @@ function rpEnc(a){var s='',z=0,i;function fl(){if(z>=3)s+='*'+vlq(z);else while(
 function rpDec(s){var o=[],i=0,v=[];function rd(){var z=0,sh=0,c;do{c=B64.indexOf(s.charAt(i++));z|=(c&31)<<sh;sh+=5;}while(c&32);return z&1?-(z>>>1):z>>>1;}
   while(i<s.length){if(s.charAt(i)==='*'){i++;var n=rd();while(n--)o.push(0,0);}else{o.push(rd());o.push(rd());}}return o;}
 function recStart(){ // je Sektorversuch, nur im echten Spiel
-  rec=demo||god?null:{n:lvl,seed:runSeed,dif:dif,wl:P.wl,bo:P.bombs,s0:score,md:medal,gz:gzE,ae:cfg.autoEmp?1:0,W:W,H:H,d:[],b:[],lx:0,ly:0,ok:true,c:runC};
+  rec=demo||god?null:{n:lvl,seed:runSeed,dif:dif,wl:P.wl,dn:P.dn,bo:P.bombs,s0:score,md:medal,gz:gzE,ae:cfg.autoEmp?1:0,W:W,H:H,d:[],b:[],lx:0,ly:0,ok:true,c:runC};
 }
 function recStep(){if(!rec)return;var x=Math.round(P.x*8),y=Math.round(P.y*8);rec.d.push(x-rec.lx,y-rec.ly);rec.lx=x;rec.ly=y;}
 function recEnd(won){
   var r0=rec;rec=null;if(!r0||!r0.ok||r0.d.length<1200)return;
   var sc=score-r0.s0,old=RP[r0.n];if(old&&(old.sc>sc||old.w&&!won))return;
-  RP[r0.n]={v:RPV,n:r0.n,seed:r0.seed,dif:r0.dif,wl:r0.wl,bo:r0.bo,s0:r0.s0,md:r0.md,gz:r0.gz,ae:r0.ae,W:r0.W,H:r0.H,b:r0.b,d:rpEnc(r0.d),sc:sc,w:won?1:0,i:save.ini,c:r0.c,t:Date.now()};
+  RP[r0.n]={v:RPV,n:r0.n,seed:r0.seed,dif:r0.dif,wl:r0.wl,dn:r0.dn,bo:r0.bo,s0:r0.s0,md:r0.md,gz:r0.gz,ae:r0.ae,W:r0.W,H:r0.H,b:r0.b,d:rpEnc(r0.d),sc:sc,w:won?1:0,i:save.ini,c:r0.c,t:Date.now()};
   try{localStorage.setItem('sternenjaeger-rp',JSON.stringify({v:RPV,r:RP}));}catch(e){delete RP[r0.n];} // Speicher voll: lieber kein Replay als ein kaputtes
 }
 function rpStart(q){ // Replay als Demo auf dem Startbildschirm
   rpPlay={q:q,d:rpDec(q.d),i:0,bi:0,x:0,y:0,W:q.W,H:q.H};demo=true;god=false;fixSeed=q.seed;startLevel(q.n,'new',true);fixSeed=null;
-  P.wl=q.wl;P.bombs=q.bo;score=q.s0;medal=q.md;gzE=q.gz;snap={score:score,wl:P.wl};
+  P.wl=q.wl;P.dn=q.dn|0;P.dr=[];P.bombs=q.bo;score=q.s0;medal=q.md;gzE=q.gz;snap={score:score,wl:P.wl,dn:P.dn};
   demo=true;god=false;state='title';ui(false);banner=null;demoT=0;
 }
 function rpStep(){ // ersetzt die Eingabe: Position aus der Aufzeichnung, EMP am aufgezeichneten Schritt
@@ -1588,6 +1597,7 @@ function update(dt){
   // Gegnerschüsse
   for(i=eb.length-1;i>=0;i--){b=eb[i];b.x+=b.vx*dt;b.y+=b.vy*dt;var rm=false;
     if(b.y<-30||b.y>H+30||b.x<-30||b.x>W+30)rm=true;
+    else if(!P.dead&&droneHit(b))rm=true; // Drohnen stehen im Weg und fangen Geschosse zuerst ab
     else if(!P.dead){dx=b.x-P.x;dy=b.y-P.y;d=b.r*0.5+HR;var ds=dx*dx+dy*dy; // getroffen wird nur der Kern des Geschosses auf der Trefferzone
       if(ds<8100)hitShow=0.6;
       if((P.inv>0||P.shield>0)&&ds<30*30){shieldHit(b.x,b.y,0.3);sfx.deflect(b.x);rm=true;} // Schild lenkt ab
@@ -1733,7 +1743,7 @@ function drawPlayer(){
   ctx.restore();
 }
 function drawPU(u){
-  var c={W:'#4dffb8',H:'#ff7a9c',B:'#ffd23d',S:'#7fe3ff'}[u.k],l={W:'W',H:'+',B:'E',S:medal>0?String(Math.min(MED.length,medal+1)):'★'}[u.k];
+  var c={W:'#4dffb8',H:'#ff7a9c',B:'#ffd23d',S:'#7fe3ff',D:'#b6ff6a'}[u.k],l={W:'W',H:'+',B:'E',D:'D',S:medal>0?String(Math.min(MED.length,medal+1)):'★'}[u.k];
   ctx.save();ctx.translate(u.x,u.y);var s=1+Math.sin(time*7)*0.1;ctx.scale(s,s);
   ctx.fillStyle='rgba(4,12,24,.85)';ctx.strokeStyle=c;ctx.lineWidth=2.5;ctx.beginPath();
   for(var i=0;i<6;i++){var a=i*TAU/6+Math.PI/6;ctx.lineTo(Math.cos(a)*14,Math.sin(a)*14);}ctx.closePath();ctx.fill();ctx.stroke();
