@@ -822,7 +822,7 @@ function nextWave(){
   pend=waves[waveIdx++].slice();wT=0;idle=0;lastD=pend.length?pend[pend.length-1].d:0;
 }
 function updDrones(dt){ // Begleitdrohnen: ab Waffenstufe 3 eine, ab 5 zwei. Im Flug folgen sie der Spur, beim Bündeln rücken sie neben das Schiff
-  var n=P.wl>=5?2:P.wl>=3?1:0,i,t=P.trail,L=t.length>>1;
+  var n=dif===0?0:P.wl>=5?2:P.wl>=3?1:0,i,t=P.trail,L=t.length>>1; // Einsteiger ohne Drohnen: dort wäre das Spiel sonst zu leicht
   while(P.dr.length<n)P.dr.push({x:P.x,y:P.y+20,a:0});P.dr.length=n;
   for(i=0;i<n;i++){var d=P.dr[i],k=Math.max(0,L-1-(i+1)*18),tx=t.length?t[k*2]:P.x,ty=(t.length?t[k*2+1]:P.y)+10,
       fx=P.x+(i?28:-28),fy=P.y+4,gx=tx+(fx-tx)*P.foc,gy=ty+(fy-ty)*P.foc;
@@ -938,7 +938,7 @@ function shieldHit(ix,iy,k){ // Deflektorschild: Einschlag an der Trefferstelle,
 }
 function pick(u){
   sfx.pick(u.k);light(u.x,u.y,60,'#ffffff',0.25);
-  if(u.k==='W'){if(P.wl<5){P.wl++;floatText(P.x,P.y-30,P.wl===3||P.wl===5?'DROHNE +1':'WAFFE +1','#4dffb8');}else{score+=500;floatText(P.x,P.y-30,'+500','#ffd23d');}}
+  if(u.k==='W'){if(P.wl<5){P.wl++;floatText(P.x,P.y-30,dif&&(P.wl===3||P.wl===5)?'DROHNE +1':'WAFFE +1','#4dffb8');}else{score+=500;floatText(P.x,P.y-30,'+500','#ffd23d');}}
   else if(u.k==='H'){P.hp=Math.min(100,P.hp+35);floatText(P.x,P.y-30,'HÜLLE +35','#ff7a9c');}
   else if(u.k==='B'){P.bombs=Math.min(3,P.bombs+1);floatText(P.x,P.y-30,'EMP +1','#ffd23d');}
   else{var v=MED[Math.min(medal,MED.length-1)]*mult();medal++;medalTop=Math.max(medalTop,medal);score+=v;floatText(P.x,P.y-30,'+'+fmt(v),'#ffd23d');} // Medaillenkette: jede gefangene Medaille ist mehr wert
@@ -1231,7 +1231,7 @@ function layoutDemo(){ // Demo-Schiff fliegt in der Lücke zwischen Bestenliste 
 // ---------- Replays ----------
 // Aufgezeichnet wird je Sektorversuch die Schiffsposition nach jedem Simulationsschritt (auf 1/8 Einheit gerastert) und der Schritt jedes EMP.
 // Zusammen mit Startwert, Stufe und Startzustand spielt die feste Simulation den Flug exakt nach. Gespeichert wird je Sektor der beste Versuch.
-var B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',RPV=2,rec=null,rpPlay=null,RP={};
+var B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',RPV=3,rec=null,rpPlay=null,RP={};
 try{var rv=JSON.parse(localStorage.getItem('sternenjaeger-rp')||'null');if(rv&&rv.v===RPV&&rv.r)RP=rv.r;}catch(e){}
 function vlq(n){var z=n<0?((-n)<<1)|1:n<<1,s='';do{var c=z&31;z>>>=5;if(z)c|=32;s+=B64.charAt(c);}while(z);return s;}
 function rpEnc(a){var s='',z=0,i;function fl(){if(z>=3)s+='*'+vlq(z);else while(z--)s+='AA';z=0;}

@@ -470,7 +470,7 @@ Bosses 1–3 share one hull polygon (a wide octagon with an inlay, two lower pod
 
 ### Player Ship
 - **Focus fire:** when the ship has moved slower than 70 units/s for 0.18s, its shots converge: spacing narrows to 40% and the spread angle to 15%, easing in and out at a rate of 7/s.
-- **Companion drones:** one from weapon level 3, two from level 5. They trail along the ship's recent path and move beside it (±28 units) when it focuses; each fires every 0.14s at the nearest enemy ahead of it (at most 40° off vertical), straight up while the ship focuses. Drone shots are shorter strokes in weapon mint (`rgba(77,255,184,.5)` halo, `#d9ffef` core) so they read apart from the main gun; picking up level 3 or 5 shows "DROHNE +1". Drawn as in Shapes, in the player palette. They also fly in the title demo.
+- **Companion drones:** one from weapon level 3, two from level 5; none on the Einsteiger stage. They trail along the ship's recent path and move beside it (±28 units) when it focuses; each fires every 0.14s at the nearest enemy ahead of it (at most 40° off vertical), straight up while the ship focuses. Drone shots are shorter strokes in weapon mint (`rgba(77,255,184,.5)` halo, `#d9ffef` core) so they read apart from the main gun; picking up level 3 or 5 shows "DROHNE +1". Drawn as in Shapes, in the player palette. They also fly in the title demo.
 
 ### Badges and Tags
 - **Badge:** accent fill, ink text, Label Small, square corners ("Neuer Bestwert", "Neuer Rekord"). Shown only when earned.
