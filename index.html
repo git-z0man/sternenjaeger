@@ -616,7 +616,7 @@ Object.keys(sfx).forEach(function(k){var f=sfx[k];sfx[k]=function(a){f.apply(nul
 
 // ---------- Zustand ----------
 var state='menu',time=0,lvl=1,sect=SECT[0];
-var P={foc:0,still:0,trail:[],dr:[],dcd:0,x:240,y:650,hp:100,wl:1,bombs:2,inv:0,cd:0,dead:false,shield:0,px:240,py:650,bank:0,thr:0,hitA:0,hitT:0,shc:'#7fe3ff'};
+var P={dk:0,foc:0,still:0,trail:[],dr:[],dcd:0,x:240,y:650,hp:100,wl:1,bombs:2,inv:0,cd:0,dead:false,shield:0,px:240,py:650,bank:0,thr:0,hitA:0,hitT:0,shc:'#7fe3ff'};
 var en=[],pb=[],eb=[],pu=[],parts=[],rings=[],texts=[],stars=[],fl=[],sm=[],sh=[],chain=[],emp=null,empN=0,hitStop=0,lowT=0;
 var score=0,combo=0,comboT=0,snap={score:0,wl:1};
 var waves=[],waveIdx=0,pend=[],wT=0,lastD=0,idle=0,wavesDone=false,bossSpawned=false,bossWarn=0,doneT=0,deadT=0,startDelay=0,waveGap=3;
@@ -804,7 +804,7 @@ function startLevel(n,mode,keepOv){ // mode: 'new' | 'next' | 'retry'
   else{P.wl=Math.max(P.wl,baseWl(n));P.bombs=Math.max(P.bombs,2);}
   snap={score:score,wl:P.wl};
   skyN=n;trans=null;satK=satT=1;debris=[];warp=Math.max(warp,0);setAcc(n);if(pl.n!==n)setPl(n);
-  P.x=W/2;P.y=H-130;P.px=P.x;P.py=P.y;P.trail=[];P.dr=[];P.foc=0;P.still=0;P.dcd=0;P.bq=0;P.bank=0;P.thr=0;P.hitT=0;P.hp=100;P.inv=1.5;P.cd=0;P.dead=false;P.shield=0;
+  P.x=W/2;P.y=H-130;P.px=P.x;P.py=P.y;P.trail=[];P.dr=[];P.foc=0;P.still=0;P.dcd=0;P.dk=0;P.bq=0;P.bank=0;P.thr=0;P.hitT=0;P.hp=100;P.inv=1.5;P.cd=0;P.dead=false;P.shield=0;
   en=[];pb=[];eb=[];pu=[];parts=[];rings=[];texts=[];fl=[];sm=[];sh=[];chain=[];emp=null;hitStop=0;lowT=0;hz=[];hzT=3;
   combo=0;comboT=0;kills=0;dropC=0;shake=0;flash=0;
   waves=buildWaves(n);waveIdx=0;pend=[];wT=0;lastD=0;idle=0;wavesDone=false;bossSpawned=false;bossWarn=0;doneT=0;deadT=0;midSt=0;midT=0;
@@ -827,11 +827,11 @@ function updDrones(dt){ // Begleitdrohnen: ab Waffenstufe 3 eine, ab 5 zwei. Im 
   for(i=0;i<n;i++){var d=P.dr[i],k=Math.max(0,L-1-(i+1)*18),tx=t.length?t[k*2]:P.x,ty=(t.length?t[k*2+1]:P.y)+10,
       fx=P.x+(i?28:-28),fy=P.y+4,gx=tx+(fx-tx)*P.foc,gy=ty+(fy-ty)*P.foc;
     d.x+=(gx-d.x)*Math.min(1,dt*14);d.y+=(gy-d.y)*Math.min(1,dt*14);d.a+=dt*3;}
-  P.dcd-=dt;if(n&&P.dcd<=0){P.dcd=0.14; // Drohnen zielen selbst: jede nimmt den nächsten Gegner vor sich, höchstens 40° zur Seite; beim Bündeln feuern sie gerade mit
-    for(i=0;i<n;i++){var dd=P.dr[i],a=0,best=1e9;
+  P.dcd-=dt;if(n&&P.dcd<=0){P.dcd=0.32/n;P.dk=(P.dk+1)%n; // Drohnen zielen selbst und feuern abwechselnd, ruhiger Takt: jede alle 0,32 s auf den nächsten Gegner vor ihr, höchstens 40° zur Seite; beim Bündeln gerade mit
+    for(i=P.dk;i<=P.dk;i++){var dd=P.dr[i],a=0,best=1e9;
       if(P.foc<0.5)for(var j=0;j<en.length;j++){var e=en[j];if(e.dead||e.y<-10||e.y>dd.y-20||e.t==='boss'&&(e.dying||e.p4===1))continue;var ex=e.x-dd.x,ey=e.y-dd.y,q=ex*ex+ey*ey;
         if(q<best){var aa=Math.atan2(ex,-ey);if(Math.abs(aa)<0.7){best=q;a=aa;}}}
-      pb.push({x:dd.x,y:dd.y-8,vx:Math.sin(a)*760,vy:-Math.cos(a)*760,dm:9,dr:1});}}
+      pb.push({x:dd.x,y:dd.y-8,vx:Math.sin(a)*760,vy:-Math.cos(a)*760,dm:11,dr:1});}}
 }
 function drawDrones(){
   if(P.dead||!P.dr.length||!(state==='play'||state==='pause'||state==='frozen'||state==='title'))return;
@@ -1231,7 +1231,7 @@ function layoutDemo(){ // Demo-Schiff fliegt in der Lücke zwischen Bestenliste 
 // ---------- Replays ----------
 // Aufgezeichnet wird je Sektorversuch die Schiffsposition nach jedem Simulationsschritt (auf 1/8 Einheit gerastert) und der Schritt jedes EMP.
 // Zusammen mit Startwert, Stufe und Startzustand spielt die feste Simulation den Flug exakt nach. Gespeichert wird je Sektor der beste Versuch.
-var B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',RPV=3,rec=null,rpPlay=null,RP={};
+var B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',RPV=4,rec=null,rpPlay=null,RP={};
 try{var rv=JSON.parse(localStorage.getItem('sternenjaeger-rp')||'null');if(rv&&rv.v===RPV&&rv.r)RP=rv.r;}catch(e){}
 function vlq(n){var z=n<0?((-n)<<1)|1:n<<1,s='';do{var c=z&31;z>>>=5;if(z)c|=32;s+=B64.charAt(c);}while(z);return s;}
 function rpEnc(a){var s='',z=0,i;function fl(){if(z>=3)s+='*'+vlq(z);else while(z--)s+='AA';z=0;}
