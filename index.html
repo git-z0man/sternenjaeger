@@ -1938,6 +1938,7 @@ function primary(){if(state==='play'||state==='launch')return;if(state==='credit
 function toL(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/scale,y:(e.clientY-r.top)/scale};}
 cv.addEventListener('pointerdown',function(e){
   initAudio();e.preventDefault();if(state==='credits'){endCredits();return;}
+  if(state==='title'&&!helpOpen){ovT=0;act('press');return;} // Startbildschirm wie am Automaten: ein Tipp aufs Bild startet, auch während das Demo-Replay läuft
   if(state==='menu'){swipe={id:e.pointerId,x:e.clientX,y:e.clientY};return;}
   if(e.pointerType==='mouse'){if(e.button===2)bomb();else{mouseT=toL(e);useMouse=true;}return;}
   if(touchId===null){touchId=e.pointerId;tLast={x:e.clientX,y:e.clientY};}
