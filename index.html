@@ -1632,8 +1632,9 @@ function updAmbient(dt){
     for(var i=0;i<cnt.els.length;i++){var el=cnt.els[i],v=fmt(+el.getAttribute('data-to')*e);if(el.textContent!==v)el.textContent=v;}
     if(k>=1)cnt=null;}
 }
-function initStars(){stars=[];for(var i=0;i<95;i++){var l=i%3;stars.push({x:Math.random()*W,y:Math.random()*1000,l:l});}}
-function updStars(dt){var sp=[22,55,120];dt*=1+(RM.matches?0:warp*14);for(var i=0;i<stars.length;i++){var s=stars[i];s.y+=sp[s.l]*dt;if(s.y>H+4){s.y=-4;s.x=Math.random()*W;}}}
+function initStars(){initDust();stars=[];for(var i=0;i<95;i++){var l=i%3;stars.push({x:Math.random()*W,y:Math.random()*1000,l:l});}}
+function updDust(dt){for(var i=0;i<dust.length;i++){var d=dust[i];d.y+=d.v*dt;if(d.y-d.s/2>H){d.y=-d.s/2;d.x=Math.random()*W;}}}
+function updStars(dt){updDust(dt);var sp=[22,55,120];dt*=1+(RM.matches?0:warp*14);for(var i=0;i<stars.length;i++){var s=stars[i];s.y+=sp[s.l]*dt;if(s.y>H+4){s.y=-4;s.x=Math.random()*W;}}}
 
 // ---------- Zeichnen ----------
 function poly(pts){ctx.beginPath();ctx.moveTo(pts[0],pts[1]);for(var i=2;i<pts.length;i+=2)ctx.lineTo(pts[i],pts[i+1]);ctx.closePath();}
@@ -1746,11 +1747,26 @@ function drawScene(n,ox,oy,a,sat){
   var lk=state==='menu'&&!dView&&n>save.unl;
   drawSky(n,a,lk?sat*0.45:sat);var q=n===pl.n?pl:homePl(n);
   if(n===12&&lvl===12&&(state==='win'||state==='clear'))return;
+  var ds=dustSprite(SECT[n-1].hue);ctx.globalAlpha=a*(lk?0.4:1);for(var di=0;di<dust.length;di++){var du=dust[di];ctx.drawImage(ds,du.x-du.s/2+ox*0.5,du.y-du.s/2+oy*0.5,du.s,du.s);}
   ctx.globalAlpha=a*(lk?0.42:1);drawPlanet(n,q.x+ox,q.y+oy,q.r,lk?0.08:sat);
   if(lk&&n!==12&&n!==13){ctx.globalAlpha=a*0.5;ctx.strokeStyle='hsl('+SECT[n-1].hue+',60%,70%)';ctx.lineWidth=1.5;ctx.setLineDash([4,6]);ctx.beginPath();ctx.arc(q.x+ox,q.y+oy,q.r,0,TAU);ctx.stroke();ctx.setLineDash([]);}
   ctx.globalAlpha=1;
 }
+// Planeten werden einmal in eine eigene Leinwand gezeichnet und danach nur noch kopiert (Verläufe kosten auf Handys viel)
+var plC={},plK=[];
 function drawPlanet(n,x,y,r,S){
+  var px=scale*dpr,k=n+'|'+r+'|'+Math.round(S*20)+'|'+px.toFixed(3),c=plC[k],B=2.4*r;
+  if(!c){c=document.createElement('canvas');c.width=c.height=Math.ceil(2*B*px);var g=c.getContext('2d'),o=ctx;
+    g.setTransform(px,0,0,px,0,0);ctx=g;try{paintPlanet(n,B,B,r,S);}finally{ctx=o;}
+    plC[k]=c;plK.push(k);while(plK.length>4){var od=plK.shift();plC[od].width=plC[od].height=1;delete plC[od];}} // höchstens vier im Speicher (iOS-Grenze)
+  ctx.drawImage(c,x-B,y-B,2*B,2*B);
+}
+// Ferne Staubwolken im Sektorton: langsame zweite Tiefenebene hinter dem Planeten
+var dust=[],dustC={};
+function dustSprite(h){if(dustC[h])return dustC[h];var c=document.createElement('canvas');c.width=c.height=128;var g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
+  gr.addColorStop(0,'hsla('+h+',60%,55%,.16)');gr.addColorStop(0.6,'hsla('+h+',60%,45%,.06)');gr.addColorStop(1,'hsla('+h+',60%,40%,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return (dustC[h]=c);}
+function initDust(){dust=[];for(var i=0;i<5;i++)dust.push({x:Math.random()*W,y:Math.random()*1000,s:160+Math.random()*220,v:5+Math.random()*5});}
+function paintPlanet(n,x,y,r,S){
   var h=SECT[n-1].pc[0],sm=SECT[n-1].pc[1]/45,i,R=mulberry(n*31+7),hs=function(sat,l,al){return 'hsla('+h+','+Math.min(100,sat*sm*S)+'%,'+l+'%,'+(al==null?1:al)+')';};
   ctx.save();ctx.translate(x,y);
   if(n===12){ // Mutterschiff
@@ -1795,7 +1811,7 @@ function drawPlanet(n,x,y,r,S){
   }else{ctx.fillStyle=hs(50,5,n===14?0.9:0.62);ctx.beginPath();ctx.arc(r*0.3,r*0.26,r*(n===14?1.12:0.98),0,TAU);ctx.fill();}
   if(n===16){ctx.fillStyle=hs(90,72,0.85);for(i=0;i<34;i++){var lx=(R()-0.2)*1.3*r,ly=(R()-0.25)*1.4*r;ctx.fillRect(lx,ly,2.5,2.5);}} // Lichter der Thronwelt auf der Nachtseite
   ctx.restore();
-  if(n===14){ctx.fillStyle=hs(40,34,0.16);for(i=0;i<6;i++){ctx.beginPath();ctx.ellipse((R()-0.5)*3.6*r,(R()-0.5)*2.2*r,r*(0.6+R()*0.7),r*(0.18+R()*0.2),R()*0.6-0.3,0,TAU);ctx.fill();}}
+  if(n===14){ctx.fillStyle=hs(40,34,0.16);for(i=0;i<6;i++){ctx.beginPath();ctx.ellipse((R()-0.5)*2.4*r,(R()-0.5)*2*r,r*(0.5+R()*0.5),r*(0.16+R()*0.18),R()*0.6-0.3,0,TAU);ctx.fill();}}
   if(ring)ringHalf(0);
   if(n===3){ctx.save();ctx.rotate(-0.35);ctx.fillStyle=hs(25,48,0.7);for(i=0;i<46;i++){var an=R()*TAU,rr=r*(1.35+R()*0.35);if(Math.sin(an)<0&&Math.abs(Math.cos(an))<0.75)continue;
     ctx.beginPath();ctx.arc(Math.cos(an)*rr,Math.sin(an)*rr*0.3,1+R()*2.6,0,TAU);ctx.fill();}ctx.restore();}
