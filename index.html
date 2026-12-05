@@ -159,6 +159,8 @@ button{font:inherit;color:inherit}
 .dlg#help{background:rgba(3,6,13,.92)}
 .dlg{touch-action:pan-y}
 .crs{align-items:center}
+.drt{list-style:none;margin:.8em 0 0;padding:0;display:grid;gap:.35em;font:500 max(14px,calc(var(--u)*15px))/1.35 'Segoe UI',system-ui,sans-serif;color:var(--fg2)}
+.drt b{font:700 1em Orbitron,system-ui,sans-serif;color:var(--fg);font-variant-numeric:tabular-nums;margin-right:.4em}
 #ov.helping>.dlg:not(#help):not(#set){visibility:hidden}
 /* Stufen und Schalter: eine Leiste mit Sechseck-Enden, gewählter Wert im Sektorton gefüllt */
 .sg{display:flex;gap:2px;--cut:max(9px,calc(var(--u)*12px))}
@@ -263,7 +265,7 @@ var BCOL=['#ff9a3d','#ff4fd8','#ffe14d'];
 var save={unl:1,hi:0,mute:false,music:true,clr:0,best:[],bE:[],bV:[],runs:[],wins:0,last:0,dif:1,ini:'AAA',tut:0};for(var bi=0;bi<NL;bi++){save.best.push(0);save.bE.push(0);save.bV.push(0);}
 try{var sv=JSON.parse(localStorage.getItem('sternenjaeger')||'null');if(sv&&typeof sv.unl==='number'){save.unl=Math.max(1,Math.min(NL,sv.unl|0));save.hi=sv.hi|0;save.mute=!!sv.mute;save.music=sv.music!==false;save.clr=Math.max(0,Math.min(NL,Math.max(sv.clr|0,save.unl-1)));save.unl=Math.max(save.unl,Math.min(NL,save.clr+1)); // alte Siege: Sektor 13 ist offen
   ['best','bE','bV'].forEach(function(k){if(Array.isArray(sv[k]))for(var bj=0;bj<NL;bj++)save[k][bj]=Math.max(0,sv[k][bj]|0);}); // best = Stufe Arcade (alte Spielstände)
-  save.dif=sv.dif===0||sv.dif===2?sv.dif:1;if(typeof sv.ini==='string'&&/^[A-ZÄÖÜ0-9]{1,3}$/.test(sv.ini))save.ini=sv.ini;save.tut=sv.tut|0;
+  save.dif=sv.dif===0||sv.dif===2?sv.dif:1;if(sv.daily&&typeof sv.daily.k==='string')save.daily={k:sv.daily.k,tries:sv.daily.tries|0,first:sv.daily.first|0,reach:sv.daily.reach|0,best:sv.daily.best|0,streak:sv.daily.streak|0,lastK:String(sv.daily.lastK||'')};if(typeof sv.ini==='string'&&/^[A-ZÄÖÜ0-9]{1,3}$/.test(sv.ini))save.ini=sv.ini;save.tut=sv.tut|0;
   if(Array.isArray(sv.runs))save.runs=sv.runs.filter(function(r){return r&&r.s>0;}).slice(0,5).map(function(r){return {s:r.s|0,n:Math.max(1,Math.min(NL,r.n|0)),w:!!r.w,t:r.t|0,d:r.d===0||r.d===2?r.d:1,c:r.c==null?-1:r.c|0,h:r.h?1:0,i:typeof r.i==='string'?r.i.slice(0,3):''};});save.lastT=sv.lastT||0;
   save.wins=Math.max(sv.wins|0,save.clr>=NL?1:0);save.last=sv.last|0;
   if(!save.runs.length&&save.hi>0)save.runs=[{s:save.hi,n:Math.max(1,save.clr),w:save.clr>=NL,d:1,c:-1,h:0,i:''}];}}catch(e){}
@@ -796,7 +798,7 @@ function startLevel(n,mode,keepOv){ // mode: 'new' | 'next' | 'retry'
   if(!keepOv){if(demo)god=false;demo=false;}runRec=false;
   lvl=n;sect=SECT[n-1];resize(true);
   runSeed=fixSeed!=null?fixSeed:(Math.random()*4294967296)>>>0;G=mulberry((runSeed^Math.imul(n,2654435761))>>>0);
-  if(mode==='new'){runK=0;runG=0;runT=0;score=0;P.wl=baseWl(n);P.bombs=2;dif=rpPlay?rpPlay.q.dif:demo?1:save.dif;runC=0;runH=false;runFrom=n;medal=0;medalTop=0;gzE=0;}
+  if(mode==='new'){runK=0;runG=0;runT=0;score=0;P.wl=baseWl(n);P.bombs=2;dif=rpPlay?rpPlay.q.dif:daily||demo?1:save.dif;runC=0;runH=false;runFrom=n;medal=0;medalTop=0;gzE=0;}
   else if(mode==='retry'){score=snap.score;P.wl=snap.wl;P.bombs=2;runC++;medal=0;gzE=0;}
   if(cfg.autoEmp||cfg.speed<1)runH=true; // Lauf mit Hilfen wird in der Bestenliste gekennzeichnet
   else{P.wl=Math.max(P.wl,baseWl(n));P.bombs=Math.max(P.bombs,2);}
@@ -807,7 +809,7 @@ function startLevel(n,mode,keepOv){ // mode: 'new' | 'next' | 'retry'
   combo=0;comboT=0;kills=0;dropC=0;shake=0;flash=0;
   waves=buildWaves(n);waveIdx=0;pend=[];wT=0;lastD=0;idle=0;wavesDone=false;bossSpawned=false;bossWarn=0;doneT=0;deadT=0;midSt=0;midT=0;
   startDelay=2.2;waveGap=Math.max(2,3.6-n*0.12);
-  if(rpPlay)dif=rpPlay.q.dif;
+  if(rpPlay)dif=rpPlay.q.dif;else if(daily)dif=1;
   bsp=(150+n*9)*DIF[dif].bsp;frm=DIF[dif].frm/(1+(n-1)*0.06);graze=0;hitShow=0;
   banner={txt:'SEKTOR '+n,sub:sect.n+(sect.boss?' · BOSS':''),t:2.6,col:'#7fe3ff'};
   radQ=null;radCur=null;radGap=0;radStart=true;
@@ -961,10 +963,57 @@ function drawCredits(){
       ctx.font='700 15px '+FONT;ctx.fillStyle='#e8f6ff';ctx.textAlign='left';ctx.fillText(l[2],W/2+12,y);ctx.textAlign='center';}}
   ctx.globalAlpha=1;
 }
+// ---------- Tagesflug ----------
+// Drei Sektoren je Kalendertag, für alle gleich: zwei Flugsektoren und ein Bosssektor, gleiche Wellen, Stufe Arcade, ein Leben.
+// Der erste Flug des Tages zählt, weitere sind Übung. Ohne Server: das Ergebnis ist ein Selbstvergleich und lässt sich als Text teilen.
+var daily=null,dView=false; // dView: Tagesflug-Bildschirm zeigt seine Sektoren, auch gesperrte, ungedimmt
+function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
+function dayRoute(k){var h=2166136261,i;for(i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619);}var R=mulberry(h>>>0),b=[4,8,12,16][Math.floor(R()*4)],pool=[];
+  for(i=1;i<b;i++)if(!SECT[i-1].boss)pool.push(i);var a=pool.splice(Math.floor(R()*pool.length),1)[0],c=pool[Math.floor(R()*pool.length)];return {seed:h>>>0,r:[Math.min(a,c),Math.max(a,c),b]};}
+function dState(){var k=dayKey(),d=save.daily;if(!d||d.k!==k){var o=d||{};save.daily={k:k,tries:0,first:0,reach:0,best:0,streak:o.streak|0,lastK:o.lastK||''};}return save.daily;}
+function dLabel(k){var p=k.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
+function dailyScreen(){
+  rec=null;rpPlay=null;demo=false;god=false;state='menu';dView=true;ui(false);en=[];pb=[];eb=[];pu=[];parts=[];hz=[];
+  var d=dState(),q=dayRoute(d.k),i;sel=q.r[0];skyN=sel;setPl(sel);setAcc(sel);trans=null;
+  var rt='';for(i=0;i<3;i++){var s=SECT[q.r[i]-1];rt+='<li><b>'+pad2(q.r[i])+'</b> '+s.n+(s.boss?' <span class="tag">Boss</span>':'')+'</li>';}
+  var stt=d.tries?'Gewertet: <b>'+fmt(d.first)+'</b> Punkte, '+d.reach+' von 3 Sektoren'+(d.best>d.first?' · Übung bis <b>'+fmt(d.best)+'</b>':''):'Der erste Flug heute zählt. Danach kannst du üben.';
+  showOv('<div class="scene"><div><button type="button" class="bk" data-a="title">'+ICO.back+'Startbildschirm</button></div>'+
+    '<div class="low"><h2 class="sec"><span class="num">'+d.k.slice(8)+'</span><span class="nm">Tagesflug</span></h2>'+
+    '<p class="meta">'+dLabel(d.k)+' · Ein Leben, Stufe Arcade, für alle dieselben Wellen.</p><ol class="drt">'+rt+'</ol>'+
+    '<p class="meta">'+stt+(d.streak>1&&d.lastK===d.k?' · '+d.streak+' Tage in Folge':'')+'</p>'+
+    '<div class="slot" aria-hidden="true"></div><div class="acts first"><button class="pri" data-a="dgo">'+(d.tries?'Übungsflug starten':'Tagesflug starten')+'</button></div></div></div>',false);
+  P.x=shipT.x;P.y=shipT.y;
+}
+function dailyStart(){
+  var d=dState(),q=dayRoute(d.k);daily={k:d.k,r:q.r,i:0,seed:q.seed,scored:d.tries===0};d.tries++;persist();
+  fixSeed=q.seed;launch(q.r[0],'new');
+}
+function dailyEnd(won){
+  var d=dState(),reach=daily.i+(won?1:0),sc=score,k=daily.k,scored=daily.scored&&d.k===k;
+  if(scored){d.first=sc;d.reach=reach;var y=new Date();y.setDate(y.getDate()-1);d.streak=d.lastK===dayKey(y)?d.streak+1:1;d.lastK=k;}
+  d.best=Math.max(d.best,sc);persist();daily=null;fixSeed=null;ui(false);en=[];eb=[];pb=[];pu=[];
+  state=won?'clear':'dead';if(!won)satT=0.28;
+  var share='Sternenjäger · Tagesflug '+dLabel(k)+' · '+fmt(sc)+' Punkte · '+reach+'/3 Sektoren';
+  showOv('<div class="scene" role="dialog" aria-modal="true" aria-labelledby="rT"><div class="low">'+
+    '<h2 class="sec" id="rT"><span class="num">'+k.slice(8)+'</span><span class="nm">'+(won?'Tagesflug geschafft':'Tagesflug beendet')+'</span></h2>'+
+    '<dl class="stats"><dt>Sektoren</dt><dd>'+reach+' von 3</dd><dt class="tot">Punkte</dt><dd class="tot" data-to="'+sc+'">0</dd></dl>'+
+    '<p class="meta">'+(scored?'Gewertet. '+(d.streak>1?d.streak+' Tage in Folge.':'Morgen gibt es einen neuen Flug.'):'Übungsflug. Gewertet bleibt <b>'+fmt(d.first)+'</b>.')+'</p>'+
+    '<p class="meta" id="dShare">'+share+'</p><div class="lnks" style="justify-content:flex-start"><button type="button" class="lnk" data-a="dcopy">Ergebnis kopieren</button></div>'+
+    '<div class="slot" aria-hidden="true"></div><div class="acts first"><button class="pri" data-a="dgo">Übungsflug</button><button class="sb" data-a="title">Startbildschirm</button></div></div></div>',true);
+}
+function nextN(){return daily?daily.r[daily.i+1]:lvl+1;}
 function levelClear(){
   if(demo){demoNext();return;}
   recEnd(true);
   var hb=Math.round(P.hp)*10,eb2=P.bombs*200,bonus=hb+eb2;score+=bonus;
+  if(daily){if(daily.i>=2){dailyEnd(true);return;}
+    state='clear';ui(false);en=[];eb=[];pb=[];pu=[];clrT=0;P.inv=0;P.shield=0;var nx=SECT[nextN()-1];
+    showOv('<div class="scene" role="dialog" aria-modal="true" aria-labelledby="rT"><div class="low">'+
+      '<h2 class="sec" id="rT"><span class="num">'+pad2(lvl)+'</span><span class="nm">'+sect.n+' gesichert</span></h2>'+
+      '<dl class="stats"><dt>Hüllenbonus</dt><dd>+'+fmt(hb)+'</dd><dt>EMP-Bonus</dt><dd>+'+fmt(eb2)+'</dd><dt class="tot">Gesamt</dt><dd class="tot" data-to="'+score+'">0</dd></dl>'+
+      '<p class="meta next wait" id="rNext">Tagesflug '+(daily.i+2)+' von 3: <b>'+pad2(nextN())+' '+nx.n+'</b>'+(nx.boss?' · Bosskampf':'')+'</p>'+
+      '<div class="slot" aria-hidden="true"></div><div class="acts first"><button class="pri" data-a="next">Weiter</button></div></div></div>',true);
+    return;}
   var secSc=score-snap.score,best=bests()[lvl-1],newBest=secSc>best;prevHi=save.hi;
   if(newBest)bests()[lvl-1]=secSc;
   runK+=kills;runG+=graze;
@@ -995,6 +1044,7 @@ function levelClear(){
 function gameOver(){
   if(demo){demoNext();return;}
   recEnd(false);
+  if(daily){dailyEnd(false);return;}
   prevHi=save.hi;var rec=score>save.hi;
   if(rec){save.hi=score;}recordRun(false);persist();
   state='dead';ui(false);satT=0.28;en=[];eb=[];pb=[];pu=[];
@@ -1013,7 +1063,7 @@ function pause(){
   showOv('<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="box">'+
     '<h2 class="dh" id="pT">Pause</h2><p class="meta">'+pad2(lvl)+' · '+sect.n+'</p>'+
     '<button class="pri" data-a="resume">Weiter</button>'+
-    '<div class="acts"><button class="sb" data-a="retry">Neustart</button><button class="sb" data-a="menu">Sektorwahl</button></div>'+
+    (daily?'<div class="acts"><button class="sb" data-a="title">Tagesflug abbrechen</button></div>':'<div class="acts"><button class="sb" data-a="retry">Neustart</button><button class="sb" data-a="menu">Sektorwahl</button></div>')+
     '<div class="acts"><button class="sb" data-a="set">'+ICO.set+'<span>Einstellungen</span></button>'+
     '<button class="sb" data-a="mute" aria-pressed="'+save.mute+'">'+(save.mute?ICO.mute:ICO.snd)+'<span>Ton stumm</span></button></div>'+
     '</div></div>',true);
@@ -1041,11 +1091,11 @@ function toolBtns(){return '<button type="button" class="ib" data-a="mute" aria-
   '<button type="button" class="ib" data-a="set" aria-label="Einstellungen">'+ICO.set+'</button>'+
   '<button type="button" class="ib" data-a="help" aria-label="Steuerung">'+ICO.help+'</button>';}
 function difHTML(){var h='<div class="sg dif" role="radiogroup" aria-label="Schwierigkeit">';DIF.forEach(function(d,i){h+='<button type="button" role="radio" aria-checked="'+(i===save.dif)+'" data-a="dif'+i+'">'+d.n+'</button>';});return h+'</div>';}
-function setDif(d){d=Math.max(0,Math.min(2,d));if(d===save.dif||state!=='menu')return;save.dif=dif=d;persist();tone(440+d*110,0.06,'triangle',0.05);
+function setDif(d){d=Math.max(0,Math.min(2,d));if(d===save.dif||state!=='menu'||!document.getElementById('mGo'))return;save.dif=dif=d;persist();tone(440+d*110,0.06,'triangle',0.05);
   var b=ov.querySelectorAll('.dif button');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-checked',String(i===d));updMenu();}
 function menu(back){
-  rec=null;
-  if(back&&(state==='clear'||state==='pause')){recordRun(false);persist();}
+  rec=null;dView=false;if(daily){daily=null;fixSeed=null;}
+  if(back&&(state==='clear'||state==='pause')&&!daily){recordRun(false);persist();}
   demo=false;god=false;
   state='menu';ui(false);en=[];pb=[];eb=[];pu=[];parts=[];rings=[];texts=[];debris=[];fl=[];sm=[];sh=[];chain=[];emp=null;
   P.dead=false;P.inv=0;P.shield=0;satT=1;trans=null;warp=0;hz=[];
@@ -1078,7 +1128,7 @@ function updMenu(init){
   if(!init)document.getElementById('mLive').textContent=stLabel(sel)+', Stufe '+DIF[save.dif].n+(b?', Bestwert '+fmt(b):'');
 }
 function setSel(n){
-  n=Math.max(1,Math.min(NL,n));if(n===sel||state!=='menu')return;
+  n=Math.max(1,Math.min(NL,n));if(n===sel||state!=='menu'||!document.getElementById('mGo'))return;
   var d=n>sel?1:-1,from=trans?trans.to:skyN;
   trans={from:from,to:n,dir:'x',s:d,t:0,dur:0.5};sel=n;skyN=n;
   tone(520+n*30,0.06,'triangle',0.05);updMenu();
@@ -1154,6 +1204,7 @@ function svAct(a){
   else if(a==='svn'){box.hidden=true;box.innerHTML='';msg.textContent='Fortschritt, Bestwerte und Einstellungen als Code sichern und auf einem anderen Gerät einlesen.';}
 }
 function launch(n,mode){
+  dView=false;
   if(state==='launch')return;
   if(demo){demo=false;god=false;en=[];eb=[];pb=[];pu=[];parts=[];rings=[];texts=[];fl=[];sm=[];sh=[];chain=[];emp=null;banner=null;}
   if(state==='pause'){startLevel(n,mode);return;}
@@ -1164,7 +1215,7 @@ function launch(n,mode){
 function iniHTML(){return runRec?'<label class="inr">Initialen für die Bestenliste<input class="ini" id="ini" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+save.ini+'"></label>':'';}
 function setIni(v){v=v.toUpperCase().replace(/[^A-ZÄÖÜ0-9]/g,'').slice(0,3);if(!v)return;save.ini=v;for(var i=0;i<save.runs.length;i++)if(save.runs[i].t===save.lastT)save.runs[i].i=v;persist();}
 function recordRun(won){
-  if(runRec||demo||score<=0)return;runRec=true;save.last=score;
+  if(runRec||demo||daily||score<=0)return;runRec=true;save.last=score;
   var t=Date.now();save.lastT=t;save.runs.push({s:score,n:lvl,w:!!won,t:t,d:dif,c:runC,h:runH?1:0,i:save.ini});save.runs.sort(function(a,b){return b.s-a.s;});save.runs=save.runs.slice(0,5);
   if(won)save.wins++;
 }
@@ -1206,8 +1257,8 @@ function demoStart(n){rpPlay=null;startLevel(n,'new',true);demo=true;god=true;st
 function demoNext(){rpPlay=null;var q=demoI%3===2?null:rpPick();if(q)rpStart(q);else demoStart(demoPick());} // abwechselnd Replays und der Testflieger
 
 function title(){
-  rec=null;
-  if(state==='pause'||state==='clear'){recordRun(false);persist();}
+  rec=null;dView=false;if(daily){daily=null;fixSeed=null;}
+  if((state==='pause'||state==='clear')&&!daily){recordRun(false);persist();}
   demoI=0;demoNext();
   var won=save.clr>=NL,small=stage.getBoundingClientRect().height<600,rows=save.runs.slice(0,3),s=SECT[save.unl-1],li='';
   rows.forEach(function(r,i){var kz=(r.d===1?'':DIF[r.d].k)+(r.h?'H':''),al=(r.w?'Sektor '+r.n+', Mission erfüllt':'bis Sektor '+r.n)+', Stufe '+DIF[r.d].n+(r.c===0?', ohne Neuversuch':'')+(r.h?', mit Hilfen':'');
@@ -1220,7 +1271,7 @@ function title(){
       (won?'<p class="won2"><i class="dia" aria-hidden="true"></i>Sonnensystem gesichert'+(save.wins>1?' · '+save.wins+'×':'')+'</p>':'')+'</div>'+
     (li?'<section class="board" aria-labelledby="bT"><h2 class="bh" id="bT">Bestenliste</h2><ol>'+li+'</ol></section>':'<div class="board"></div>')+
     '<div class="go"><button type="button" class="press" data-a="press"><span>Start drücken</span></button><p class="gl">'+goLine+'</p>'+
-      '<div class="lnks">'+(save.unl>1?'<button type="button" class="lnk" data-a="newgame">Neues Spiel</button>':'')+(won?'':'<button type="button" class="lnk" data-a="sectors">Sektorwahl</button>')+'</div></div>'+
+      '<div class="lnks">'+(save.unl>1?'<button type="button" class="lnk" data-a="newgame">Neues Spiel</button>':'')+'<button type="button" class="lnk" data-a="daily">Tagesflug</button>'+(won?'':'<button type="button" class="lnk" data-a="sectors">Sektorwahl</button>')+'</div></div>'+
     '</div>',false);
   layoutDemo();
   if(booted){var b=ov.querySelector('.press');if(b)b.focus({preventScroll:true});}booted=true;
@@ -1246,7 +1297,7 @@ function accFor(h){if(accCache[h])return accCache[h];var L,c,ink=relLum([3,6,13]
   return (accCache[h]='rgb('+c.join(',')+')');}
 var bodyKey='';
 function syncBody(){ // Rand außerhalb des Spielfelds folgt Himmel, Sättigung und Abdunkelung der Bühne
-  var n=trans?(trans.t/trans.dur>0.5?trans.to:trans.from):skyN,lk=state==='menu'&&n>save.unl,sat=Math.round((lk?0.45:1)*satK*50)/50,d0=0,d1=0;
+  var n=trans?(trans.t/trans.dur>0.5?trans.to:trans.from):skyN,lk=state==='menu'&&!dView&&n>save.unl,sat=Math.round((lk?0.45:1)*satK*50)/50,d0=0,d1=0;
   if(helpOpen){d0=d1=0.92;}else if(state==='pause'){d0=d1=0.82;}else if(state==='title'){d0=d1=0.68;}else if(state==='clear'||state==='dead'||state==='win'){d1=0.55;}
   var k=n+'|'+sat+'|'+d0+'|'+d1;if(k===bodyKey)return;bodyKey=k;
   var h=SECT[n-1].hue,r=document.documentElement.style;
@@ -1569,7 +1620,7 @@ function updAmbient(dt){
     if(state==='clear'){var ac=accFor(SECT[skyN-1].hue),nx=document.getElementById('rNext'),cta=ov.querySelector('.pri');
       if(nx){nx.classList.remove('wait');nx.style.setProperty('--acc',ac);}if(cta)cta.style.setProperty('--acc',ac);
       var rs=ov.querySelectorAll('.route .st');for(var j=0;j<rs.length;j++){if(j+1===skyN)rs[j].setAttribute('aria-current','true');else rs[j].removeAttribute('aria-current');}}}}
-  if(state==='clear'&&!trans&&skyN===lvl&&lvl<NL){clrT+=dt;if(clrT>1.2){trans={from:lvl,to:lvl+1,dir:'y',s:1,t:0,dur:RM.matches?0.6:1.3};}}
+  if(state==='clear'&&!trans&&skyN===lvl&&lvl<NL&&(!daily||daily.i<2)){clrT+=dt;if(clrT>1.2){trans={from:lvl,to:nextN(),dir:'y',s:1,t:0,dur:RM.matches?0.6:1.3};}}
   if(state==='launch'){launchT+=dt;warp=Math.min(1,launchT/0.55);
     P.x+=(W/2-P.x)*Math.min(1,dt*6);P.y+=(H-130-P.y)*Math.min(1,dt*5);
     if(launchT>=0.7){var L=launchTo;launchTo=null;startLevel(L.n,L.mode);}
@@ -1692,7 +1743,7 @@ function drawSky(n,a,sat){
   ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
 }
 function drawScene(n,ox,oy,a,sat){
-  var lk=state==='menu'&&n>save.unl;
+  var lk=state==='menu'&&!dView&&n>save.unl;
   drawSky(n,a,lk?sat*0.45:sat);var q=n===pl.n?pl:homePl(n);
   if(n===12&&lvl===12&&(state==='win'||state==='clear'))return;
   ctx.globalAlpha=a*(lk?0.42:1);drawPlanet(n,q.x+ox,q.y+oy,q.r,lk?0.08:sat);
@@ -1899,7 +1950,7 @@ bMute.addEventListener('click',function(){initAudio();toggleMute();});
 bPause.innerHTML=ICO.pause;syncMute();applyCfg();
 function act(a){
   if(!a)return;initAudio();
-  if(/^(go|next|retry|resume|menu|title|press|newgame|sectors)$/.test(a)&&performance.now()-ovT<350)return; // Nachlauf-Eingaben aus dem Spiel abfangen
+  if(/^(go|next|retry|resume|menu|title|press|newgame|sectors|dgo)$/.test(a)&&performance.now()-ovT<350)return; // Nachlauf-Eingaben aus dem Spiel abfangen
   if(/^st\d+$/.test(a))setSel(parseInt(a.slice(2),10));
   else if(a==='sp')setSel(sel-1);
   else if(a==='sn')setSel(sel+1);
@@ -1908,7 +1959,10 @@ function act(a){
   else if(a==='press'){if(save.clr>=NL)menu(false);else{demo=false;god=false;launch(save.unl,'new');}}
   else if(a==='newgame'){demo=false;god=false;launch(1,'new');}
   else if(a==='sectors')menu(false);
-  else if(a==='next')launch(lvl+1,'next');
+  else if(a==='next'){if(daily){daily.i++;fixSeed=daily.seed;launch(daily.r[daily.i],'next');}else launch(lvl+1,'next');}
+  else if(a==='daily')dailyScreen();
+  else if(a==='dgo')dailyStart();
+  else if(a==='dcopy'){var sh=document.getElementById('dShare');if(sh){var ok2=function(){sh.textContent+=' (kopiert)';};try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(sh.textContent).then(ok2,function(){});}catch(e){}}}
   else if(a==='retry')launch(lvl,'retry');
   else if(a==='resume')resume();
   else if(a==='menu')menu(true);
@@ -2007,6 +2061,11 @@ if(hash==='#test'){
     TT=T2;rpStart(RP[n]);st=0;while(state==='title'&&st<60*400){update(STEP);st++;}demoNext=dn;update=uo;
     var k=0;while(k<T1.length&&T1[k]===T2[k])k++;
     return {live:live,replay:endInfo,div:k<T1.length?{step:k,a:T1[k-1],b:T2[k-1],l:T1[k],r:T2[k]}:null};};
+  window.__labDaily=function(god2){dailyStart();var log=[],g=0;god=!!god2;
+    while(g++<40){var st=0;while(state==='launch'&&st<200){updAmbient(1/60);st++;}st=0;
+      while(state==='play'&&st<60*400){bot(true);sim2();st++;}log.push(lvl+':'+state+':'+score);
+      if(state==='clear'&&daily){ovT=0;act('next');continue;}break;}
+    return {log:log,daily:save.daily,ov:ov.textContent.slice(0,300)};};
   window.__labShot=function(n,age,frac){fixSeed=20261203;demo=false;god=true;startLevel(n,'new');var st=0,bb=null,set=false;
     while(state==='play'&&st<60*400){bot(false);sim2();st++;bb=null;for(var z=0;z<en.length;z++)if(en[z].t==='boss')bb=en[z];
       if(bb&&!set&&frac!=null&&bb.st===1){bb.hp=bb.mhp*frac;set=true;}
