@@ -2082,6 +2082,9 @@ if(hash==='#test'){
       while(state==='play'&&st<60*400){bot(true);sim2();st++;}log.push(lvl+':'+state+':'+score);
       if(state==='clear'&&daily){ovT=0;act('next');continue;}break;}
     return {log:log,daily:save.daily,ov:ov.textContent.slice(0,300)};};
+  window.__labPerf=function(n,skip){fixSeed=20261203;demo=false;god=true;startLevel(n,'new');for(var q=0;q<skip;q++){bot(false);sim2();}
+    var t0=performance.now(),k;for(k=0;k<300;k++){bot(false);sim2();}var t1=performance.now();for(k=0;k<300;k++)render();var t2=performance.now();
+    return {simMsPerFrame:+((t1-t0)/300).toFixed(2),renderMsPerFrame:+((t2-t1)/300).toFixed(2),eb:eb.length,en:en.length};};
   window.__labShot=function(n,age,frac){fixSeed=20261203;demo=false;god=true;startLevel(n,'new');var st=0,bb=null,set=false;
     while(state==='play'&&st<60*400){bot(false);sim2();st++;bb=null;for(var z=0;z<en.length;z++)if(en[z].t==='boss')bb=en[z];
       if(bb&&!set&&frac!=null&&bb.st===1){bb.hp=bb.mhp*frac;set=true;}
