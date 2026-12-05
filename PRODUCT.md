@@ -30,13 +30,14 @@ Ein vollständiger, mehrstufiger Shooter in einer einzigen HTML-Datei – ohne I
 - **Eine einzige HTML-Datei** (verbindlich): kein Build, kein Server, keine Laufzeit-Abhängigkeiten.
 - **Offline spielbar** (verbindlich): Das Spiel muss ohne Internet vollständig funktionieren. Die Schrift Orbitron ist eingebettet.
 - **Werbe- und trackingfrei** (verbindlich): keine Analytics, keine Werbung, keine externen Dienste.
-- Inhalte: 16 Sektoren, 9 Gegnertypen (Drohne, Jäger, Kamikaze, Schwerer Kreuzer, Weber, Mine, Asteroid groß/klein, Lanzer), 4 Bosse mit eigenen Angriffsmustern und Wut-Phase (Boss 4 „Die Krone“ mit zerstörbaren Geschützen und drei Phasen), Sektor-Gefahren ab Sektor 13 (Sprungblitze, Schwerefallen, Sonnenwind), Power-ups (Waffe, Hülle, EMP, Medaille).
+- Inhalte: 16 Sektoren, 9 Gegnertypen (Drohne, Jäger, Kamikaze, Schwerer Kreuzer, Weber, Mine, Asteroid groß/klein, Lanzer), 4 Bosse mit zerstörbaren Teilen und drei Phasen (Stationswächter, Torwächter, Mutterschiff, Die Krone), 3 Zwischengegner zur Halbzeit von Sektor 2, 6 und 10, Sektor-Gefahren in den Sektoren 5, 6, 9, 11 und 13 bis 15, Power-ups (Waffe, Hülle, EMP, Medaille). Bündelstrahl beim Stillhalten und bis zu zwei Begleitdrohnen ab Waffenstufe 3.
 - Wertung: Kombo-Multiplikator bis ×8, Streifschüsse (Punkte, halten die Serie, laden den EMP), Medaillenkette, Sektorbonus. Getroffen wird nur eine kleine, sichtbare Zone in der Schiffsmitte.
 - Drei Stufen (Einsteiger, Arcade, Veteran) mit eigenen Bestwerten; die Bestenliste zeigt Initialen und kennzeichnet Läufe ohne Neuversuch sowie Läufe mit Hilfen.
 - Einstellungen nur mit Grund: Eine Einstellung baut eine Hürde ab, hängt von Gerät und Hand ab oder ändert die Wertung. Alles andere entscheidet das Spiel selbst.
-- Die Simulation rechnet in festen Schritten von 1/120 s mit gesetztem Zufall je Lauf (Grundlage für spätere Replays).
+- Die Simulation rechnet in festen Schritten von 1/120 s mit gesetztem Zufall je Lauf. Darauf bauen Replays (bester Versuch je Sektor, läuft als Demo auf dem Startbildschirm) und der Tagesflug (drei Sektoren je Kalendertag, für alle gleich, erster Flug gewertet, Ergebnis als Text teilbar).
+- Nach dem Sieg läuft ein Abspann mit der Bilanz des Laufs.
 - Fortschritt, Bestwerte, Bestenliste und Einstellungen liegen in `localStorage`; der Spielstand lässt sich als Textcode sichern und auf einem anderen Gerät einlesen.
-- Sound wird per Web Audio synthetisch erzeugt; es gibt keine Audio- oder Bilddateien.
+- Sound wird per Web Audio synthetisch erzeugt; es gibt keine Audio- oder Bilddateien. Sektorflug und Menü klingen nach 8 Bit, Bosse und Finale wechseln auf eine 16-Bit-Klangbank (FM wie Mega Drive, Wellenzüge und Echo wie SNES).
 - Die Oberfläche ist vorerst nur deutsch (Entscheidung vom 3. Dezember 2026); alle Funk- und Einstellungstexte stehen gesammelt in `RAD`, `RSEC` und `SET`.
 - Ein Selbsttest-Modus (`#test`, `#shotN`) läuft lokal über den URL-Hash.
 
