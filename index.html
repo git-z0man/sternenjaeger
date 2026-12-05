@@ -813,7 +813,7 @@ function startLevel(n,mode,keepOv){ // mode: 'new' | 'next' | 'retry'
   bsp=(150+n*9)*DIF[dif].bsp;frm=DIF[dif].frm/(1+(n-1)*0.06);graze=0;hitShow=0;
   banner={txt:'SEKTOR '+n,sub:sect.n+(sect.boss?' · BOSS':''),t:2.6,col:'#7fe3ff'};
   radQ=null;radCur=null;radGap=0;radStart=true;
-  mouseT=null;useMouse=false;touchId=null;
+  mouseT=null;useMouse=false;touchId=null;tLast=null;
   state='play';if(!keepOv){hideOv();ui(true);}
   recStart();
 }
@@ -1941,7 +1941,7 @@ cv.addEventListener('pointerdown',function(e){
   if(state==='title'&&!helpOpen){ovT=0;act('press');return;} // Startbildschirm wie am Automaten: ein Tipp aufs Bild startet, auch während das Demo-Replay läuft
   if(state==='menu'){swipe={id:e.pointerId,x:e.clientX,y:e.clientY};return;}
   if(e.pointerType==='mouse'){if(e.button===2)bomb();else{mouseT=toL(e);useMouse=true;}return;}
-  if(touchId===null){touchId=e.pointerId;tLast={x:e.clientX,y:e.clientY};}
+  touchId=e.pointerId;tLast={x:e.clientX,y:e.clientY}; // der zuletzt aufgesetzte Finger steuert; ein verlorenes Loslassen kann die Steuerung so nie blockieren
 });
 cv.addEventListener('pointermove',function(e){
   if(state!=='play')return;
