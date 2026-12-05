@@ -796,22 +796,24 @@ function startLevel(n,mode,keepOv){ // mode: 'new' | 'next' | 'retry'
   if(!keepOv){if(demo)god=false;demo=false;}runRec=false;
   lvl=n;sect=SECT[n-1];resize(true);
   runSeed=fixSeed!=null?fixSeed:(Math.random()*4294967296)>>>0;G=mulberry((runSeed^Math.imul(n,2654435761))>>>0);
-  if(mode==='new'){runK=0;runG=0;runT=0;score=0;P.wl=baseWl(n);P.bombs=2;dif=demo?1:save.dif;runC=0;runH=false;runFrom=n;medal=0;medalTop=0;gzE=0;}
+  if(mode==='new'){runK=0;runG=0;runT=0;score=0;P.wl=baseWl(n);P.bombs=2;dif=rpPlay?rpPlay.q.dif:demo?1:save.dif;runC=0;runH=false;runFrom=n;medal=0;medalTop=0;gzE=0;}
   else if(mode==='retry'){score=snap.score;P.wl=snap.wl;P.bombs=2;runC++;medal=0;gzE=0;}
   if(cfg.autoEmp||cfg.speed<1)runH=true; // Lauf mit Hilfen wird in der Bestenliste gekennzeichnet
   else{P.wl=Math.max(P.wl,baseWl(n));P.bombs=Math.max(P.bombs,2);}
   snap={score:score,wl:P.wl};
   skyN=n;trans=null;satK=satT=1;debris=[];warp=Math.max(warp,0);setAcc(n);if(pl.n!==n)setPl(n);
-  P.x=W/2;P.y=H-130;P.px=P.x;P.py=P.y;P.trail=[];P.dr=[];P.foc=0;P.still=0;P.bank=0;P.thr=0;P.hitT=0;P.hp=100;P.inv=1.5;P.cd=0;P.dead=false;P.shield=0;
+  P.x=W/2;P.y=H-130;P.px=P.x;P.py=P.y;P.trail=[];P.dr=[];P.foc=0;P.still=0;P.dcd=0;P.bq=0;P.bank=0;P.thr=0;P.hitT=0;P.hp=100;P.inv=1.5;P.cd=0;P.dead=false;P.shield=0;
   en=[];pb=[];eb=[];pu=[];parts=[];rings=[];texts=[];fl=[];sm=[];sh=[];chain=[];emp=null;hitStop=0;lowT=0;hz=[];hzT=3;
   combo=0;comboT=0;kills=0;dropC=0;shake=0;flash=0;
   waves=buildWaves(n);waveIdx=0;pend=[];wT=0;lastD=0;idle=0;wavesDone=false;bossSpawned=false;bossWarn=0;doneT=0;deadT=0;midSt=0;midT=0;
   startDelay=2.2;waveGap=Math.max(2,3.6-n*0.12);
+  if(rpPlay)dif=rpPlay.q.dif;
   bsp=(150+n*9)*DIF[dif].bsp;frm=DIF[dif].frm/(1+(n-1)*0.06);graze=0;hitShow=0;
   banner={txt:'SEKTOR '+n,sub:sect.n+(sect.boss?' · BOSS':''),t:2.6,col:'#7fe3ff'};
   radQ=null;radCur=null;radGap=0;radStart=true;
   mouseT=null;useMouse=false;touchId=null;
   state='play';if(!keepOv){hideOv();ui(true);}
+  recStart();
 }
 function nextWave(){
   if(waveIdx>=waves.length){wavesDone=true;return;}
@@ -841,8 +843,9 @@ function fire(){
   else{a(x,y-4,0);a(x-8,y,-0.06);a(x+8,y,0.06);a(x-16,y+6,-0.24);a(x+16,y+6,0.24);}
   P.cd=w>=5?0.12:0.15;sfx.shot();
 }
-function bomb(){ // EMP: elektrische Kugelwelle, die vom Schiff ausgeht und trifft, was ihre Front erreicht
-  if(state!=='play'||P.dead||P.bombs<=0)return;
+function bomb(){if(state==='play'&&!P.dead&&P.bombs>0)P.bq=1;} // Eingabe: der EMP zündet im nächsten Simulationsschritt, an derselben Stelle wie im Replay
+function doBomb(){ // EMP: elektrische Kugelwelle, die vom Schiff ausgeht und trifft, was ihre Front erreicht
+  if(P.dead||P.bombs<=0)return;
   P.bombs--;P.inv=Math.max(P.inv,1.6);P.shield=1.6;flash=0.12;shake=12;
   emp={x:P.x,y:P.y,r:6,v:1400,id:++empN,max:Math.sqrt(W*W+H*H)+60,t:0};
   light(P.x,P.y,180,'#cfeeff',0.45);streaks(P.x,P.y,24,'#e6f8ff',520,0.4);sfx.bomb();
@@ -904,7 +907,7 @@ function grazed(b){ // Streifschuss: Punkte, hält die Serie offen und lädt den
 function hurt(d,ix,iy){
   if(P.inv>0||god||P.dead)return;
   d*=DIF[dif].dmg;
-  if(cfg.autoEmp&&P.hp-d<=0&&P.bombs>0){runH=true;bomb();return;} // Hilfe: der EMP löst beim tödlichen Treffer selbst aus
+  if((rpPlay?rpPlay.q.ae:cfg.autoEmp)&&P.hp-d<=0&&P.bombs>0){runH=true;doBomb();return;} // Hilfe: der EMP löst beim tödlichen Treffer selbst aus
   shieldHit(ix,iy,0.6);
   P.hp-=d;P.inv=1.1;shake=Math.max(shake,11);flash=Math.max(flash,0.12);combo=0;sfx.hurt();
   burst(P.x,P.y,12,'#7fe3ff',200,0.5);
@@ -960,6 +963,7 @@ function drawCredits(){
 }
 function levelClear(){
   if(demo){demoNext();return;}
+  recEnd(true);
   var hb=Math.round(P.hp)*10,eb2=P.bombs*200,bonus=hb+eb2;score+=bonus;
   var secSc=score-snap.score,best=bests()[lvl-1],newBest=secSc>best;prevHi=save.hi;
   if(newBest)bests()[lvl-1]=secSc;
@@ -990,6 +994,7 @@ function levelClear(){
 }
 function gameOver(){
   if(demo){demoNext();return;}
+  recEnd(false);
   prevHi=save.hi;var rec=score>save.hi;
   if(rec){save.hi=score;}recordRun(false);persist();
   state='dead';ui(false);satT=0.28;en=[];eb=[];pb=[];pu=[];
@@ -1039,6 +1044,7 @@ function difHTML(){var h='<div class="sg dif" role="radiogroup" aria-label="Schw
 function setDif(d){d=Math.max(0,Math.min(2,d));if(d===save.dif||state!=='menu')return;save.dif=dif=d;persist();tone(440+d*110,0.06,'triangle',0.05);
   var b=ov.querySelectorAll('.dif button');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-checked',String(i===d));updMenu();}
 function menu(back){
+  rec=null;
   if(back&&(state==='clear'||state==='pause')){recordRun(false);persist();}
   demo=false;god=false;
   state='menu';ui(false);en=[];pb=[];eb=[];pu=[];parts=[];rings=[];texts=[];debris=[];fl=[];sm=[];sh=[];chain=[];emp=null;
@@ -1166,12 +1172,43 @@ function layoutDemo(){ // Demo-Schiff fliegt in der Lücke zwischen Bestenliste 
   var a=ov.querySelector('.board'),g=ov.querySelector('.go');if(!a||!g){demoY=0;return;}
   var sr=stage.getBoundingClientRect(),y=((a.getBoundingClientRect().bottom+g.getBoundingClientRect().top)/2-sr.top)/scale;demoY=Math.max(H*0.45,Math.min(H-60,y));
 }
+// ---------- Replays ----------
+// Aufgezeichnet wird je Sektorversuch die Schiffsposition nach jedem Simulationsschritt (auf 1/8 Einheit gerastert) und der Schritt jedes EMP.
+// Zusammen mit Startwert, Stufe und Startzustand spielt die feste Simulation den Flug exakt nach. Gespeichert wird je Sektor der beste Versuch.
+var B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',RPV=1,rec=null,rpPlay=null,RP={};
+try{var rv=JSON.parse(localStorage.getItem('sternenjaeger-rp')||'null');if(rv&&rv.v===RPV&&rv.r)RP=rv.r;}catch(e){}
+function vlq(n){var z=n<0?((-n)<<1)|1:n<<1,s='';do{var c=z&31;z>>>=5;if(z)c|=32;s+=B64.charAt(c);}while(z);return s;}
+function rpEnc(a){var s='',z=0,i;function fl(){if(z>=3)s+='*'+vlq(z);else while(z--)s+='AA';z=0;}
+  for(i=0;i<a.length;i+=2){if(!a[i]&&!a[i+1]){z++;continue;}fl();s+=vlq(a[i])+vlq(a[i+1]);}fl();return s;}
+function rpDec(s){var o=[],i=0,v=[];function rd(){var z=0,sh=0,c;do{c=B64.indexOf(s.charAt(i++));z|=(c&31)<<sh;sh+=5;}while(c&32);return z&1?-(z>>>1):z>>>1;}
+  while(i<s.length){if(s.charAt(i)==='*'){i++;var n=rd();while(n--)o.push(0,0);}else{o.push(rd());o.push(rd());}}return o;}
+function recStart(){ // je Sektorversuch, nur im echten Spiel
+  rec=demo||god?null:{n:lvl,seed:runSeed,dif:dif,wl:P.wl,bo:P.bombs,s0:score,md:medal,gz:gzE,ae:cfg.autoEmp?1:0,W:W,H:H,d:[],b:[],lx:0,ly:0,ok:true,c:runC};
+}
+function recStep(){if(!rec)return;var x=Math.round(P.x*8),y=Math.round(P.y*8);rec.d.push(x-rec.lx,y-rec.ly);rec.lx=x;rec.ly=y;}
+function recEnd(won){
+  var r0=rec;rec=null;if(!r0||!r0.ok||r0.d.length<1200)return;
+  var sc=score-r0.s0,old=RP[r0.n];if(old&&(old.sc>sc||old.w&&!won))return;
+  RP[r0.n]={v:RPV,n:r0.n,seed:r0.seed,dif:r0.dif,wl:r0.wl,bo:r0.bo,s0:r0.s0,md:r0.md,gz:r0.gz,ae:r0.ae,W:r0.W,H:r0.H,b:r0.b,d:rpEnc(r0.d),sc:sc,w:won?1:0,i:save.ini,c:r0.c,t:Date.now()};
+  try{localStorage.setItem('sternenjaeger-rp',JSON.stringify({v:RPV,r:RP}));}catch(e){delete RP[r0.n];} // Speicher voll: lieber kein Replay als ein kaputtes
+}
+function rpStart(q){ // Replay als Demo auf dem Startbildschirm
+  rpPlay={q:q,d:rpDec(q.d),i:0,bi:0,x:0,y:0,W:q.W,H:q.H};demo=true;god=false;fixSeed=q.seed;startLevel(q.n,'new',true);fixSeed=null;
+  P.wl=q.wl;P.bombs=q.bo;score=q.s0;medal=q.md;gzE=q.gz;snap={score:score,wl:P.wl};
+  demo=true;god=false;state='title';ui(false);banner=null;demoT=0;
+}
+function rpStep(){ // ersetzt die Eingabe: Position aus der Aufzeichnung, EMP am aufgezeichneten Schritt
+  var r=rpPlay;if(r.i*2>=r.d.length){demoNext();return false;}
+  r.x+=r.d[r.i*2];r.y+=r.d[r.i*2+1];r.i++;P.x=r.x/8;P.y=r.y/8;return true;}
+function rpPick(){var k=Object.keys(RP).filter(function(n){return RP[n].W===W;});if(!k.length)return null;return RP[k[(demoI++)%k.length]];}
 function demoPick(){var m=Math.max(3,save.unl),n=(demoI++%m)+1;return n;}
-function demoStart(n){startLevel(n,'new',true);demo=true;god=true;state='title';ui(false);banner=null;demoT=0;}
-function demoNext(){demoStart(demoPick());}
+function demoStart(n){rpPlay=null;startLevel(n,'new',true);demo=true;god=true;state='title';ui(false);banner=null;demoT=0;}
+function demoNext(){rpPlay=null;var q=demoI%3===2?null:rpPick();if(q)rpStart(q);else demoStart(demoPick());} // abwechselnd Replays und der Testflieger
+
 function title(){
+  rec=null;
   if(state==='pause'||state==='clear'){recordRun(false);persist();}
-  demoStart(demoPick());
+  demoI=0;demoNext();
   var won=save.clr>=NL,small=stage.getBoundingClientRect().height<600,rows=save.runs.slice(0,3),s=SECT[save.unl-1],li='';
   rows.forEach(function(r,i){var kz=(r.d===1?'':DIF[r.d].k)+(r.h?'H':''),al=(r.w?'Sektor '+r.n+', Mission erfüllt':'bis Sektor '+r.n)+', Stufe '+DIF[r.d].n+(r.c===0?', ohne Neuversuch':'')+(r.h?', mit Hilfen':'');
     li+='<li'+(r.t&&r.t===save.lastT?' class="nw" aria-label="Letzter Lauf"':'')+'><span class="rk">'+(i+1)+'.</span><span class="in">'+(r.i||'···')+'</span><span class="sc">'+fmt(r.s)+'</span><span class="sx" aria-label="'+al+'"><span aria-hidden="true">S'+pad2(r.n)+'</span>'+
@@ -1440,6 +1477,9 @@ function update(dt){
     else if(useMouse&&mouseT){dx=mouseT.x-P.x;dy=mouseT.y-P.y;d=Math.sqrt(dx*dx+dy*dy);var stp=950*dt;
       if(d<=stp){P.x=mouseT.x;P.y=mouseT.y;}else{P.x+=dx/d*stp;P.y+=dy/d*stp;}}
     P.x=Math.max(16,Math.min(W-16,P.x));P.y=Math.max(70,Math.min(H-26,P.y));
+    if(rpPlay){var rb=rpPlay.q.b;if(rpPlay.bi<rb.length&&rb[rpPlay.bi]===rpPlay.i){rpPlay.bi++;P.bq=1;}if(!rpStep())return;}
+    else{if(rec){P.x=Math.round(P.x*8)/8;P.y=Math.round(P.y*8)/8;if(P.bq)rec.b.push(rec.d.length>>1);recStep();}} // gerastert, damit Live und Replay gleich rechnen
+    if(P.bq){P.bq=0;doBomb();}
     if(P.inv>0)P.inv-=dt;if(P.shield>0)P.shield-=dt;if(P.hitT>0)P.hitT-=dt;if(hitShow>0)hitShow-=dt;
     var mv=Math.sqrt((P.x-P.px)*(P.x-P.px)+(P.y-P.py)*(P.y-P.py))/dt;P.still=mv<70?P.still+dt:0;
     P.foc+=((P.still>0.18?1:0)-P.foc)*Math.min(1,dt*7);
@@ -1447,7 +1487,7 @@ function update(dt){
     flightFx(dt);
     P.cd-=dt;if(P.cd<=0)fire();
     if(P.hp<=25&&!god){lowT-=dt;if(lowT<=0){lowT=1.3;sfx.low();}}else lowT=0;
-  }else{deadT+=dt;if(deadT>1.5){gameOver();return;}}
+  }else{P.bq=0;if(rpPlay)rpPlay.i++;else if(rec)recStep();deadT+=dt;if(deadT>1.5){gameOver();return;}}
   // Wellen
   if(startDelay>0){startDelay-=dt;if(radStart&&startDelay<1.4){radStart=false;calmSay();}}
   else if(!wavesDone){
@@ -1764,7 +1804,9 @@ function render(){
     ctx.globalAlpha=1;
   }
   ctx.restore();
-  if(state==='title'){ctx.fillStyle='rgba(3,6,13,.68)';ctx.fillRect(0,0,W,H);}
+  if(state==='title'){ctx.fillStyle='rgba(3,6,13,.68)';ctx.fillRect(0,0,W,H);
+    if(rpPlay){var q=rpPlay.q;ctx.font='700 10px '+FONT;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillStyle=accFor(sect.hue);
+      ctx.fillText('REPLAY · '+(q.i||'···')+' · SEKTOR '+pad2(q.n)+' · '+DIF[q.dif].n.toUpperCase()+' · '+fmt(q.sc),W/2,H-10);}}
   if(state==='credits'){ctx.fillStyle='rgba(3,6,13,.45)';ctx.fillRect(0,0,W,H);drawCredits();}
   if(state==='play'||state==='pause'||state==='frozen')hud();
   if(state==='play'&&!P.dead&&P.hp<=25){ // Hülle kritisch: rote Randglut
@@ -1898,6 +1940,7 @@ function resize(force){
   // Querformat: das Feld wird breiter (Hochformat bleibt 480). Wellen und Sterne hängen an W, daher nie mitten im Sektor umstellen.
   if(force||state==='menu'){var nw=cw>ch?Math.round(Math.max(480,Math.min(960,640*cw/ch))):480;if(nw!==W){W=nw;initStars();}}
   H=Math.round(Math.max(640,Math.min(980,W*ch/cw)));
+  if(rpPlay)H=rpPlay.H;else if(rec&&H!==rec.H)rec.ok=false; // Replay braucht dieselbe Feldhöhe
   scale=Math.min(cw/W,ch/H);dpr=Math.min(window.devicePixelRatio||1,2);
   stage.style.width=Math.floor(W*scale)+'px';stage.style.height=Math.floor(H*scale)+'px';stage.style.setProperty('--u',scale.toFixed(4));
   cv.width=Math.floor(W*scale*dpr);cv.height=Math.floor(H*scale*dpr);
@@ -1911,9 +1954,9 @@ function frame(t){
   var dt=Math.min(0.034,(t-lastT)/1000||0),n=0;lastT=t;padIn=pollPad();
   if(state==='play'||state==='title'){acc=Math.min(acc+dt*(state==='play'?cfg.speed:1),STEP*5);
     while(acc>=STEP&&n++<5&&(state==='play'||state==='title')){acc-=STEP;
-      if(state==='title'){bot(false);if(demoY)P.y=demoY;}
+      if(state==='title'&&!rpPlay){bot(false);if(demoY)P.y=demoY;}
       update(STEP);
-      if(state==='title'){demoT+=STEP;if(demoT>32)demoNext();}}}
+      if(state==='title'){demoT+=STEP;if(demoT>32&&!rpPlay)demoNext();}}}
   else if(state!=='pause'&&state!=='frozen'){acc=0;updAmbient(dt);if(state==='credits'){crT+=dt;warp=Math.max(warp,0.35);shipT.y=-80;if(crT>(RM.matches?14:crL.length*34/42+H/42+1))endCredits();}}
   if(state!=='play')padMenu(dt);
   render();requestAnimationFrame(frame);
@@ -1953,6 +1996,17 @@ if(hash==='#test'){
     var iv=setInterval(function(){if(!bossSpawned)return;an.getFloatTimeDomainData(buf);var s=0;for(var i=0;i<buf.length;i++){s+=buf[i]*buf[i];pk=Math.max(pk,Math.abs(buf[i]));}acc.push(Math.sqrt(s/buf.length));},100);
     return new Promise(function(res){setTimeout(function(){clearInterval(iv);var m=acc.reduce(function(a,b){return a+b;},0)/(acc.length||1);var o={bank:mBank,song:mName,boss:bossSpawned,rms:+m.toFixed(4),peak:+pk.toFixed(3)};res(o);},12000);});};
   window.__labCredits=function(sec){startLevel(16,'new');score=412300;runK=1830;runG=640;runT=2710;medalTop=9;winHTML='';startCredits();for(var q=0;q<sec*60;q++){updAmbient(1/60);crT+=1/60;}state='credits';render();};
+  window.__rpTest=function(n,bombAt){ // Live-Flug aufzeichnen, dann als Replay nachspielen und vergleichen
+    RP={};demo=false;god=false;fixSeed=null;startLevel(n,'new');var st=0,live,T1=[],T2=[];
+    var tr=function(T){T.push([score,en.length,eb.length,pb.length,Math.round(P.x*8),Math.round(P.hp),combo,medal,P.bombs,waveIdx,hz.length,pu.length].join(','));};
+    var uo=update,TT=T1;update=function(d){uo(d);tr(TT);};
+    while(state==='play'&&st<60*400){bot(true);if(bombAt&&st===bombAt)bomb();sim2();st++;}
+    live={state:state,kills:kills,score:score,steps:rec?0:(RP[n]?rpDec(RP[n].d).length/2:0),stored:!!RP[n],sc:RP[n]&&RP[n].sc,bombs:RP[n]&&RP[n].b.length,len:RP[n]&&RP[n].d.length};
+    if(!RP[n])return {live:live};
+    var endInfo=null,dn=demoNext;demoNext=function(){if(!endInfo)endInfo={kills:kills,score:score,i:rpPlay&&rpPlay.i,sc:score-RP[n].s0};state='frozen';};
+    TT=T2;rpStart(RP[n]);st=0;while(state==='title'&&st<60*400){update(STEP);st++;}demoNext=dn;update=uo;
+    var k=0;while(k<T1.length&&T1[k]===T2[k])k++;
+    return {live:live,replay:endInfo,div:k<T1.length?{step:k,a:T1[k-1],b:T2[k-1],l:T1[k],r:T2[k]}:null};};
   window.__labShot=function(n,age,frac){fixSeed=20261203;demo=false;god=true;startLevel(n,'new');var st=0,bb=null,set=false;
     while(state==='play'&&st<60*400){bot(false);sim2();st++;bb=null;for(var z=0;z<en.length;z++)if(en[z].t==='boss')bb=en[z];
       if(bb&&!set&&frac!=null&&bb.st===1){bb.hp=bb.mhp*frac;set=true;}
