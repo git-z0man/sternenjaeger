@@ -48,9 +48,9 @@ THESIS: Ein Spielhallen-Automat im Ruhezustand. Das Spiel läuft hinter dem Tite
 
 OWN-WORLD: Dieselbe Welt: Sektorhimmel, Planet, flache Polygon-Gegner, Orbitron, Sektor-Akzent. Arcade-Zeile 1UP/HI oben in Akzent und Weiß, Bestenliste mit tabellarischen Ziffern, Sieg-Rauten in Akzentfarbe, blinkendes START DRÜCKEN zwischen zwei gezeichneten Dreiecken, gedimmte Demo dahinter. Keine Karten, keine Glows.
 
-STORY: Ich sehe sofort meinen letzten Lauf und den Rekord, meine besten Läufe und wie weit sie kamen, und dass ich nach dem Sieg über die Krone das System gesichert habe. Ein Druck auf Start setzt fort oder führt zur Sektorwahl.
+STORY: Ich sehe sofort meinen letzten Lauf und den Rekord, meine besten Läufe und wie weit sie kamen, und dass ich nach dem Sieg über die Krone das System gesichert habe. Ein Druck auf Start setzt fort oder führt zur Sektorwahl. Hinter dem Titel läuft abwechselnd mein bester gespeicherter Flug (mit einer Zeile REPLAY, Initialen, Sektor, Stufe, Punkte am unteren Rand) und der Testflieger.
 
-FIRST VIEWPORT: Hochformat. Oben 1UP links, HI Mitte, Werkzeuge rechts. Logo groß im oberen Drittel, Urheberzeile, ggf. Siegzeile. Mitte: Bestenliste. Jede Zeile: Rang, drei Initialen, Punktzahl, erreichter Sektor; dahinter Sieg-Raute, ein gefülltes Sechseck für einen Lauf ohne Neuversuch und in gedämpfter Schrift die Kürzel E oder V für die Stufe und H für Läufe mit Hilfen. Die Kürzel fallen auf schmalen Schirmen zuerst weg. Unteres Drittel: START DRÜCKEN mit Zielzeile, darunter Neues Spiel und Sektorwahl als Nebenaktionen. Dahinter fliegt das Demo-Schiff.
+FIRST VIEWPORT: Hochformat. Oben 1UP links, HI Mitte, Werkzeuge rechts. Logo groß im oberen Drittel, Urheberzeile, ggf. Siegzeile. Mitte: Bestenliste. Jede Zeile: Rang, drei Initialen, Punktzahl, erreichter Sektor; dahinter Sieg-Raute, ein gefülltes Sechseck für einen Lauf ohne Neuversuch und in gedämpfter Schrift die Kürzel E oder V für die Stufe und H für Läufe mit Hilfen. Die Kürzel fallen auf schmalen Schirmen zuerst weg. Unteres Drittel: START DRÜCKEN mit Zielzeile, darunter Neues Spiel, Tagesflug und Sektorwahl als Nebenaktionen. Dahinter fliegt das Demo-Schiff.
 
 FORM: Arcade-Demo, Position 2 der geordneten Liste. seed:edf991cc20e0337e. Signatur: Demo-Flug durch die freigeschalteten Sektoren hinter dem Titel; Blinken des Start-Aufrufs (bei reduzierter Bewegung ruhig).
 
@@ -112,3 +112,21 @@ REGELN:
 FORM: direkt aus der Vorgabe geformt (kein Seed). Signatur: Die Funkzeile liegt unter dem Geschehen, nicht darüber, und schweigt im Gefecht.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Tagesflug und Abspann, Erweiterung (Stufe 2)
+
+Scope: Tagesflug-Bildschirm und -Ergebnis, Abspann nach dem Sieg. Entscheidungen ohne Rückfrage (änderbar): Route aus zwei Flugsektoren und einem Bosssektor, immer Stufe Arcade, ein Leben; erster Flug des Tages gewertet; keine Rangliste, nur teilbarer Text.
+
+### Direction contract (Tagesflug)
+
+THESIS: Der heutige Einsatzbefehl. Derselbe Sektorhimmel wie die Sektorwahl, die große Zahl ist der Tag im Monat, darunter die drei Ziele des Tages. Verweigert wird ein Kalender, ein Raster oder eine Rangliste, die ohne Server nicht ehrlich wäre.
+
+OWN-WORLD: Sektorhimmel des ersten Ziels, auch wenn es noch gesperrt ist (ungedimmt), Ziffer in Orbitron im Sektorton, Route als Liste mit Nummer in Orbitron und Namen in Fließschrift, Boss-Marke als Tag. Ergebnis wie die anderen Ergebnisbildschirme, dazu der Teiltext und ein Textlink zum Kopieren.
+
+STORY: Ich sehe, welche drei Sektoren heute dran sind und ob mein gewerteter Flug schon war. Ich fliege, sehe mein Ergebnis, kopiere es und übe auf Wunsch weiter.
+
+### Direction contract (Abspann)
+
+THESIS: Die Kamera fliegt nach dem Sieg weiter, die Bilanz zieht wie ein Filmabspann vorbei. Verweigert wird eine Tabelle auf einem Kasten.
+
+OWN-WORLD: Thronwelt-Himmel mit Tintenschleier, Zeilen ohne Fläche, Überschrift im Sektorton, Werte in Orbitron, Sätze in Fließschrift, 16-Bit-Musik. Reduzierte Bewegung: Text steht still. Jede Eingabe und ein Textlink überspringen.

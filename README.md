@@ -1,6 +1,6 @@
 # Sternenjäger
 
-Sci-Fi-Weltraum-Shooter für den Browser: 16 Sektoren, 4 Bosskämpfe, drei Stufen, Einzelspieler.
+Sci-Fi-Weltraum-Shooter für den Browser: 16 Sektoren, 4 Bosskämpfe, 3 Zwischengegner, drei Stufen, Tagesflug, Einzelspieler.
 Das ganze Spiel steckt in `index.html` – kein Build, kein Server nötig.
 
 ## Steuerung
@@ -11,9 +11,13 @@ Das ganze Spiel steckt in `index.html` – kein Build, kein Server nötig.
 
 Das Schiff feuert automatisch. Getroffen wird nur der helle Punkt in der Schiffsmitte; knapp verfehlte Geschosse (Streifschüsse) geben Punkte und laden den EMP. Im Menü wechseln links/rechts den Sektor und hoch/runter die Stufe (Einsteiger, Arcade, Veteran).
 
+Hältst du das Schiff fast still, bündeln sich die Schüsse zu einem schmalen Strahl. Ab Waffenstufe 3 fliegt eine Drohne mit, ab Stufe 5 zwei. Bosse haben Teile, die du zuerst zerstören kannst oder musst; ihr Name und ihr Auftrag stehen beim Auftritt oben.
+
+Der **Tagesflug** auf dem Startbildschirm hat jeden Tag drei neue Sektoren, für alle gleich. Der erste Flug zählt, danach ist Übung; das Ergebnis lässt sich als Text kopieren. Dein bester Versuch je Sektor wird als Replay gespeichert und läuft als Demo auf dem Startbildschirm.
+
 Unter dem Knopf mit den Reglern liegen die Einstellungen: Spieltempo, automatischer EMP, Trefferzone, Geschossformen, Wackeln und Blitze, Funksprüche, Touch-Tempo, Seite des EMP-Knopfs, Vibration, Lautstärke für Musik und Effekte sowie Sichern und Einlesen des Spielstands als Code.
 
-Die 8-Bit-Musik wird im Browser erzeugt (eigene Stücke für Menü, Sektorflug und Bosskampf), reagiert auf Serie, Wut-Phase und kritische Hülle und lässt sich in den Einstellungen leiser stellen oder mit N abschalten.
+Die 8-Bit-Musik wird im Browser erzeugt (eigene Stücke für Menü, Sektorflug und Bosskampf), wechselt bei Bossen und im Finale auf 16-Bit-Klang, reagiert auf Serie, Wut-Phase und kritische Hülle und lässt sich in den Einstellungen leiser stellen oder mit N abschalten.
 
 ## Spielen / Hosten
 
