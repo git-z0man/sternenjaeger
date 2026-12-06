@@ -13,6 +13,8 @@ Das Schiff feuert automatisch. Getroffen wird nur der helle Punkt in der Schiffs
 
 Hältst du das Schiff fast still, bündeln sich die Schüsse zu einem schmalen Strahl. Ab Waffenstufe 3 fliegt eine Drohne mit, ab Stufe 5 eine zweite (nicht auf der Stufe Einsteiger). Drohnen fangen Geschosse ab und gehen nach zwei Treffern verloren; Ersatz gibt es selten als Pick-up „D“. Bosse haben Teile, die du zuerst zerstören kannst oder musst; ihr Name und ihr Auftrag stehen beim Auftritt oben.
 
+Wer die Krone auf Arcade oder Veteran besiegt, schaltet **Runde 2** frei: Sektor 9 bis 16 mit dichterem Feuer, Racheschüssen und anderthalbfachen Punkten, am Ende wartet „Der Thron“.
+
 Der **Tagesflug** auf dem Startbildschirm hat jeden Tag drei neue Sektoren, für alle gleich. Der erste Flug zählt, danach ist Übung; das Ergebnis lässt sich als Text kopieren. Dein bester Versuch je Sektor wird als Replay gespeichert und läuft als Demo auf dem Startbildschirm.
 
 Unter dem Knopf mit den Reglern liegen die Einstellungen: Spieltempo, automatischer EMP, Trefferzone, Geschossformen, Wackeln und Blitze, Funksprüche, Touch-Tempo, Seite des EMP-Knopfs, Vibration, Lautstärke für Musik und Effekte sowie Sichern und Einlesen des Spielstands als Code.

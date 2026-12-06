@@ -40,7 +40,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Startbildschirm (Arcade-Demo), Erweiterung
 
-Scope: neuer Einstieg vor der Sektorwahl; Ziel nach „Mission erfüllt“. Nutzerwahl: Struktur „Arcade-Demo“; nach dem Sieg nur Highscore-Jagd (kein neuer Modus).
+Scope: neuer Einstieg vor der Sektorwahl; Ziel nach „Mission erfüllt“. Nutzerwahl: Struktur „Arcade-Demo“. Nach dem Sieg Highscore-Jagd; seit 6. Dezember 2026 zusätzlich die freischaltbare Runde 2 als eigener Modus (Nutzerentscheidung: Festlegung aufgehoben, sofern sinnvoll).
 
 ### Direction contract (Startbildschirm)
 
@@ -130,3 +130,18 @@ STORY: Ich sehe, welche drei Sektoren heute dran sind und ob mein gewerteter Flu
 THESIS: Die Kamera fliegt nach dem Sieg weiter, die Bilanz zieht wie ein Filmabspann vorbei. Verweigert wird eine Tabelle auf einem Kasten.
 
 OWN-WORLD: Thronwelt-Himmel mit Tintenschleier, Zeilen ohne Fläche, Überschrift im Sektorton, Werte in Orbitron, Sätze in Fließschrift, 16-Bit-Musik. Reduzierte Bewegung: Text steht still. Jede Eingabe und ein Textlink überspringen.
+
+## Runde 2, Erweiterung
+
+Scope: Einstiegsbildschirm und Ablauf der zweiten Runde. Nutzerentscheidung vom 6. Dezember 2026: so umsetzen wie vorgeschlagen.
+
+- Freigeschaltet durch einen Sieg über die Krone auf Arcade oder Veteran (auch rückwirkend aus der Bestenliste). Erreichbar über den Textlink „Runde 2“ auf dem Startbildschirm; nach dem Sieg geht es nie zwangsweise weiter.
+- Acht Sektoren (09 bis 16), mindestens Stufe Arcade, Start mit Waffenstufe 4 und drei EMP. Gegner schießen dichter und schneller, jeder Abschuss schickt einen Racheschuss, Zwischengegner drehen nicht ab, Punkte zählen anderthalbfach.
+- Nach der Krone folgt der fünfte Boss „Der Thron“ als eigentliches Finale; erst danach ist die Runde bestanden.
+- Bestenliste: Läufe der Runde 2 tragen das Kürzel „2“ vor den übrigen Kürzeln. Sektor-Bestwerte und Fortschritt des Hauptspiels bleiben unberührt.
+
+### Direction contract (Runde 2)
+
+THESIS: Derselbe Einsatzbefehl wie beim Tagesflug, die große Ziffer ist die 2. Verweigert wird ein eigener Menübaum oder eine Schwierigkeitstabelle.
+
+OWN-WORLD: Himmel von Sektor 09 (ungedimmt), Ziffer und Name wie die Sektorwahl, ein Absatz mit den Regeln in Fließschrift, darunter der Bestwert der Runde 2, Hauptknopf „Runde 2 starten“.

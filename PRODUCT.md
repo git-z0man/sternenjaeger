@@ -35,7 +35,7 @@ Ein vollständiger, mehrstufiger Shooter in einer einzigen HTML-Datei – ohne I
 - Drei Stufen (Einsteiger, Arcade, Veteran) mit eigenen Bestwerten; die Bestenliste zeigt Initialen und kennzeichnet Läufe ohne Neuversuch sowie Läufe mit Hilfen.
 - Einstellungen nur mit Grund: Eine Einstellung baut eine Hürde ab, hängt von Gerät und Hand ab oder ändert die Wertung. Alles andere entscheidet das Spiel selbst.
 - Die Simulation rechnet in festen Schritten von 1/120 s mit gesetztem Zufall je Lauf. Darauf bauen Replays (bester Versuch je Sektor, läuft als Demo auf dem Startbildschirm) und der Tagesflug (drei Sektoren je Kalendertag, für alle gleich, erster Flug gewertet, Ergebnis als Text teilbar).
-- Nach dem Sieg läuft ein Abspann mit der Bilanz des Laufs.
+- Nach dem Sieg läuft ein Abspann mit der Bilanz des Laufs. Ein Sieg auf Arcade oder Veteran schaltet Runde 2 frei: Sektor 9 bis 16, dichteres Feuer, Racheschüsse, anderthalbfache Punkte und als Finale der fünfte Boss „Der Thron“.
 - Fortschritt, Bestwerte, Bestenliste und Einstellungen liegen in `localStorage`; der Spielstand lässt sich als Textcode sichern und auf einem anderen Gerät einlesen.
 - Sound wird per Web Audio synthetisch erzeugt; es gibt keine Audio- oder Bilddateien. Sektorflug und Menü klingen nach 8 Bit, Bosse und Finale wechseln auf eine 16-Bit-Klangbank (FM wie Mega Drive, Wellenzüge und Echo wie SNES).
 - Die Oberfläche ist vorerst nur deutsch (Entscheidung vom 3. Dezember 2026); alle Funk- und Einstellungstexte stehen gesammelt in `RAD`, `RSEC` und `SET`.
