@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T12:00:00.000Z",
+  "generatedAt": "2026-12-05T12:00:00.000Z",
   "title": "Design System: Sternenjäger",
   "extensions": {
     "colorMeta": {
@@ -765,6 +765,86 @@
           "oklch(95% 0.030 15.1)"
         ],
         "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "midboss-5": {
+        "role": "tertiary",
+        "displayName": "Trümmerräumer",
+        "canonical": "oklch(75.3% 0.155 41.6)",
+        "tonalRamp": [
+          "oklch(15% 0.023 41.6)",
+          "oklch(25% 0.059 41.6)",
+          "oklch(35% 0.096 41.6)",
+          "oklch(47% 0.144 41.6)",
+          "oklch(59% 0.155 41.6)",
+          "oklch(71% 0.113 41.6)",
+          "oklch(83% 0.065 41.6)",
+          "oklch(95% 0.023 41.6)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "midboss-6": {
+        "role": "tertiary",
+        "displayName": "Ringkreuzer",
+        "canonical": "oklch(76.3% 0.135 294.6)",
+        "tonalRamp": [
+          "oklch(15% 0.020 294.6)",
+          "oklch(25% 0.051 294.6)",
+          "oklch(35% 0.084 294.6)",
+          "oklch(47% 0.125 294.6)",
+          "oklch(59% 0.135 294.6)",
+          "oklch(71% 0.098 294.6)",
+          "oklch(83% 0.057 294.6)",
+          "oklch(95% 0.020 294.6)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "midboss-7": {
+        "role": "tertiary",
+        "displayName": "Schwarmträger",
+        "canonical": "oklch(82.5% 0.125 174.4)",
+        "tonalRamp": [
+          "oklch(15% 0.018 174.4)",
+          "oklch(25% 0.047 174.4)",
+          "oklch(35% 0.078 174.4)",
+          "oklch(47% 0.116 174.4)",
+          "oklch(59% 0.125 174.4)",
+          "oklch(71% 0.091 174.4)",
+          "oklch(83% 0.053 174.4)",
+          "oklch(95% 0.018 174.4)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property."
+      },
+      "part-core": {
+        "role": "tertiary",
+        "displayName": "Part Core",
+        "canonical": "oklch(71.6% 0.251 338.1)",
+        "tonalRamp": [
+          "oklch(15% 0.030 338.1)",
+          "oklch(25% 0.076 338.1)",
+          "oklch(35% 0.124 338.1)",
+          "oklch(47% 0.185 338.1)",
+          "oklch(59% 0.200 338.1)",
+          "oklch(71% 0.145 338.1)",
+          "oklch(83% 0.084 338.1)",
+          "oklch(95% 0.030 338.1)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property. Core of boss guns and hangars; also boss bullets and heavy cores."
+      },
+      "comet": {
+        "role": "tertiary",
+        "displayName": "Comet Ice",
+        "canonical": "oklch(96.7% 0.018 240.0)",
+        "tonalRamp": [
+          "oklch(15% 0.003 240.0)",
+          "oklch(25% 0.007 240.0)",
+          "oklch(35% 0.011 240.0)",
+          "oklch(47% 0.017 240.0)",
+          "oklch(59% 0.018 240.0)",
+          "oklch(71% 0.013 240.0)",
+          "oklch(83% 0.008 240.0)",
+          "oklch(95% 0.003 240.0)"
+        ],
+        "note": "Hard-coded JS literal in the canvas renderer (ECOL/BCOL/drawBoss/drawPlayer/hud), not a CSS custom property. Oort comet body; its tail is additive rgba(225,240,255,.7→0)."
       }
     },
     "typographyMeta": {
@@ -843,6 +923,10 @@
       "code": {
         "displayName": "Code",
         "purpose": "Savegame code textarea only; the one monospace in the system."
+      },
+      "route-list": {
+        "displayName": "Route List",
+        "purpose": "Tagesflug route list (.drt); sector numbers inside are Orbitron 700 1em, tabular, Ice White."
       }
     },
     "shadows": [
@@ -880,6 +964,11 @@
         "name": "scrim-code-field",
         "value": "rgba(3,6,13,.6)",
         "purpose": "Ground of the savegame code textarea, with a 1px Hairline border."
+      },
+      {
+        "name": "scrim-credits",
+        "value": "rgba(3,6,13,.45)",
+        "purpose": "Canvas veil under the scrolling credits; lighter so the moving stars stay visible."
       }
     ],
     "motion": [
@@ -951,7 +1040,7 @@
       {
         "name": "hazard-pulse",
         "value": "opacity .35 + .4·|sin(14t)| (Sprungblitz), .4 + .5·|sin(12t)| (Sonnenwind), 1s warning",
-        "purpose": "Hazard warnings in the sector accent. Reduced motion: steady mid opacity."
+        "purpose": "Hazard warnings in the sector accent. Reduced motion: steady mid opacity. Also the ice-shard arrow (0.8s), comet path (1.2s) and boss lance lines; Neptune flow bands fade in over 1s."
       },
       {
         "name": "bolt-strike",
@@ -967,6 +1056,41 @@
         "name": "emp-charge",
         "value": "conic-gradient(rgba(255,210,61,.28) calc(var(--ch) * 1turn), rgba(60,44,6,.55) 0)",
         "purpose": "Graze charge towards the next EMP, shown inside the EMP button."
+      },
+      {
+        "name": "boss-phase",
+        "value": "bullets cleared (every third bursts amber), flash .15, shake 12, rest 1.2s",
+        "purpose": "Boss phase change; flash scaled by Wackeln und Blitze."
+      },
+      {
+        "name": "boss-downfall",
+        "value": "sink 26u/s, flicker, partial blasts every .22s for 1.8s (mid-boss 1s), then 7 (4) chained blasts",
+        "purpose": "Boss defeat in stages."
+      },
+      {
+        "name": "lance-beam",
+        "value": "dashed warning .9s pulsing |sin(16t)|, additive beam 16u + white core 35%, 0.5s fade",
+        "purpose": "Boss 3 telegraphed lances. Reduced motion: steady warning."
+      },
+      {
+        "name": "midboss-leave",
+        "value": "after 30/34/36s climbs at 110u/s; banner ENTKOMMEN 1.6s Frost Grey",
+        "purpose": "Mid-boss escapes."
+      },
+      {
+        "name": "focus-fire",
+        "value": "still <70u/s for .18s; spacing ×0.4, spread ×0.15; ease rate 7/s",
+        "purpose": "Shots converge when the ship is nearly still."
+      },
+      {
+        "name": "credits-scroll",
+        "value": "42u/s, 34u per line, 80u edge fade; reduced motion: static, .5s fade-in, 14s",
+        "purpose": "Credits after the final victory."
+      },
+      {
+        "name": "dust-drift",
+        "value": "5 sprites 160–380u, 5–10u/s, half the scene offset",
+        "purpose": "Far dust layer behind the planet."
       }
     ],
     "breakpoints": [
@@ -1009,7 +1133,8 @@
         "12.5% pulse: arpeggio",
         "25% pulse with vibrato: lead",
         "triangle: bass",
-        "noise: kick, snare, hat"
+        "noise: kick, snare, hat",
+        "16-bit banks by role (bass, lead, arp, keys, pad): bank 1 FM bass + echo (boss 1); bank 2 Mega-Drive FM bass/brass/bells, lead +0.6 / arp −0.6 pan, 14 kHz master (boss 2); bank 3 SNES 32 kHz 64-sample wavetables brass/bells/string pad, long echo, 9 kHz master (boss 3, Die Krone, win stinger, credits)"
       ],
       "songs": [
         {
@@ -1036,7 +1161,10 @@
         "Boss rage raises the key by a whole tone at the next bar.",
         "Critical hull runs the music through a 2.4 kHz lowpass.",
         "Graze tick, medal chime and combo-step chime take their pitches from the chord sounding at that moment.",
-        "8-bit voices only."
+        "8-bit voices for menus, title, flight and mid-bosses; 16-bit banks only for bosses and the finale.",
+        "Same notes in every bank; the bank chooses the voice per role.",
+        "Bank switch lands on the first beat after the boss warning's silence.",
+        "Shared echo: 176 ms, feedback 0.4, 2.8 kHz lowpass, 0.45 wet."
       ]
     }
   },
@@ -1160,18 +1288,59 @@
       "description": "Three-character initials on result screens: no box, a 2px accent underline.",
       "html": "<label class=\"ds-inr\">Initialen für die Bestenliste<input class=\"ds-ini\" maxlength=\"3\" autocomplete=\"off\" spellcheck=\"false\" value=\"OZH\"></label>",
       "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-inr{display:flex;align-items:center;gap:.9em;font:500 15px/1.3 'Segoe UI',system-ui,sans-serif;color:var(--fg2)} .ds-ini{width:3.6em;padding:.2em 0;border:0;border-bottom:2px solid var(--acc);border-radius:0;background:none;color:var(--fg);font:700 1.25em Orbitron,system-ui,sans-serif;letter-spacing:.22em;text-indent:.22em;text-align:center;text-transform:uppercase;caret-color:var(--acc)} .ds-ini::selection{background:var(--acc);color:var(--ink)} .ds-ini:focus-visible{outline:2px solid var(--fg);outline-offset:4px}"
+    },
+    {
+      "name": "Daily Route List",
+      "kind": "custom",
+      "refersTo": "daily-route",
+      "description": "Tagesflug route: three sectors, Orbitron numbers, sans names, inline Boss tag.",
+      "html": "<ol class=\"ds-drt\"><li><b>05</b> Europa-Eisfelder</li><li><b>07</b> Titan-Nebel</li><li><b>08</b> Uranus-Tor <span class=\"ds-tag\">Boss</span></li></ol>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-drt{list-style:none;margin:.8em 0 0;padding:0;display:grid;gap:.35em;font:500 15px/1.35 'Segoe UI',system-ui,sans-serif;color:var(--fg2)} .ds-drt b{font:700 1em Orbitron,system-ui,sans-serif;color:var(--fg);font-variant-numeric:tabular-nums;margin-right:.4em} .ds-tag{font:800 .82em Orbitron,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}"
+    },
+    {
+      "name": "Boss Part",
+      "kind": "custom",
+      "refersTo": "part-core",
+      "description": "Destructible boss part (wing gun): ink fill, 3px rim in the boss colour, magenta core, always-visible Ice White health bar on ink.",
+      "html": "<svg class=\"ds-part\" viewBox=\"-34 -40 68 76\" width=\"102\" height=\"114\"><rect x=\"-19\" y=\"-32\" width=\"38\" height=\"6\" fill=\"#03060d\"/><rect x=\"-18\" y=\"-31\" width=\"24\" height=\"4\" fill=\"#e8f6ff\"/><path d=\"M-17-15H17L21 4 9 17H-9L-21 4Z\" fill=\"#03060d\" stroke=\"#ff9a3d\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"-4\" y=\"14\" width=\"8\" height=\"15\" fill=\"#ff9a3d\"/><path d=\"M7 0 3.5 6.1-3.5 6.1-7 0-3.5-6.1 3.5-6.1Z\" fill=\"#ff4fd8\"/><circle r=\"2.5\" fill=\"#fff\"/></svg>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-part{display:block;background:#3d1f05}"
+    },
+    {
+      "name": "Companion Drone",
+      "kind": "custom",
+      "refersTo": "player-canopy",
+      "description": "Companion drone from weapon level 3: hexagon r8, canopy fill, trim rim 2px, white core.",
+      "html": "<svg viewBox=\"-12 -12 24 24\" width=\"48\" height=\"48\"><path d=\"M8 0 4 6.9-4 6.9-8 0-4-6.9 4-6.9Z\" fill=\"#0b4f7a\" stroke=\"#2ad4ff\" stroke-width=\"2\"/><circle r=\"2.6\" fill=\"#e6fbff\"/></svg>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1}"
+    },
+    {
+      "name": "Credits",
+      "kind": "custom",
+      "refersTo": "scrim-credits",
+      "description": "Credits lines over the sky on a .45 ink scrim: accent headline, Orbitron heads, sans sentences, label/value pairs around the centre.",
+      "html": "<div class=\"ds-cr\"><p class=\"ds-big\">MISSION ERFÜLLT</p><p class=\"ds-s\">Die Krone ist gefallen. Die Thronwelt schweigt.</p><p class=\"ds-h\">DEIN FLUG</p><p class=\"ds-v\"><span>Punkte</span><b>412.300</b></p><p class=\"ds-v\"><span>Flugzeit</span><b>45:10</b></p><button class=\"ds-lnk\">Abspann überspringen</button></div>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-cr{background:linear-gradient(rgba(3,6,13,.45),rgba(3,6,13,.45)),linear-gradient(#0a0710,#241430);padding:24px 16px;text-align:center} .ds-cr p{margin:0;line-height:34px} .ds-big{font:900 30px Orbitron,system-ui,sans-serif;color:var(--acc)} .ds-h{font:700 17px Orbitron,system-ui,sans-serif;color:var(--fg)} .ds-s{font:500 15px 'Segoe UI',system-ui,sans-serif;color:var(--fg2)} .ds-v{display:grid;grid-template-columns:1fr 1fr;gap:24px} .ds-v span{text-align:right;font:500 15px 'Segoe UI',system-ui,sans-serif;color:var(--fg2)} .ds-v b{text-align:left;font:700 15px Orbitron,system-ui,sans-serif;color:var(--fg)} .ds-lnk{margin-top:12px;min-height:44px;border:0;background:none;color:var(--fg);font:700 15px Orbitron,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.4em;cursor:pointer} .ds-lnk:hover{text-decoration-color:var(--acc)} .ds-lnk:focus-visible{outline:2px solid var(--fg);outline-offset:3px}"
+    },
+    {
+      "name": "Replay Caption",
+      "kind": "custom",
+      "refersTo": "accent-default",
+      "description": "One canvas line at the bottom centre of the title demo while a stored replay plays.",
+      "html": "<div class=\"ds-rp\">REPLAY · OZH · SEKTOR 07 · ARCADE · 41.350</div>",
+      "css": ":host{--ink:#03060d;--fg:#e8f6ff;--fg2:#b9d0df;--line:rgba(200,230,255,.42);--acc:#59a8f8;--u:1} .ds-rp{background:rgba(3,6,13,.68);padding:40px 0 10px;text-align:center;font:700 10px Orbitron,system-ui,sans-serif;color:var(--acc)}"
     }
   ],
   "narrative": {
     "northStar": "The Sky Is the Menu",
-    "overview": "Every out-of-play screen is the game world itself. The selected sector fills the portrait stage exactly as it looks in flight: a two-stop sky gradient in the sector's hue, that sector's planet, a three-layer star field, and the player's flat polygon ship idling in the lower third. Type and controls sit straight on that sky with only a 1px legibility shadow beneath them. Nothing floats on a card; nothing glows.\n\nThe system is driven by one number per sector: its hue. From that hue the code derives the sky, the route station colour, the route line segment, and the interactive accent (lifted until it clears 7.5:1 against ink). Change sectors and the whole screen re-tints; the layout never moves. Orbitron carries everything that is a name, a number, or a command; a plain system sans carries the sentences between them.\n\nMotion is the second identity layer: choosing a sector slides the panorama sideways, launching stretches the stars into streaks, and clearing a sector pans the camera down onto the next one. With reduced motion, each of these becomes a crossfade.\n\nThe way in is an arcade cabinet in attract mode. Before the sector select, the game plays itself behind the title: a bot flies through the unlocked sectors, switching every ~32s, under an ink veil, and the screen re-tints with each demo sector. The cabinet's own vocabulary sits on top: a 1UP / HI score line, a centred logo, a leaderboard, and a blinking START between two drawn triangles.",
+    "overview": "Every out-of-play screen is the game world itself. The selected sector fills the portrait stage exactly as it looks in flight: a two-stop sky gradient in the sector's hue, that sector's planet, a three-layer star field, and the player's flat polygon ship idling in the lower third. Type and controls sit straight on that sky with only a 1px legibility shadow beneath them. Nothing floats on a card; nothing glows.\n\nThe system is driven by one number per sector: its hue. From that hue the code derives the sky, the route station colour, the route line segment, and the interactive accent (lifted until it clears 7.5:1 against ink). Change sectors and the whole screen re-tints; the layout never moves. Orbitron carries everything that is a name, a number, or a command; a plain system sans carries the sentences between them.\n\nMotion is the second identity layer: choosing a sector slides the panorama sideways, launching stretches the stars into streaks, and clearing a sector pans the camera down onto the next one. With reduced motion, each of these becomes a crossfade.\n\nThe way in is an arcade cabinet in attract mode. Before the sector select, the game plays itself behind the title: a bot flies through the unlocked sectors, switching every ~32s, under an ink veil, and the screen re-tints with each demo sector. The cabinet's own vocabulary sits on top: a 1UP / HI score line, a centred logo, a leaderboard, and a blinking START between two drawn triangles. When the player has stored replays, the demo alternates between them and the bot (two replays, then one bot flight), and a one-line caption names whose flight it is.\n\nTwo more screens follow the same doctrine. The **Tagesflug** (daily flight) uses the sector-select composition with the day of the month as its numeral and a three-line route list; the **credits** after the final victory scroll their lines over the moving sector sky on a light ink scrim. Neither adds a surface.",
     "keyCharacteristics": [
       "Portrait stage 480 units wide, height 640–980, scaled as a whole by one unit (`--u`).",
       "Sector hue is the only variable colour; everything else is ink, two foregrounds, and one hairline.",
       "Hex-ended text buttons and segmented controls echo the hexagonal power-ups; icon buttons are plain circles.",
       "Flat: no box shadows on UI, no cards, scrims only behind dialogs, result screens, the title demo and the in-flight radio line.",
       "The title screen is a dimmed live demo with arcade furniture (1UP/HI, leaderboard, blinking START), centred where every other screen is left-aligned.",
-      "Big tabular sector numerals in the accent, uppercase Orbitron names, quiet sans meta lines."
+      "Big tabular sector numerals in the accent, uppercase Orbitron names, quiet sans meta lines.",
+      "Bosses are data: each has its own colour, which carries its hull rim, its destructible parts, its entrance banner and its telegraphed beams."
     ],
     "rules": [
       {
@@ -1219,7 +1388,12 @@
       "**Do** use an ink scrim (`rgba(3,6,13,.55–.92)`) when text must sit over busy sky; increase the alpha rather than adding a surface.",
       "**Do** give every motion a reduced-motion crossfade, and stop any blinking or pulsing under reduced motion; scale shake and flash by the player's \"Wackeln und Blitze\" setting on top.",
       "**Do** draw a sector's own hazard in that sector's accent and show a marked warning before it can hit.",
-      "**Do** keep in-flight messages on the radio line at the bottom edge, drawn under ships and bullets."
+      "**Do** keep in-flight messages on the radio line under the HUD, drawn under ships and bullets, and only in calm moments; nothing asks the player to read during combat.",
+      "**Do** make every destructible boss part read as a target: ink fill, a 3px rim in the boss colour, and a health bar that is always visible (Ice White on ink), so it separates from the hull it sits on.",
+      "**Do** define a new boss or mid-boss as a `BOSS` entry with its own colour and inlay, and use that colour for its hull, part rims, entrance banner and telegraphed attacks; introduce it with a banner that names it and states its task in one line.",
+      "**Do** telegraph a boss's area attack with a dashed line in the boss colour before it burns, as the lances do; clear the field with a flash at every phase change.",
+      "**Do** keep added background depth darker and slower than the stars: dust clouds stay at or below .16 alpha in the sector hue and drift behind the planet.",
+      "**Do** add new 16-bit sound by choosing voices per role in a bank, never by rewriting the notes; switch banks only on a beat after silence."
     ],
     "donts": [
       "**Don't** put UI text or controls on cards, panels or rounded boxes with a border and fill.",
@@ -1228,7 +1402,10 @@
       "**Don't** set sentences in Orbitron or names and numbers in the body sans.",
       "**Don't** hide locked sectors; dim and outline them instead.",
       "**Don't** add toggle switches, checkboxes, dropdowns or round slider knobs; a switch is a two-segment control and a thumb is a hexagon.",
-      "**Don't** add a setting that does not remove a barrier, depend on device or hand, or change what a score is worth."
+      "**Don't** add a setting that does not remove a barrier, depend on device or hand, or change what a score is worth.",
+      "**Don't** draw a destructible part in the hull's own fill colour or hide its health; a part that looks like hull is not a target.",
+      "**Don't** dim the sectors of a Tagesflug or any other fixed route as locked; Dim, Don't Hide applies to free sector choice only.",
+      "**Don't** put the credits or the daily result on a panel; they sit on the sky under an ink scrim like every other screen."
     ]
   }
 }
