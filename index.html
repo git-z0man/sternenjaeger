@@ -2164,8 +2164,11 @@ function padMenu(dt){ // Sektorwahl per Stick/Steuerkreuz; Knöpfe laufen über 
 function resize(force){
   var cw=window.innerWidth||360,ch=window.innerHeight||640;
   // Querformat: das Feld wird breiter (Hochformat bleibt 480). Wellen und Sterne hängen an W, daher nie mitten im Sektor umstellen.
-  if(force||state==='menu'){var nw=cw>ch?Math.round(Math.max(480,Math.min(960,640*cw/ch))):480;if(nw!==W){W=nw;initStars();}}
-  H=Math.round(Math.max(640,Math.min(980,W*ch/cw)));
+  // Tablet und Rechner (kürzere Seite ab 700 px): in beiden Ausrichtungen derselbe Maßstab, das Feld wird dafür breiter oder höher (480 bis 760 Einheiten breit).
+  // Sonst bliebe Hochformat auf dem iPad zu groß und Querformat zu klein und zu breit.
+  var tab=Math.min(cw,ch)>=700,ts=Math.min(1.4,Math.max(1,Math.min(cw,ch)/620));
+  if(force||state==='menu'){var nw=tab?Math.round(Math.max(480,Math.min(760,cw/ts))):cw>ch?Math.round(Math.max(480,Math.min(960,640*cw/ch))):480;if(nw!==W){W=nw;initStars();}}
+  H=Math.round(Math.max(640,Math.min(980,tab?ch/ts:W*ch/cw)));
   if(rpPlay)H=rpPlay.H;else if(rec&&H!==rec.H)rec.ok=false; // Replay braucht dieselbe Feldhöhe
   scale=Math.min(cw/W,ch/H);dpr=Math.min(window.devicePixelRatio||1,2);
   stage.style.width=Math.floor(W*scale)+'px';stage.style.height=Math.floor(H*scale)+'px';stage.style.setProperty('--u',scale.toFixed(4));
