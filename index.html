@@ -1842,8 +1842,10 @@ function drawPlayer(){
   ctx.save();ctx.rotate(bk*0.2);ctx.scale(1-ab*0.3,1); // Schräglage: Rollen und Gieren aus der Seitwärtsbewegung
   var fl=1+P.thr*0.7;
   ctx.globalCompositeOperation='lighter';
-  ctx.fillStyle='#ff8a2a';poly([-6,13,0,13+(11+Math.random()*12)*fl,6,13]);ctx.fill();
-  ctx.fillStyle='#fff3a0';poly([-3,13,0,13+(5+Math.random()*6)*fl,3,13]);ctx.fill();
+  function flm(x,y,w,k){ctx.fillStyle='#ff8a2a';poly([x-w,y,x,y+(11+Math.random()*12)*fl*k,x+w,y]);ctx.fill();ctx.fillStyle='#fff3a0';poly([x-w/2,y,x,y+(5+Math.random()*6)*fl*k,x+w/2,y]);ctx.fill();}
+  if(P.sh===2){flm(-15,26,2.5,0.75);flm(15,26,2.5,0.75);} // Sternenflotte: der Antrieb sitzt am Ende der Gondeln
+  else if(P.sh===1){flm(-7,19,3,0.55);flm(0,20,3.5,0.6);flm(7,19,3,0.55);} // Falke: breiter Antrieb hinten am Rumpf
+  else flm(0,P.sh===3?19:13,P.sh===3?4:6,1);
   ctx.globalCompositeOperation='source-over';
   if(P.sh){drawHull(P.sh,bk);ctx.restore();}else{
   ctx.fillStyle='#d6ecff';poly([0,-21,7,-3,19,10,19,16,6,12,0,16,-6,12,-19,16,-19,10,-7,-3]);ctx.fill();
