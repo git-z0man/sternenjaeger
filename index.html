@@ -257,9 +257,9 @@ weaver:{hp:30,r:14,sc:90},mine:{hp:55,r:15,sc:70},rock:{hp:70,r:26,sc:40},rockS:
 // ph: [Schwelle, Muster, Ereignis beim Eintritt]; die letzte Phase ist die Wut-Phase. parts: [Art, x, y, Hülle]
 // Schiffe: eigene Hülle, eigenes Tempo, eigene Bewaffnung. Formen sind Anspielungen auf bekannte Science-Fiction-Fahrzeuge, ohne Namen oder Kennungen.
 var SHIP=[{n:'Sternenjäger',d:'Ausgewogen. Fächerfeuer, Hülle 100.',hp:100,sp:1},
-  {n:'Frachter',d:'Schwer und langsamer. Doppellaser, Hülle 135.',hp:135,sp:0.85},
-  {n:'Kreuzer',d:'Gebündelter Strahl und Lenktorpedos. Hülle 100.',hp:100,sp:1},
-  {n:'Zeitwagen',d:'Schnell und leicht. Breiter Fächer, Streifschüsse laden doppelt. Hülle 80.',hp:80,sp:1.25}];
+  {n:'Falke',d:'Doppellaser, Geschützturm zielt selbst, EMP wird zum Sprung. Hülle 135, langsamer.',hp:135,sp:0.85},
+  {n:'Sternenflotte',d:'Phaser, Photonentorpedos, Deflektor schluckt einen Treffer. Hülle 100.',hp:100,sp:1},
+  {n:'Zeitmaschine',d:'Schnell, Hülle 80. Bei vollem Tempo Zeitsprung: Geschosse werden langsam.',hp:80,sp:1.25}];
 var BOSS={
   1:{n:'Stationswächter',sub:'Erst die Flügelgeschütze, dann der Kern',hp:3400,tier:1,col:'#ff9a3d',dark:'#3d1f05',ph:[[0.6,['aim','ring','minion']],[0.3,['gunvol','fan','ring']],[0,['spiral','gunvol','aim']]],parts:[['gun',-70,26,300],['gun',70,26,300]]},
   2:{n:'Torwächter',sub:'Seine Schilde fangen Schüsse ab',hp:6000,tier:2,col:'#4dd6ff',dark:'#062a3d',ph:[[0.55,['spiral','aim','ring']],[0.25,['wall','fan','aim'],'launch'],[0,['spiral','wall','fan']]],parts:[['plate',0,0,170],['plate',0,0,170],['plate',0,0,170],['plate',0,0,170]]},
@@ -816,7 +816,7 @@ function startLevel(n,mode,keepOv){ // mode: 'new' | 'next' | 'retry'
   if(mode==='new'){P.sh=rpPlay?rpPlay.q.sh|0:daily||demo?0:save.ship;if(loop){P.wl=4;P.bombs=3;}P.dn=dif?(P.wl>=5?2:P.wl>=3?1:0):0;}
   snap={score:score,wl:P.wl,dn:P.dn};
   skyN=n;trans=null;satK=satT=1;debris=[];warp=Math.max(warp,0);setAcc(n);if(pl.n!==n)setPl(n);
-  P.x=W/2;P.y=H-130;P.px=P.x;P.py=P.y;P.trail=[];P.dr=[];P.foc=0;P.still=0;P.dcd=0;P.dk=0;P.bq=0;P.tcd=0;P.bank=0;P.thr=0;P.hitT=0;P.hm=SHIP[P.sh].hp;P.hp=P.hm;P.inv=1.5;P.cd=0;P.dead=false;P.shield=0;
+  P.x=W/2;P.y=H-130;P.px=P.x;P.py=P.y;P.trail=[];P.dr=[];P.foc=0;P.still=0;P.dcd=0;P.dk=0;P.bq=0;P.tcd=0;P.df=1;P.tj=0;P.tjc=0;P.fast=0;P.tv=0;P.ta=-Math.PI/2;P.bank=0;P.thr=0;P.hitT=0;P.hm=SHIP[P.sh].hp;P.hp=P.hm;P.inv=1.5;P.cd=0;P.dead=false;P.shield=0;
   en=[];pb=[];eb=[];pu=[];parts=[];rings=[];texts=[];fl=[];sm=[];sh=[];chain=[];emp=null;hitStop=0;lowT=0;hz=[];hzT=3;initTerrain();
   combo=0;comboT=0;kills=0;dropC=0;shake=0;flash=0;
   waves=buildWaves(n);waveIdx=0;pend=[];wT=0;lastD=0;idle=0;wavesDone=false;bossSpawned=false;bossWarn=0;doneT=0;deadT=0;midSt=0;midT=0;
@@ -865,12 +865,14 @@ function fire(){
   if(s===1){ // Frachter: zwei schwere parallele Laser, ab Stufe 3 zusätzlich schräge Paare
     dm=w>=2?14:12;var n0=pb.length;a(x-9,y,0);a(x+9,y,0);
     if(w>=3){var g=w>=4?0.2:0.12;a(x-15,y+6,-g);a(x+15,y+6,g);}if(w>=5){a(x-6,y-6,-0.05);a(x+6,y-6,0.05);}
-    for(var k=n0;k<pb.length;k++)pb[k].dm=dm;P.cd=0.17;}
+    for(var k=n0;k<pb.length;k++)pb[k].dm=dm;P.cd=0.17;
+    P.tv=(P.tv||0)+1;if(P.tv%2===0){var tg=null,bd=1e9;for(k=0;k<en.length;k++){var e2=en[k];if(e2.dead||e2.y<0||e2.y>P.y-10)continue;var q3=(e2.x-x)*(e2.x-x)+(e2.y-y)*(e2.y-y);if(q3<bd){bd=q3;tg=e2;}}
+      P.ta=tg?Math.atan2(tg.y-P.y,tg.x-P.x):-Math.PI/2;pb.push({x:x,y:P.y+3,vx:Math.cos(P.ta)*740,vy:Math.sin(P.ta)*740,dm:8});}} // Vierlingsturm in der Mitte zielt selbst
   else if(s===2){ // Kreuzer: enger Strahl in bis zu drei Bahnen, dazu Lenktorpedos
     var ln=w>=4?3:w>=2?2:1,n1=pb.length;for(var q=0;q<ln;q++)a(x+(q-(ln-1)/2)*5,y-q%2*3,0);for(k=n1;k<pb.length;k++)pb[k].dm=w>=5?12:11;P.cd=w>=5?0.12:0.14;
     P.tcd=(P.tcd||0)-P.cd;if(w>=2&&P.tcd<=0){P.tcd=w>=5?0.8:1.1;pb.push({x:x,y:y+6,vx:0,vy:-420,dm:38,hm:1,tp:1});}}
   else if(s===3){ // Zeitwagen: breiter Fächer
-    var spr=[[0],[-0.12,0.12],[0,-0.22,0.22],[-0.1,0.1,-0.3,0.3],[0,-0.14,0.14,-0.32,0.32]][w-1];spr.forEach(function(g2,i2){a(x+g2*30,y+Math.abs(g2)*20,g2);});P.cd=w>=5?0.12:0.15;}
+    var spr=[[0],[-0.12,0.12],[0,-0.22,0.22],[-0.1,0.1,-0.3,0.3],[0,-0.14,0.14,-0.32,0.32]][w-1];var n3=pb.length;spr.forEach(function(g2,i2){a(x+g2*30,y+Math.abs(g2)*20,g2);});for(k=n3;k<pb.length;k++)pb[k].dm=11;P.cd=w>=5?0.12:0.15;}
   else{
   if(w===1)a(x,y,0);
   else if(w===2){a(x-7,y,0);a(x+7,y,0);}
@@ -886,6 +888,7 @@ function doBomb(){ // EMP: elektrische Kugelwelle, die vom Schiff ausgeht und tr
   P.bombs--;P.inv=Math.max(P.inv,1.6);P.shield=1.6;flash=0.12;shake=12;
   emp={x:P.x,y:P.y,r:6,v:1400,id:++empN,max:Math.sqrt(W*W+H*H)+60,t:0};
   light(P.x,P.y,180,'#cfeeff',0.45);streaks(P.x,P.y,24,'#e6f8ff',520,0.4);sfx.bomb();
+  if(P.sh===1){warp=1;floatText(P.x,P.y-34,'SPRUNG','#bff4ff');} // Falke: Sterne ziehen zu Streifen
 }
 function updEmp(dt){
   if(!emp)return;emp.t+=dt;emp.r+=emp.v*dt*(emp.t<0.12?0.5:1);var i,e,b,dx,dy,r2=emp.r*emp.r;
@@ -946,6 +949,7 @@ function hurt(d,ix,iy){
   if(P.inv>0||god||P.dead)return;
   d*=DIF[dif].dmg;
   if((rpPlay?rpPlay.q.ae:cfg.autoEmp)&&P.hp-d<=0&&P.bombs>0){runH=true;doBomb();return;} // Hilfe: der EMP löst beim tödlichen Treffer selbst aus
+  if(P.sh===2&&P.df>=1){P.df=0;P.inv=1.1;P.shield=0.6;shieldHit(ix,iy,0.9);sfx.deflect(P.x);floatText(P.x,P.y-34,'SCHILDE 0 %','#bff4ff');return;} // Sternenflotte: der Deflektor fängt den Treffer ab
   shieldHit(ix,iy,0.6);
   P.hp-=d;P.inv=1.1;shake=Math.max(shake,11);flash=Math.max(flash,0.12);combo=0;sfx.hurt();
   burst(P.x,P.y,12,'#7fe3ff',200,0.5);
@@ -1280,7 +1284,7 @@ function layoutDemo(){ // Demo-Schiff fliegt in der Lücke zwischen Bestenliste 
 // ---------- Replays ----------
 // Aufgezeichnet wird je Sektorversuch die Schiffsposition nach jedem Simulationsschritt (auf 1/8 Einheit gerastert) und der Schritt jedes EMP.
 // Zusammen mit Startwert, Stufe und Startzustand spielt die feste Simulation den Flug exakt nach. Gespeichert wird je Sektor der beste Versuch.
-var B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',RPV=8,rec=null,rpPlay=null,RP={};
+var B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',RPV=9,rec=null,rpPlay=null,RP={};
 try{var rv=JSON.parse(localStorage.getItem('sternenjaeger-rp')||'null');if(rv&&rv.v===RPV&&rv.r)RP=rv.r;}catch(e){}
 function vlq(n){var z=n<0?((-n)<<1)|1:n<<1,s='';do{var c=z&31;z>>>=5;if(z)c|=32;s+=B64.charAt(c);}while(z);return s;}
 function rpEnc(a){var s='',z=0,i;function fl(){if(z>=3)s+='*'+vlq(z);else while(z--)s+='AA';z=0;}
@@ -1619,6 +1623,9 @@ function update(dt){
     if(P.inv>0)P.inv-=dt;if(P.shield>0)P.shield-=dt;if(P.hitT>0)P.hitT-=dt;if(hitShow>0)hitShow-=dt;
     var mv=Math.sqrt((P.x-P.px)*(P.x-P.px)+(P.y-P.py)*(P.y-P.py))/dt;P.still=mv<70?P.still+dt:0;
     P.foc+=((P.still>0.18?1:0)-P.foc)*Math.min(1,dt*7);
+    if(P.sh===2&&P.df<1)P.df=Math.min(1,P.df+dt/15);
+    if(P.sh===3){if(P.tj>0)P.tj-=dt;if(P.tjc>0)P.tjc-=dt; // Zeitmaschine: 1,2 s mit vollem Tempo, dann Zeitsprung
+      P.fast=mv>300?P.fast+dt:Math.max(0,P.fast-dt*2);if(P.fast>=1.2&&P.tjc<=0){P.fast=0;P.tj=2.8;P.tjc=12;flash=Math.max(flash,0.12);floatText(P.x,P.y-34,'88','#ffd23d');sfx.zap(P.x);}}
     P.trail.push(P.x,P.y);if(P.trail.length>120)P.trail.splice(0,2);updDrones(dt);
     flightFx(dt);
     P.cd-=dt;if(P.cd<=0)fire();
@@ -1672,7 +1679,8 @@ function update(dt){
     if(hit){pb[i]=pb[pb.length-1];pb.pop();}
   }
   // Gegnerschüsse
-  for(i=eb.length-1;i>=0;i--){b=eb[i];b.x+=b.vx*dt;b.y+=b.vy*dt;var rm=false;
+  var tk=P.tj>0?0.45:1; // Zeitsprung: feindliche Geschosse fast halb so schnell
+  for(i=eb.length-1;i>=0;i--){b=eb[i];b.x+=b.vx*dt*tk;b.y+=b.vy*dt*tk;var rm=false;
     if(b.y<-30||b.y>H+30||b.x<-30||b.x>W+30)rm=true;
     else if(!P.dead&&droneHit(b))rm=true; // Drohnen stehen im Weg und fangen Geschosse zuerst ab
     else if(!P.dead){dx=b.x-P.x;dy=b.y-P.y;d=b.r*0.5+HR;var ds=dx*dx+dy*dy; // getroffen wird nur der Kern des Geschosses auf der Trefferzone
@@ -1792,22 +1800,40 @@ function drawBoss(b){
   ctx.fillStyle='#ff4fd8';ctx.beginPath();ctx.arc(-30,36,5,0,TAU);ctx.arc(30,36,5,0,TAU);ctx.fill();
 }
 function drawHull(s,bk){ // Draufsicht der wählbaren Schiffe, flache Polygone wie der Rest der Welt
-  if(s===1){ // Frachter: Rundrumpf mit zwei Gabelzinken vorn und seitlichem Cockpit
-    ctx.fillStyle='#c9ccd2';ctx.beginPath();ctx.arc(0,2,17,0,TAU);ctx.fill();poly([-11,-8,-4,-24,-1,-24,-1,-10]);ctx.fill();poly([11,-8,4,-24,1,-24,1,-10]);ctx.fill();
-    ctx.fillStyle='#9aa0a8';poly([12,-6,22,-12,25,-8,16,0]);ctx.fill();ctx.fillStyle='#0b4f7a';ctx.beginPath();ctx.arc(23,-10,2.6,0,TAU);ctx.fill();
-    ctx.strokeStyle='#8a9099';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(0,2,8,0,TAU);ctx.stroke();ctx.beginPath();ctx.moveTo(-17,4);ctx.lineTo(-8,4);ctx.moveTo(8,4);ctx.lineTo(17,4);ctx.stroke();
-    ctx.fillStyle='#aeb3ba';ctx.beginPath();ctx.ellipse(-6,-4,3.2,2.2,0,0,TAU);ctx.fill();ctx.fillStyle='#2ad4ff';ctx.fillRect(-10,16,20,3);}
-  else if(s===2){ // Kreuzer: Untertassen-Sektion vorn, Hals, Antriebsrumpf und zwei Warpgondeln
-    ctx.fillStyle='#b9c4d4';poly([-13,6,-17,6,-17,22,-13,22]);ctx.fill();poly([13,6,17,6,17,22,13,22]);ctx.fill();
-    ctx.fillStyle='#ff4f6d';ctx.fillRect(-17,5,4,3);ctx.fillRect(13,5,4,3);ctx.fillStyle='#2ad4ff';ctx.fillRect(-16,10,2,10);ctx.fillRect(14,10,2,10);
-    ctx.fillStyle='#cfd8e6';poly([-4,0,4,0,10,10,6,16,-6,16,-10,10]);ctx.fill();ctx.strokeStyle='#cfd8e6';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-7,10);ctx.lineTo(-14,12);ctx.moveTo(7,10);ctx.lineTo(14,12);ctx.stroke();
-    ctx.fillStyle='#dfe6f0';ctx.beginPath();ctx.ellipse(0,-10,17,11,0,0,TAU);ctx.fill();ctx.strokeStyle='#9fb0c6';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,-10,10,6,0,0,TAU);ctx.stroke();
-    ctx.fillStyle='#0b4f7a';ctx.beginPath();ctx.arc(0,-11,2.6,0,TAU);ctx.fill();}
-  else{ // Zeitwagen: flacher Keil von oben, Flügeltür-Fugen, Schwebe-Räder, Heckaggregat
-    ctx.fillStyle='#2ad4ff';ctx.globalAlpha=0.8;[[-12,-12],[12,-12],[-12,10],[12,10]].forEach(function(w){ctx.beginPath();ctx.ellipse(w[0],w[1],4.5,3,0,0,TAU);ctx.fill();});ctx.globalAlpha=1;
-    ctx.fillStyle='#b8bec6';poly([-9,-21,9,-21,11,-14,11,17,-11,17,-11,-14]);ctx.fill();
-    ctx.fillStyle='#0b4f7a';poly([-7,-8,7,-8,6,2,-6,2]);ctx.fill();ctx.strokeStyle='#8c929b';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(0,2);ctx.moveTo(-9,-14);ctx.lineTo(9,-14);ctx.stroke();
-    ctx.fillStyle='#6d737c';ctx.fillRect(-8,6,16,9);ctx.fillStyle='#ffd23d';ctx.fillRect(-6,8,3,5);ctx.fillRect(3,8,3,5);ctx.fillStyle='#ff4f6d';ctx.fillRect(-10,16,5,2);ctx.fillRect(5,16,5,2);}
+  var i,a;
+  if(s===1){ // Falke: Rundrumpf, zwei Gabelzinken mit Ladeschlitz, Cockpitröhre rechts vorn, Radarschüssel, Geschützturm, Triebwerksband hinten
+    ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(127,227,255,.85)';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(0,3,16,Math.PI*0.18,Math.PI*0.82);ctx.stroke();ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle='#c7cad0';ctx.beginPath();ctx.arc(0,3,17,0,TAU);ctx.fill();
+    poly([-14,-5,-11,-26,-4,-26,-3.5,-11]);ctx.fill();poly([14,-5,11,-26,4,-26,3.5,-11]);ctx.fill(); // zwei getrennte Zinken mit Ladeschlitz dazwischen
+    ctx.strokeStyle='#9aa0a8';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,3,11,0,TAU);ctx.stroke();
+    ctx.beginPath();for(i=0;i<8;i++){a=i*TAU/8+0.2;ctx.moveTo(Math.cos(a)*11,3+Math.sin(a)*11);ctx.lineTo(Math.cos(a)*16.5,3+Math.sin(a)*16.5);}ctx.stroke();
+    ctx.fillStyle='#a9aeb6';ctx.fillRect(-12,5,6,6);ctx.fillRect(6,8,5,4);
+    ctx.strokeStyle='#b9bdc4';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(11,-5);ctx.lineTo(20,-13);ctx.stroke();ctx.lineCap='butt';
+    ctx.fillStyle='#9aa0a8';ctx.beginPath();ctx.arc(21,-14,4,0,TAU);ctx.fill();ctx.fillStyle='#0b4f7a';ctx.beginPath();ctx.arc(21.5,-14.5,2,0,TAU);ctx.fill();
+    ctx.fillStyle='#e4e6ea';ctx.beginPath();ctx.ellipse(-9,-2,4.5,3.6,-0.4,0,TAU);ctx.fill();ctx.strokeStyle='#7d838c';ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle='#7d838c';ctx.beginPath();ctx.arc(0,3,3.6,0,TAU);ctx.fill();var ta=P.ta||-Math.PI/2;ctx.strokeStyle='#5d636c';ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.moveTo(Math.cos(ta+1.57)*1.6,3+Math.sin(ta+1.57)*1.6);ctx.lineTo(Math.cos(ta)*8+Math.cos(ta+1.57)*1.6,3+Math.sin(ta)*8+Math.sin(ta+1.57)*1.6);
+    ctx.moveTo(-Math.cos(ta+1.57)*1.6,3-Math.sin(ta+1.57)*1.6);ctx.lineTo(Math.cos(ta)*8-Math.cos(ta+1.57)*1.6,3+Math.sin(ta)*8-Math.sin(ta+1.57)*1.6);ctx.stroke();}
+  else if(s===2){ // Sternenflotte: breite Untertasse mit Phaserband und Brücke, Hals, Antriebssektion, zwei lange Warpgondeln mit roten Kollektoren
+    ctx.strokeStyle='#c6cfdc';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-4,11);ctx.lineTo(-14,15);ctx.moveTo(4,11);ctx.lineTo(14,15);ctx.stroke();
+    for(i=-1;i<=1;i+=2){ctx.fillStyle='#c6cfdc';poly([i*12.5,1,i*17.5,1,i*17.5,25,i*15,27,i*12.5,25]);ctx.fill();
+      ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(95,208,255,.9)';ctx.fillRect(i*15-1,5,2,18);ctx.fillStyle='rgba(255,70,70,.95)';ctx.beginPath();ctx.ellipse(i*15,1.5,2.6,3,0,0,TAU);ctx.fill();ctx.globalCompositeOperation='source-over';}
+    ctx.fillStyle='#cfd7e3';ctx.beginPath();ctx.ellipse(0,12,5.5,10,0,0,TAU);ctx.fill();ctx.fillRect(-2.5,-3,5,8);
+    ctx.fillStyle='#dde4ee';ctx.beginPath();ctx.ellipse(0,-10,20,13,0,0,TAU);ctx.fill();
+    ctx.strokeStyle='rgba(255,178,107,.9)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,-10,18,11.5,0,0,TAU);ctx.stroke();
+    ctx.strokeStyle='#aab6c8';ctx.beginPath();ctx.ellipse(0,-10,11,7,0,0,TAU);ctx.stroke();
+    ctx.fillStyle='#eef3f9';ctx.beginPath();ctx.arc(0,-10.5,3,0,TAU);ctx.fill();ctx.strokeStyle='#8090a8';ctx.stroke();
+    ctx.fillStyle='#ff6a4d';ctx.fillRect(-6,1,3,2);ctx.fillRect(3,1,3,2);}
+  else{ // Zeitmaschine: Edelstahlkeil von oben, Frontscheibe, Lamellen über dem Heck, Reaktor hinten, Räder im Schwebemodus waagerecht
+    for(i=0;i<4;i++){var wx=i%2?13:-13,wy=i<2?-11:11;ctx.fillStyle='#2a2f36';ctx.beginPath();ctx.ellipse(wx,wy,4.8,5.2,0,0,TAU);ctx.fill();
+      ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(127,227,255,'+(0.6+0.3*Math.sin(time*9+i))+')';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(wx,wy,3.2,0,TAU);ctx.stroke();ctx.globalCompositeOperation='source-over';}
+    ctx.fillStyle='#c3c8cf';poly([-9,-23,9,-23,11.5,-17,11.5,19,-11.5,19,-11.5,-17]);ctx.fill();
+    ctx.strokeStyle='#9aa0a8';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-8,-18);ctx.lineTo(8,-18);ctx.moveTo(0,-23);ctx.lineTo(0,-12);ctx.stroke();
+    ctx.fillStyle='#1d3550';poly([-9,-11,9,-11,8,-3,-8,-3]);ctx.fill();
+    ctx.fillStyle='#b2b8c0';ctx.fillRect(-8,-3,16,7);ctx.strokeStyle='#8d939b';ctx.beginPath();ctx.moveTo(0,-3);ctx.lineTo(0,4);ctx.stroke();
+    ctx.fillStyle='#5d636b';for(i=0;i<5;i++)ctx.fillRect(-8,5.5+i*2.2,16,1.2);
+    ctx.fillStyle='#eef1f6';ctx.beginPath();ctx.arc(0,16,2.8,0,TAU);ctx.fill();ctx.fillStyle='#ffd23d';ctx.fillRect(-9,15,3,3);ctx.fillRect(6,15,3,3);
+    ctx.fillStyle='#ff3b3b';ctx.fillRect(-11,18,5,1.6);ctx.fillRect(6,18,5,1.6);}
 }
 function drawPlayer(){
   if(P.dead)return;
@@ -1955,6 +1981,9 @@ function render(){
   for(i=0;i<debris.length;i++){var d=debris[i];ctx.save();ctx.translate(d.x,d.y);ctx.rotate(d.rot);ctx.fillStyle=d.c;poly([0,-d.s,d.s*0.8,d.s*0.7,-d.s*0.7,d.s*0.4]);ctx.fill();ctx.restore();}
   if(state==='play')drawRadio();
   if(state!=='menu')for(i=0;i<pu.length;i++)drawPU(pu[i]);
+  if(P.sh===3&&P.tj>0&&!P.dead&&P.trail.length>8){ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round'; // Feuerspuren der Räder
+    for(var fs=-1;fs<=1;fs+=2){ctx.strokeStyle='rgba(255,140,40,'+Math.min(0.8,P.tj*0.4)+')';ctx.lineWidth=3;ctx.beginPath();var tl=P.trail.length;
+      for(var ti=Math.max(0,tl-80);ti<tl;ti+=2){var fx=P.trail[ti]+fs*13,fy=P.trail[ti+1]+12+(tl-ti)*1.6;if(ti===Math.max(0,tl-80))ctx.moveTo(fx,fy);else ctx.lineTo(fx,fy);}ctx.stroke();}ctx.restore();}
   drawPlayer();drawDrones();
   if(state!=='menu'){
     drawTerrain();drawHazards(false);
@@ -2010,6 +2039,8 @@ function hud(){
   ctx.font='700 10px '+FONT;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle='#bfeaff';ctx.fillText('WAFFE',10,38);
   for(i=0;i<5;i++){ctx.fillStyle=i<P.wl?'#4dffb8':'rgba(255,255,255,.18)';ctx.fillRect(58+i*11,33,8,10);}
   ctx.fillStyle='#bfeaff';ctx.fillText('SEKTOR '+lvl,10,54);
+  if(P.sh===2||P.sh===3){var ql=P.sh===2?P.df:P.tj>0?1:P.tjc>0?1-P.tjc/12:Math.min(1,P.fast/1.2),rd=P.sh===2?P.df>=1:P.tj>0||P.tjc<=0; // Deflektor bzw. Tempo bis zum Zeitsprung
+    ctx.fillStyle=rd?'#bff4ff':'#6c8aa0';ctx.fillText(P.sh===2?'DEFLEKTOR':(P.tj>0?'88 · ZEITSPRUNG':'TEMPO'),10,70);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(10,76,60,3);ctx.fillStyle=P.sh===3&&P.tj>0?'#ffd23d':'#bff4ff';ctx.fillRect(10,76,60*ql,3);}
   // Punkte
   ctx.textAlign='center';ctx.font='700 18px '+FONT;ctx.fillStyle='#ffffff';ctx.fillText(fmt(score),W/2,20);
   var m=mult();if(m>1){ctx.font='700 13px '+FONT;ctx.fillStyle='#ffd23d';ctx.fillText('×'+m,W/2,40);
@@ -2213,6 +2244,7 @@ if(hash==='#test'){
   window.__labL=function(n,g){var o=window.__lab;loop=2;var res=o(n,g);res.b5=b5St;res.loop=loop;return res;};
   window.__labThron=function(){loop=2;fixSeed=20261203;demo=false;god=true;startLevel(16,'new');en=[];waves=[];wavesDone=true;bossSpawned=true;var st=0;
     while(st<60*12){bot(false);sim2();st++;}state='frozen';render();var bb=null;for(var z=0;z<en.length;z++)if(en[z].t==='boss')bb=en[z];return bb&&{k:bb.kind,hp:bb.hp};};
+  window.__labShip=function(s,n,g){save.ship=s;var o=window.__lab(n,g);o.tj=P.tjc>0||P.tj>0;o.df=P.df;return o;};
   window.__labShot=function(n,age,frac){fixSeed=20261203;demo=false;god=true;startLevel(n,'new');var st=0,bb=null,set=false;
     while(state==='play'&&st<60*400){bot(false);sim2();st++;bb=null;for(var z=0;z<en.length;z++)if(en[z].t==='boss')bb=en[z];
       if(bb&&!set&&frac!=null&&bb.st===1){bb.hp=bb.mhp*frac;set=true;}

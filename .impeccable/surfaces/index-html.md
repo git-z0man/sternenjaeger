@@ -148,7 +148,7 @@ OWN-WORLD: Himmel von Sektor 09 (ungedimmt), Ziffer und Name wie die Sektorwahl,
 
 ## Schiffswahl und Anflug auf das Mutterschiff, Erweiterung
 
-Nutzerentscheidung vom 7. Dezember 2026: vier Schiffe, das bekannte und drei Anspielungen auf bekannte Science-Fiction-Fahrzeuge (einen Rundfrachter, einen Kreuzer mit Untertasse und Gondeln, einen fliegenden Sportwagen). Umsetzung als eigene flache Polygonformen ohne Namen, Kennungen oder Logos der Vorbilder.
+Nutzerentscheidung vom 7. Dezember 2026: vier Schiffe, das bekannte und drei Anspielungen auf bekannte Science-Fiction-Fahrzeuge (einen Rundfrachter, einen Kreuzer mit Untertasse und Gondeln, einen fliegenden Sportwagen). Umsetzung als eigene flache Polygonformen. Nachtrag vom 7. Dezember 2026: Das Projekt ist quelloffen und nicht kommerziell; die Schiffe heißen ausdrücklich nach ihren Vorbildern „Falke“, „Sternenflotte“ und „Zeitmaschine“ und haben passende Sonderfähigkeiten (Geschützturm und Sprung, Deflektor, Zeitsprung bei vollem Tempo). Originalnamen, Kennungen und Logos bleiben weiter draußen.
 
 - Auswahl in der Sektorwahl zwischen Sektorangaben und Schiff: ‹ Name › mit einer Zeile Werte in Fließschrift; das Schiff im Leerlauf zeigt die Wahl. Gespeichert, gilt für Hauptspiel und Runde 2; Tagesflug und Demo fliegen den Sternenjäger.
 - Sektor 12: Anflug über die Hülle. Aufbauten links und rechts bilden eine Gasse (Mindestbreite je Stufe), sie sind fest und kosten beim Streifen Hülle; Geschütztürme stehen als Bodenziele auf den Kanten. Mit dem Ende der Wellen öffnet sich die Hülle, dann kommt der Boss. Der Planet im Hintergrund entfällt, solange man über der Hülle fliegt.
