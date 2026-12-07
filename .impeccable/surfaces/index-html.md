@@ -145,3 +145,10 @@ Scope: Einstiegsbildschirm und Ablauf der zweiten Runde. Nutzerentscheidung vom 
 THESIS: Derselbe Einsatzbefehl wie beim Tagesflug, die große Ziffer ist die 2. Verweigert wird ein eigener Menübaum oder eine Schwierigkeitstabelle.
 
 OWN-WORLD: Himmel von Sektor 09 (ungedimmt), Ziffer und Name wie die Sektorwahl, ein Absatz mit den Regeln in Fließschrift, darunter der Bestwert der Runde 2, Hauptknopf „Runde 2 starten“.
+
+## Schiffswahl und Anflug auf das Mutterschiff, Erweiterung
+
+Nutzerentscheidung vom 7. Dezember 2026: vier Schiffe, das bekannte und drei Anspielungen auf bekannte Science-Fiction-Fahrzeuge (einen Rundfrachter, einen Kreuzer mit Untertasse und Gondeln, einen fliegenden Sportwagen). Umsetzung als eigene flache Polygonformen ohne Namen, Kennungen oder Logos der Vorbilder.
+
+- Auswahl in der Sektorwahl zwischen Sektorangaben und Schiff: ‹ Name › mit einer Zeile Werte in Fließschrift; das Schiff im Leerlauf zeigt die Wahl. Gespeichert, gilt für Hauptspiel und Runde 2; Tagesflug und Demo fliegen den Sternenjäger.
+- Sektor 12: Anflug über die Hülle. Aufbauten links und rechts bilden eine Gasse (Mindestbreite je Stufe), sie sind fest und kosten beim Streifen Hülle; Geschütztürme stehen als Bodenziele auf den Kanten. Mit dem Ende der Wellen öffnet sich die Hülle, dann kommt der Boss. Der Planet im Hintergrund entfällt, solange man über der Hülle fliegt.

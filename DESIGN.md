@@ -450,6 +450,14 @@ Bosses 1–3 share one hull polygon (a wide octagon with an inlay, two lower pod
 - **Text links:** secondary actions (Neues Spiel, Tagesflug, Sektorwahl) as underlined Orbitron 700 at max(13px, 15u), 0.12em, uppercase; Hairline underline offset 0.4em, accent on hover; 44px tall. The same link carries "Ergebnis kopieren" on the Tagesflug result and "Abspann überspringen" in the credits.
 - **Replay caption:** while a stored replay plays as the demo, one canvas line at the bottom centre names it (see Typography, Canvas HUD). The bot flight has no caption.
 
+### Ship Selection
+- Four hulls, all flat polygons in top view with the shared flame, shield and hit zone: **Sternenjäger** (the original), **Frachter** (a #c9ccd2 disc with two forward prongs, a side cockpit pod and a #2ad4ff engine strip), **Kreuzer** (a #dfe6f0 saucer, #cfd8e6 neck and engineering hull, two #b9c4d4 nacelles with #ff4f6d caps and #2ad4ff strips), **Zeitwagen** (a #b8bec6 wedge with a #0b4f7a canopy, door seams, a #6d737c rear deck with amber vents and four translucent #2ad4ff hover discs). They are homages: no names, registry numbers or logos of the originals.
+- Selector row `.shp` in the sector-select column above the idle ship: two 44px chevron circles around the name (Orbitron 700, uppercase) and one line of stats in body sans Frost Grey; the description hides on flat landscape screens.
+- Kreuzer torpedoes are drawn as a soft additive rgba(255,120,80,.45) disc with a #ffd2b8 core, not as strokes.
+
+### Mothership hull (sector 12)
+- Walls are filled #3a1420 with a 2.5px #b0425c rim, plate seams in #5a2232 and occasional #ff4f6d lights; edges follow a polyline through the row midpoints so the corridor narrows smoothly. Ground turrets are dark #14070b hexagons with a #ff4f6d rim and core and a #6a2838 barrel that tracks the ship. The background planet is not drawn while the hull scrolls.
+
 ### Runde 2
 - Unlocked by beating Die Krone on Arcade or Veteran; a "Runde 2" text link joins "Tagesflug" on the title screen. Its screen is the Tagesflug layout with the numeral "2", the headline "Runde 2", one rules paragraph in body sans, the round-2 best score and a full-width "Runde 2 starten" button on the sky of sector 09.
 - Leaderboard rows from round 2 carry the letter code "2" before the stage and assist codes; score pop-ups in round 2 show the 1.5× value.

@@ -11,6 +11,8 @@ Das ganze Spiel steckt in `index.html` – kein Build, kein Server nötig.
 
 Das Schiff feuert automatisch. Getroffen wird nur der helle Punkt in der Schiffsmitte; knapp verfehlte Geschosse (Streifschüsse) geben Punkte und laden den EMP. Im Menü wechseln links/rechts den Sektor und hoch/runter die Stufe (Einsteiger, Arcade, Veteran).
 
+In der Sektorwahl wählst du über dem Schiff eines von vier Modellen: **Sternenjäger** (ausgewogen), **Frachter** (schwer, langsamer, Doppellaser), **Kreuzer** (enger Strahl und Lenktorpedos) oder **Zeitwagen** (schnell, leicht, breiter Fächer). Tagesflug und Demo fliegen immer den Sternenjäger. In Sektor 12 fliegst du über die Hülle des Mutterschiffs: Aufbauten sind feste Wände, Geschütztürme darauf sind Ziele.
+
 Hältst du das Schiff fast still, bündeln sich die Schüsse zu einem schmalen Strahl. Ab Waffenstufe 3 fliegt eine Drohne mit, ab Stufe 5 eine zweite (nicht auf der Stufe Einsteiger). Drohnen fangen Geschosse ab und gehen nach zwei Treffern verloren; Ersatz gibt es selten als Pick-up „D“. Bosse haben Teile, die du zuerst zerstören kannst oder musst; ihr Name und ihr Auftrag stehen beim Auftritt oben.
 
 Wer die Krone auf Arcade oder Veteran besiegt, schaltet **Runde 2** frei: Sektor 9 bis 16 mit dichterem Feuer, Racheschüssen und anderthalbfachen Punkten, am Ende wartet „Der Thron“.
