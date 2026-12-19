@@ -38,6 +38,7 @@ Ein vollständiger, mehrstufiger Shooter in einer einzigen HTML-Datei – ohne I
 - Nach dem Sieg läuft ein Abspann mit der Bilanz des Laufs. Ein Sieg auf Arcade oder Veteran schaltet Runde 2 frei: Sektor 9 bis 16, dichteres Feuer, Racheschüsse, anderthalbfache Punkte und als Finale der fünfte Boss „Der Thron“.
 - Fortschritt, Bestwerte, Bestenliste und Einstellungen liegen in `localStorage`; der Spielstand lässt sich als Textcode sichern und auf einem anderen Gerät einlesen.
 - Sound wird per Web Audio synthetisch erzeugt; es gibt keine Audio- oder Bilddateien. Sektorflug und Menü klingen nach 8 Bit, Bosse und Finale wechseln auf eine 16-Bit-Klangbank (FM wie Mega Drive, Wellenzüge und Echo wie SNES).
+- Weihnachtsmodus: Mit `?von=adventskalender` in der Adresse (so verlinkt Türchen 24 des Adventskalenders) startet ohne Menü ein einzelner Flug durch den Mondorbit mit dem Schlitten des Weihnachtsmanns, Eiskristallen statt Drohnen und dem Schneemann als Boss; danach führt ein Knopf zurück zu `../adventskalender/`. Der Modus gilt nur für den Seitenaufruf und lässt Bestenliste, Bestwerte, Fortschritt und Replays unberührt; er führt nur einen eigenen Bestwert. Ohne den Parameter ist das Spiel unverändert.
 - Die Oberfläche ist vorerst nur deutsch (Entscheidung vom 3. Dezember 2026); alle Funk- und Einstellungstexte stehen gesammelt in `RAD`, `RSEC` und `SET`.
 - Ein Selbsttest-Modus (`#test`, `#shotN`) läuft lokal über den URL-Hash.
 
