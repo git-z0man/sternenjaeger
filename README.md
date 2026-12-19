@@ -23,6 +23,14 @@ Unter dem Knopf mit den Reglern liegen die Einstellungen: Spieltempo, automatisc
 
 Die 8-Bit-Musik wird im Browser erzeugt (eigene Stücke für Menü, Sektorflug und Bosskampf), wechselt bei Bossen und im Finale auf 16-Bit-Klang, reagiert auf Serie, Wut-Phase und kritische Hülle und lässt sich in den Einstellungen leiser stellen oder mit N abschalten.
 
+## Weihnachtsmodus
+
+Mit `?von=adventskalender` in der Adresse startet statt des Startbildschirms ein Weihnachtsflug: Türchen 24 des Adventskalenders schickt den Spieler so dem geflohenen Schneemann hinterher. Der Schlitten des Weihnachtsmanns kommt von unten ins Bild und fliegt durch den Mondorbit (die Wellen von Sektor 1, als Eiskristalle), am Ende wartet der Schneemann vor dem Mond und wirft Schneebälle. Der Schlitten fliegt und schießt wie der Sternenjäger; Steuerung und Wertung sind unverändert.
+
+- Stufe: Einsteiger. `&stufe=1` wählt Arcade, `&stufe=2` Veteran.
+- Der Modus gilt nur für diesen Seitenaufruf. Bestenliste, Bestwerte, Fortschritt und Replays bleiben unberührt; gespeichert wird allein ein eigener Bestwert des Weihnachtsflugs.
+- Sieg („Frohe Weihnachten!“), Niederlage und Pause führen mit einem Knopf zurück zu `../adventskalender/`. Nach dem Sieg geht es über „Sternenjäger spielen“ ins normale Spiel.
+
 ## Spielen / Hosten
 
 `index.html` im Browser öffnen, oder GitHub Pages aktivieren

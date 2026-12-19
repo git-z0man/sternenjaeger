@@ -68,6 +68,7 @@ button{font:inherit;color:inherit}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .acts .pri{flex:1 1 auto;width:auto;margin:0;white-space:nowrap;letter-spacing:.1em}.acts .sb{flex:1 0 auto;width:auto;padding:0 1.6em}
 .acts.first{margin-top:0}
+.acts .wr{white-space:normal;text-wrap:balance;line-height:1.15;padding-block:.55em;flex-shrink:1} /* langer Knopftext (Weihnachtsmodus) bricht auf schmalen Schirmen um */
 /* Route */
 .route{display:flex;align-items:center;gap:2px;margin-top:max(6px,calc(var(--u)*10px))}
 .route .ib{border-color:transparent;background:none}
@@ -287,7 +288,9 @@ var BOSS={
   8:{n:'Der Thron',sub:'Das wahre Herz der Flotte',hp:13000,tier:4,s:1.08,col:'#e6d3ff',dark:'#2a1640',ph:[[0.66,['spiral','beam','wall','aim']],[0.33,['gunvol','fan','beam','ring'],'drop'],[0,['spiral','wall','beam','fan','gunvol']]],parts:[['gun',-74,26,420],['gun',74,26,420],['hangar',0,46,520]]},
   5:{n:'Trümmerräumer',sub:'Zwischengegner',hp:900,tier:1,mid:1,s:0.6,col:'#ff8a5c',dark:'#3d1a0c',ph:[[0.5,['aim','fan']],[0,['ring','aim']]],leave:30},
   6:{n:'Ringkreuzer',sub:'Zwischengegner',hp:1900,tier:2,mid:1,s:0.68,col:'#b8a0ff',dark:'#1c1040',ph:[[0.5,['wall','aim']],[0,['spiral','gunvol']]],parts:[['gun',-50,14,220],['gun',50,14,220]],leave:34},
-  7:{n:'Schwarmträger',sub:'Zwischengegner',hp:3000,tier:3,mid:1,s:0.74,col:'#5ce0c0',dark:'#06302a',ph:[[0.5,['minion','ring','aim']],[0,['spiral','minion','fan']]],parts:[['hangar',0,26,320]],leave:36}};
+  7:{n:'Schwarmträger',sub:'Zwischengegner',hp:3000,tier:3,mid:1,s:0.74,col:'#5ce0c0',dark:'#06302a',ph:[[0.5,['minion','ring','aim']],[0,['spiral','minion','fan']]],parts:[['hangar',0,26,320]],leave:36},
+  // Weihnachtsmodus: der Schneemann. w/h = halbe Trefferfläche (Kugeln ohne Arme und Hut), y0 = Höhe, auf der er stehen bleibt, sc = Punkte
+  9:{n:'Der Schneemann',sub:'Weich den Schneebällen aus',hp:2000,tier:1,col:'#bfe6ff',dark:'#16324d',w:42,h:56,y0:166,sc:5000,ph:[[0.6,['aim','ring']],[0.3,['fan','aim','ring']],[0,['spiral','aim','fan']]]}};
 var BCOL=['#ff9a3d','#ff4fd8','#ffe14d'];
 
 // ---------- Speicher ----------
@@ -296,7 +299,7 @@ try{var sv=JSON.parse(localStorage.getItem('sternenjaeger')||'null');if(sv&&type
   ['best','bE','bV'].forEach(function(k){if(Array.isArray(sv[k]))for(var bj=0;bj<NL;bj++)save[k][bj]=Math.max(0,sv[k][bj]|0);}); // best = Stufe Arcade (alte Spielstände)
   save.dif=sv.dif===0||sv.dif===2?sv.dif:1;save.ship=sv.ship>=0&&sv.ship<4?sv.ship|0:0;if(sv.daily&&typeof sv.daily.k==='string')save.daily={k:sv.daily.k,tries:sv.daily.tries|0,first:sv.daily.first|0,reach:sv.daily.reach|0,best:sv.daily.best|0,streak:sv.daily.streak|0,lastK:String(sv.daily.lastK||'')};if(typeof sv.ini==='string'&&/^[A-ZÄÖÜ0-9]{1,3}$/.test(sv.ini))save.ini=sv.ini;save.tut=sv.tut|0;
   if(Array.isArray(sv.runs))save.runs=sv.runs.filter(function(r){return r&&r.s>0;}).slice(0,5).map(function(r){return {l:r.l===2?2:0,s:r.s|0,n:Math.max(1,Math.min(NL,r.n|0)),w:!!r.w,t:r.t|0,d:r.d===0||r.d===2?r.d:1,c:r.c==null?-1:r.c|0,h:r.h?1:0,i:typeof r.i==='string'?r.i.slice(0,3):''};});save.lastT=sv.lastT||0;
-  save.wins=Math.max(sv.wins|0,save.clr>=NL?1:0);save.last=sv.last|0;save.l2=sv.l2?1:0;save.b2=sv.b2|0;
+  save.wins=Math.max(sv.wins|0,save.clr>=NL?1:0);save.last=sv.last|0;save.l2=sv.l2?1:0;save.b2=sv.b2|0;save.xb=sv.xb|0; // xb: Bestwert des Weihnachtsflugs
   if(save.runs.some(function(q){return q.w&&q.d>=1&&q.n>=NL;}))save.l2=1; // Sieg auf Arcade oder Veteran schaltet Runde 2 frei
   if(!save.runs.length&&save.hi>0)save.runs=[{s:save.hi,n:Math.max(1,save.clr),w:save.clr>=NL,d:1,c:-1,h:0,i:''}];}}catch(e){}
 // Einstellungen: nur, was eine Hürde abbaut, vom Gerät abhängt oder die Wertung ändert (siehe Richtungsvertrag).
@@ -735,7 +738,7 @@ function spawn(t,x,y,o){
 }
 function spawnBoss(kind){
   var D=BOSS[kind],s=D.s||1;
-  var b={t:'boss',kind:kind,mid:!!D.mid,x:W/2,y:-90*s,bx:W/2,by:0,vx:0,vy:0,r:52*s,w:74*s,h:42*s,hp:D.hp,mhp:D.hp,sc:D.mid?800*D.tier:3000*kind,age:0,flash:0,st:0,phi:0,
+  var b={t:'boss',kind:kind,mid:!!D.mid,x:W/2,y:-90*s,bx:W/2,by:0,vx:0,vy:0,r:52*s,w:(D.w||74)*s,h:(D.h||42)*s,hp:D.hp,mhp:D.hp,sc:D.sc||(D.mid?800*D.tier:3000*kind),age:0,flash:0,st:0,phi:0,
     pt:0,pi:0,acc:0,rest:0,ro:0,sa:0,mdone:0,t0:0,dead:false,gone:false};
   en.push(b);
   if(D.parts)D.parts.forEach(function(q,i){var t=spawn('part',b.x+q[1],b.y+q[2]);t.pk=q[0];t.par=b;t.ox=q[1];t.oy=q[2];t.oi=i;
@@ -761,7 +764,7 @@ function shards(x,y,n,col,sp,R){for(var i=0;i<n&&sh.length<70;i++){var a=Math.ra
   sh.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,rot:Math.random()*TAU,vr:(Math.random()-0.5)*10,s:R*(0.2+Math.random()*0.25),c:col,life:0.7+Math.random()*0.5,ml:1.2});}}
 function smoke(x,y,n,R){for(var i=0;i<n&&sm.length<90;i++)sm.push({x:x+(Math.random()-0.5)*R,y:y+(Math.random()-0.5)*R,vx:(Math.random()-0.5)*40,vy:-12-Math.random()*25,r:R*(0.4+Math.random()*0.5),life:0.9+Math.random()*0.8,ml:1.7});}
 function explode(e,big){ // Blitz, Funkenstreifen, Splitter, Rauch, Licht – nach Gegnertyp gestaffelt
-  var col=e.t==='boss'?'#ffd23d':ECOL[e.t]||'#fff',R=e.r||14,mid=e.t==='rock'||e.t==='mine'||e.t==='fighter';
+  var col=e.t==='boss'?(e.kind===9?'#eaf6ff':'#ffd23d'):ECOL[e.t]||'#fff',R=e.r||14,mid=e.t==='rock'||e.t==='mine'||e.t==='fighter';
   burst(e.x,e.y,big?40:12,col,big?340:210,big?0.9:0.55);burst(e.x,e.y,big?16:5,'#ffffff',big?200:120,0.4);
   streaks(e.x,e.y,big?26:(mid?10:7),big?'#fff3c0':col,big?560:400,big?0.5:0.3);
   ring(e.x,e.y,big?170:R*2.6,col,big?0.6:0.35);
@@ -795,6 +798,7 @@ function calmSay(){
   if(demo)return;
   var tips=['t1','t2','t4','t3'],i;
   for(i=0;i<tips.length;i++){var bit=[1,2,8,4][i];if(!(save.tut&bit)){save.tut|=bit;persist();radio(tips[i]);return;}} // nächster noch nicht gezeigter Hinweis
+  if(xm){radio(bossWarn>0?'xb':'xs');return;}
   if(lvl>save.clr)radio(bossWarn>0?'boss':'s'+lvl); // sonst nur beim ersten Anflug eines Sektors
 }
 function radio(k){
@@ -802,7 +806,7 @@ function radio(k){
   if(!tip&&!cfg.radio)return;
   if(radQ&&radQ.tip&&!tip)return; // Hinweise gehen vor
   var a=k.charAt(0)==='s'?[RSEC[+k.slice(1)-1]]:RAD[k];if(!a)return;
-  radN[k]=(radN[k]||0)+1;radQ={who:tip?'HINWEIS':'LEITSTELLE',txt:a[(radN[k]-1+lvl)%a.length],tip:tip,wait:tip?8:3};
+  radN[k]=(radN[k]||0)+1;radQ={who:tip?'HINWEIS':xm?'WICHTELFUNK':'LEITSTELLE',txt:a[(radN[k]-1+lvl)%a.length],tip:tip,wait:tip?8:3};
 }
 function updRadio(dt){
   if(radGap>0)radGap-=dt;
@@ -834,11 +838,11 @@ function startLevel(n,mode,keepOv){ // mode: 'new' | 'next' | 'retry'
   if(!keepOv){if(demo)god=false;demo=false;rpPlay=null;}runRec=false;
   lvl=n;sect=SECT[n-1];resize(true);
   runSeed=fixSeed!=null?fixSeed:(Math.random()*4294967296)>>>0;G=mulberry((runSeed^Math.imul(n,2654435761))>>>0);
-  if(mode==='new'){runK=0;runG=0;runT=0;score=0;P.wl=baseWl(n);P.bombs=2;dif=rpPlay?rpPlay.q.dif:daily||demo?1:loop?Math.max(1,save.dif):save.dif;runC=0;runH=false;runFrom=n;medal=0;medalTop=0;gzE=0;}
+  if(mode==='new'){runK=0;runG=0;runT=0;score=0;P.wl=baseWl(n);P.bombs=2;dif=rpPlay?rpPlay.q.dif:xm?xmDif:daily||demo?1:loop?Math.max(1,save.dif):save.dif;runC=0;runH=false;runFrom=n;medal=0;medalTop=0;gzE=0;}
   else if(mode==='retry'){score=snap.score;P.wl=snap.wl;P.dn=snap.dn;P.bombs=2;runC++;medal=0;gzE=0;}
   if(cfg.autoEmp||cfg.speed<1)runH=true; // Lauf mit Hilfen wird in der Bestenliste gekennzeichnet
   else{P.wl=Math.max(P.wl,baseWl(n));P.bombs=Math.max(P.bombs,2);}
-  if(mode==='new'){P.sh=rpPlay?rpPlay.q.sh|0:daily||demo?0:save.ship;if(loop){P.wl=4;P.bombs=3;}P.dn=dif?(P.wl>=5?2:P.wl>=3?1:0):0;}
+  if(mode==='new'){P.sh=rpPlay?rpPlay.q.sh|0:xm||daily||demo?0:save.ship;if(loop){P.wl=4;P.bombs=3;}P.dn=dif?(P.wl>=5?2:P.wl>=3?1:0):0;}
   snap={score:score,wl:P.wl,dn:P.dn};
   skyN=n;trans=null;satK=satT=1;debris=[];warp=Math.max(warp,0);setAcc(n);if(pl.n!==n)setPl(n);
   P.x=W/2;P.y=H-130;P.px=P.x;P.py=P.y;P.trail=[];P.dr=[];P.foc=0;P.still=0;P.dcd=0;P.dk=0;P.bq=0;P.tcd=0;P.df=1;P.tj=0;P.flux=0;P.tv=0;P.ta=-Math.PI/2;P.bank=0;P.thr=0;P.hitT=0;P.hm=SHIP[P.sh].hp;P.hp=P.hm;P.inv=1.5;P.cd=0;P.dead=false;P.shield=0;
@@ -851,6 +855,7 @@ function startLevel(n,mode,keepOv){ // mode: 'new' | 'next' | 'retry'
   banner={txt:'SEKTOR '+n,sub:sect.n+(sect.boss?' · BOSS':''),t:2.6,col:'#7fe3ff'};
   radQ=null;radCur=null;radGap=0;radStart=true;
   mouseT=null;useMouse=false;touchId=null;tLast=null;
+  if(xm)xmLevel();
   state='play';if(!keepOv){hideOv();ui(true);}
   recStart();
 }
@@ -981,7 +986,7 @@ function hurt(d,ix,iy){
   if(P.hp<=0){P.hp=0;P.dead=true;deadT=0;spawnDebris();burst(P.x,P.y,50,'#7fe3ff',340,1);burst(P.x,P.y,30,'#ffffff',240,0.8);streaks(P.x,P.y,30,'#d6ecff',520,0.6);ring(P.x,P.y,200,'#7fe3ff',0.7);light(P.x,P.y,220,'#7fe3ff',0.7);smoke(P.x,P.y,10,26);shake=22;hitStop=0.12;sfx.boom(true,'player',P.x);}
 }
 function spawnDebris(){
-  debris=[];var cs=['#d6ecff','#d6ecff','#2ad4ff','#0b4f7a','#d6ecff','#2ad4ff','#9fb8cc'];
+  debris=[];var cs=xm?['#d8232f','#d8232f','#ffd23d','#8a5a34','#f4f8fc','#ffd23d','#8a5a34']:['#d6ecff','#d6ecff','#2ad4ff','#0b4f7a','#d6ecff','#2ad4ff','#9fb8cc'];
   for(var i=0;i<cs.length;i++){var a=i*TAU/cs.length+Math.random()*0.5,v=30+Math.random()*50;
     debris.push({x:P.x,y:P.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,rot:Math.random()*TAU,vr:(Math.random()-0.5)*2.2,s:4+Math.random()*6,c:cs[i]});}
 }
@@ -989,6 +994,7 @@ function flightFx(dt){ // Schräglage, Schub, Abgas und Steuerdüsen aus der ech
   if(dt<=0)return;var vx=(P.x-P.px)/dt,vy=(P.y-P.py)/dt;P.px=P.x;P.py=P.y;
   var tb=Math.max(-1,Math.min(1,vx/380)),tt=Math.max(-1,Math.min(1,-vy/320));
   P.bank+=(tb-P.bank)*Math.min(1,dt*9);P.thr+=(tt-P.thr)*Math.min(1,dt*7);
+  if(xm){xmTrail(dt,vx);return;}
   if(parts.length<400&&Math.random()<0.7*dt*60)parts.push({x:P.x+(Math.random()-0.5)*4,y:P.y+18,vx:(Math.random()-0.5)*20-vx*0.15,vy:110+Math.random()*60+Math.max(0,P.thr)*120,life:0.22,max:0.22,c:Math.random()<0.5?'#ff8a2a':'#ffd27a',s:2+Math.max(0,P.thr)*1.5});
 }
 function shieldHit(ix,iy,k){ // Deflektorschild: Einschlag an der Trefferstelle, Wellen, Vibration
@@ -1081,6 +1087,7 @@ function loopStart(){loop=2;launch(9,'new');}
 function nextN(){return daily?daily.r[daily.i+1]:lvl+1;}
 function levelClear(){
   if(demo){demoNext();return;}
+  if(xm){xmEnd(true);return;}
   recEnd(true);
   var hb=Math.round(P.hp)*10,eb2=P.bombs*200,bonus=hb+eb2;score+=bonus;
   if(daily){if(daily.i>=2){dailyEnd(true);return;}
@@ -1122,6 +1129,7 @@ function levelClear(){
 }
 function gameOver(){
   if(demo){demoNext();return;}
+  if(xm){xmEnd(false);return;}
   recEnd(false);
   if(daily){dailyEnd(false);return;}
   prevHi=save.hi;var rec=score>save.hi;
@@ -1142,7 +1150,7 @@ function pause(){
   showOv('<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="box">'+
     '<h2 class="dh" id="pT">Pause</h2><p class="meta">'+pad2(lvl)+' · '+sect.n+'</p>'+
     '<button class="pri" data-a="resume">Weiter</button>'+
-    (daily?'<div class="acts"><button class="sb" data-a="title">Tagesflug abbrechen</button></div>':'<div class="acts"><button class="sb" data-a="retry">Neustart</button><button class="sb" data-a="menu">Sektorwahl</button></div>')+
+    (daily?'<div class="acts"><button class="sb" data-a="title">Tagesflug abbrechen</button></div>':xm?'<div class="acts"><button class="sb" data-a="retry">Neustart</button><button class="sb" data-a="xback">Zum Adventskalender</button></div>':'<div class="acts"><button class="sb" data-a="retry">Neustart</button><button class="sb" data-a="menu">Sektorwahl</button></div>')+
     '<div class="acts"><button class="sb" data-a="set">'+ICO.set+'<span>Einstellungen</span></button>'+
     '<button class="sb" data-a="mute" aria-pressed="'+save.mute+'">'+(save.mute?ICO.mute:ICO.snd)+'<span>Ton stumm</span></button></div>'+
     '</div></div>',true);
@@ -1150,6 +1158,119 @@ function pause(){
 function resume(){if(state!=='pause')return;state='play';hideOv();ui(true);touchId=null;keys={};}
 function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
 function pad2(n){return n<10?'0'+n:''+n;}
+
+// ---------- Weihnachtsmodus ----------
+// Nur mit ?von=adventskalender in der Adresse: Türchen 24 des Adventskalenders schickt den Spieler dem geflohenen Schneemann hinterher.
+// Der Modus gilt für diesen Seitenaufruf und wird nicht gespeichert; ohne den Parameter bleibt das Spiel, wie es ist.
+// Ein Flug durch den Mondorbit mit den Wellen, den Waffen, der Wertung und der Steuerung von Sektor 1. Anders sind nur:
+// Schlitten statt Schiff (Werte des Sternenjägers), Eiskristalle statt Drohnen, Schneebälle statt Geschossen, am Ende der Schneemann vor dem Mond.
+// Bestenliste, Bestwerte, Fortschritt und Replays bleiben unberührt; der Modus führt nur einen eigenen Bestwert (save.xb).
+// Stufe: Einsteiger, wenn die Adresse nichts anderes sagt (&stufe=0, 1 oder 2 für Einsteiger, Arcade, Veteran).
+var XQ='';try{XQ=location.search||'';}catch(e){}
+var xm=/[?&]von=adventskalender(&|$)/.test(XQ),xmDif=+((/[?&]stufe=([012])(&|$)/.exec(XQ)||[0,0])[1]),xmIn=0,xmArr=false,xmFt=0,xmSnow=[];
+var XIN=1.6,XMY=64,XBACK='../adventskalender/',XCOL={drone:ECOL.drone,b:BCOL}; // XIN: Dauer der Ankunft, XMY: Höhe des Mondes beim Schneemann
+RAD.xs=['Er hat Eiskristalle hinter sich gestreut. Schieß dir den Weg frei.'];RAD.xb=['Da ist der Schneemann! Der EMP löscht seine Schneebälle.'];
+function bossK(){return xm?9:sect.boss;}
+function xmSkin(on){ECOL.drone=on?'#bfe6ff':XCOL.drone;BCOL=on?['#a8dcff','#6fc6ff','#c9bcff']:XCOL.b;} // Eisfarben für Kristalle und Schneebälle; die Formen je Geschossart sind im Modus immer an
+function xmBoot(){booted=true;xmSkin(true);xmArr=!RM.matches;startLevel(1,'new');} // ohne Startbildschirm und Schiffswahl: der Flug aus dem Kalender geht ohne Halt weiter
+function xmLevel(){ // am Ende von startLevel: der Mond als Ziel, der Auftrag statt der Sektorzeile, beim ersten Start die Ankunft
+  pl.n=lvl;pl.x=W/2;pl.r=150;pl.y=-70;
+  banner={txt:'HOL IHN DIR!',sub:'Der Schneemann ist auf dem Mond',t:2.6,col:'#ffd23d'};
+  if(xmArr){xmArr=false;xmIn=XIN;P.y=P.py=H+70;P.inv+=XIN;startDelay+=XIN;banner.t=3.3;warp=1;} // banner.t über 2,6: die Zeile erscheint erst, wenn der Schlitten im Bild ist
+}
+function xmArrive(dt){ // Ankunft: der Schlitten kommt von unten ins Bild, so wie er im Kalender abgehoben hat, und bremst auf seinen Platz; erst dann steuert der Spieler
+  xmIn-=dt;var k=Math.max(0,xmIn/XIN);P.x=W/2;P.y=H-130+200*k*k*k;P.cd=Math.max(P.cd,0.12);warp=Math.max(warp,k*0.9);
+}
+function xmMoon(dt){ // der Mond schiebt sich mit jeder Welle weiter von oben ins Bild; beim Schneemann steht er hinter ihm
+  var k=wavesDone?1:waves.length?waveIdx/waves.length:0,ty=-70+k*(XMY+70);pl.x=W/2;pl.r=150;pl.y+=(ty-pl.y)*Math.min(1,dt*0.6);
+}
+function xmTrail(dt,vx){ // Goldspur: beide Kufen streuen Funkelsterne, mehr bei Schub und bei der Ankunft
+  var n=(0.45+Math.max(0,P.thr)*0.35+(xmIn>0?0.4:0))*dt*60,i;
+  for(i=-1;i<=1;i+=2)if(parts.length<400&&Math.random()<n)parts.push({x:P.x+i*14.5+(Math.random()-0.5)*3,y:P.y+21,vx:(Math.random()-0.5)*30-vx*0.12,vy:130+Math.random()*90+Math.max(0,P.thr)*90,
+    life:0.35+Math.random()*0.45,max:0.6,c:Math.random()<0.65?'#ffd23d':Math.random()<0.5?'#fff3c0':'#ffffff',s:1.5+Math.random()*1.5,tw:Math.random()<0.7?1:0});
+}
+function xmSleigh(bk){ // Draufsicht: zwei Rentiere im Geschirr, roter Schlitten mit Goldkufen, der Weihnachtsmann sitzt auf der Trefferzone, hinter ihm der Sack
+  var i,g=RM.matches?0:Math.sin(time*13)*1.4;ctx.scale(1.18,1.18);
+  ctx.strokeStyle='#c9a36a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-5,-10);ctx.lineTo(-7.5,-17);ctx.moveTo(5,-10);ctx.lineTo(7.5,-17);ctx.moveTo(-7.5,-23);ctx.lineTo(7.5,-23);ctx.stroke(); // Leinen und Joch
+  for(i=-1;i<=1;i+=2){var x=i*7.5,q=i*g; // Rentier: Läufe im Galopp, Rumpf, Blume, Kopf, Geweih
+    ctx.strokeStyle='#5a3a1e';ctx.lineWidth=1.6;ctx.lineCap='round';ctx.beginPath();
+    ctx.moveTo(x-2.5,-27);ctx.lineTo(x-4.6,-29.5-q);ctx.moveTo(x+2.5,-27);ctx.lineTo(x+4.6,-29.5+q);ctx.moveTo(x-2.5,-18.5);ctx.lineTo(x-4.6,-16.5+q);ctx.moveTo(x+2.5,-18.5);ctx.lineTo(x+4.6,-16.5-q);ctx.stroke();
+    ctx.fillStyle='#a06e3e';ctx.beginPath();ctx.ellipse(x,-22.5,3.5,6.6,0,0,TAU);ctx.fill();
+    ctx.fillStyle='#f4f8fc';ctx.beginPath();ctx.arc(x,-16.4,1.5,0,TAU);ctx.fill();
+    ctx.fillStyle='#7d5230';ctx.beginPath();ctx.ellipse(x,-30.6,2.4,3.1,0,0,TAU);ctx.fill();
+    ctx.strokeStyle='#e8cfa4';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(x-1,-31);ctx.lineTo(x-4.2,-33.4);ctx.lineTo(x-4.6,-36);ctx.moveTo(x-3.4,-32.8);ctx.lineTo(x-5.8,-32.4);
+    ctx.moveTo(x+1,-31);ctx.lineTo(x+4.2,-33.4);ctx.lineTo(x+4.6,-36);ctx.moveTo(x+3.4,-32.8);ctx.lineTo(x+5.8,-32.4);ctx.stroke();}
+  ctx.strokeStyle='#ffd23d';ctx.lineWidth=1.8;ctx.beginPath(); // Kufen mit hochgebogener Spitze und Streben
+  for(i=-1;i<=1;i+=2){ctx.moveTo(i*12.5,19);ctx.lineTo(i*12.5,-9);ctx.quadraticCurveTo(i*12.5,-14.5,i*7.5,-14);ctx.moveTo(i*12.5,-3);ctx.lineTo(i*9,-3);ctx.moveTo(i*12.5,11);ctx.lineTo(i*9,11);}ctx.stroke();ctx.lineCap='butt';
+  ctx.fillStyle='#b3121f';poly([-7,-11,7,-11,10,-6,10,13,7,17,-7,17,-10,13,-10,-6]);ctx.fill();ctx.strokeStyle='#ffd23d';ctx.lineWidth=1.1;ctx.stroke(); // Schlittenkasten mit Goldrand
+  ctx.fillStyle='#640b14';poly([-7,-8,7,-8,7.5,4,-7.5,4]);ctx.fill(); // Sitzmulde
+  ctx.fillStyle='#8a5a34';ctx.beginPath();ctx.ellipse(0,10.5,6.8,5,0,0,TAU);ctx.fill(); // Sack mit zwei Geschenken
+  ctx.fillStyle='#2fae6b';ctx.fillRect(-5.6,7.2,4.6,4.6);ctx.fillStyle='#ffd23d';ctx.fillRect(-3.8,7.2,1,4.6);ctx.fillRect(-5.6,9,4.6,1);ctx.fillStyle='#7fe3ff';ctx.fillRect(1.4,9.4,4,4);ctx.fillStyle='#f4f8fc';ctx.fillRect(3,9.4,0.9,4);
+  ctx.strokeStyle='#e62e3b';ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-5,0);ctx.lineTo(-4.6,-6.5);ctx.moveTo(5,0);ctx.lineTo(4.6,-6.5);ctx.stroke();ctx.lineCap='butt'; // Weihnachtsmann von oben: Arme an den Leinen, Mantel, Pelzrand, Mütze; die Bommel schwingt mit der Schräglage
+  ctx.fillStyle='#f4f8fc';ctx.fillRect(-5.6,-8.4,2,1.8);ctx.fillRect(3.6,-8.4,2,1.8);
+  ctx.fillStyle='#e62e3b';ctx.beginPath();ctx.ellipse(0,0.6,6.2,4.6,0,0,TAU);ctx.fill();
+  ctx.fillStyle='#f4f8fc';ctx.beginPath();ctx.arc(0,-1,4.1,0,TAU);ctx.fill();
+  ctx.fillStyle='#e62e3b';ctx.beginPath();ctx.arc(0,-1,2.9,0,TAU);ctx.fill();
+  ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(2+bk*1.6,1.6,1.6,0,TAU);ctx.fill();
+}
+function xmFlake(e,c){ // Eiskristall statt Drohne: sechs Arme mit Zacken, dreht sich langsam
+  var i;ctx.rotate(e.bx+(RM.matches?0:e.age*0.9));ctx.strokeStyle=c;ctx.lineWidth=2.4;ctx.lineCap='round';ctx.beginPath();
+  for(i=0;i<6;i++){var a=i*TAU/6,cx=Math.cos(a),sy=Math.sin(a);ctx.moveTo(0,0);ctx.lineTo(cx*15,sy*15);
+    ctx.moveTo(cx*9,sy*9);ctx.lineTo(cx*9+Math.cos(a+0.7)*5.5,sy*9+Math.sin(a+0.7)*5.5);ctx.moveTo(cx*9,sy*9);ctx.lineTo(cx*9+Math.cos(a-0.7)*5.5,sy*9+Math.sin(a-0.7)*5.5);}
+  ctx.stroke();ctx.lineCap='butt';ctx.fillStyle=e.flash>0?'#ffffff':'#3aa8e8';ngon(6,5.5);ctx.fill();ctx.fillStyle='#062a3d';ctx.beginPath();ctx.arc(0,0,2,0,TAU);ctx.fill();
+}
+function xmSnowman(b){ // von vorn: zwei dicke Kugeln, Blecheimer als Hut, roter Schal, Kohleaugen unter schrägen Brauen, Möhre, Astarme mit Schneebällen. In der Wut-Phase glühen die Augen
+  var hit=b.flash>0,snow=hit?'#ffffff':'#d3e6f5',shade=hit?'#e3f0fa':'#9dc0de',coal='#172231',rage=b.rage,sw=RM.matches?0:Math.sin(b.age*(rage?7:3.2)),i;
+  ctx.lineCap='round';ctx.lineJoin='round';
+  for(i=-1;i<=1;i+=2){var ex=i*54,ey=-6+sw*i*3,hx=i*72,hy=-26+sw*i*8; // Arme heben und senken sich gegenläufig
+    ctx.strokeStyle='#8a5a34';ctx.lineWidth=4.5;ctx.beginPath();ctx.moveTo(i*30,4);ctx.lineTo(ex,ey);ctx.lineTo(hx,hy);ctx.stroke();
+    ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex+i*7,ey+10);ctx.moveTo(hx-i*5,hy+7);ctx.lineTo(hx+i*8,hy+3);ctx.stroke();
+    ctx.fillStyle=shade;ctx.beginPath();ctx.arc(hx,hy-7,9,0,TAU);ctx.fill();ctx.fillStyle=snow;ctx.beginPath();ctx.arc(hx-1.5,hy-8.5,7,0,TAU);ctx.fill();}
+  ctx.fillStyle=shade;ctx.beginPath();ctx.arc(0,20,40,0,TAU);ctx.fill();ctx.fillStyle=snow;ctx.beginPath();ctx.arc(-4,16,34,0,TAU);ctx.fill(); // Bauch, Schatten unten rechts
+  ctx.fillStyle=coal;for(i=0;i<3;i++){ctx.beginPath();ctx.arc(0,13+i*15,3.4,0,TAU);ctx.fill();}
+  ctx.fillStyle=shade;ctx.beginPath();ctx.arc(0,-27,27,0,TAU);ctx.fill();ctx.fillStyle=snow;ctx.beginPath();ctx.arc(-3,-30,22.5,0,TAU);ctx.fill(); // Kopf
+  ctx.strokeStyle='#d8232f';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(-24,-9);ctx.quadraticCurveTo(0,2,24,-9);ctx.stroke(); // Schal mit zwei Enden, die im Takt der Arme wehen
+  ctx.fillStyle='#d8232f';poly([10,-5,21,-7,26+sw*3,22,16+sw*3,24]);ctx.fill();ctx.fillStyle='#a8161f';poly([15,-3,22,-5,19+sw*2,15,12+sw*2,17]);ctx.fill();
+  ctx.strokeStyle='#a8161f';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-14,-9.5);ctx.lineTo(-12,-1);ctx.moveTo(-3,-6);ctx.lineTo(-2,3);ctx.stroke();
+  ctx.save();ctx.translate(2,-49);ctx.rotate(0.16); // Eimer, schief aufgesetzt
+  ctx.fillStyle=hit?'#ffffff':'#8ea4ba';poly([-19,2,-14,-25,14,-25,19,2]);ctx.fill();ctx.fillStyle=hit?'#ffffff':'#c3d0dd';ctx.fillRect(-20,-1,40,4);ctx.fillRect(-14.5,-25,29,3);
+  ctx.fillStyle='#62788f';ctx.fillRect(-16,-13,32,2);ctx.restore();
+  ctx.strokeStyle=coal;ctx.lineWidth=3.4;ctx.beginPath();ctx.moveTo(-17,rage?-45:-43);ctx.lineTo(-4,-36);ctx.moveTo(17,rage?-45:-43);ctx.lineTo(4,-36);ctx.stroke(); // Brauen
+  for(i=-1;i<=1;i+=2){ctx.fillStyle=rage?'#ff2d2d':coal;ctx.beginPath();ctx.arc(i*9.5,-31,rage?4.2:3.8,0,TAU);ctx.fill();if(rage){ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(i*9.5,-31,1.6,0,TAU);ctx.fill();}}
+  ctx.fillStyle='#ff8a2a';poly([1,-29,2,-21,-17,-22.5]);ctx.fill(); // Möhre
+  ctx.fillStyle=coal;for(i=-2;i<=2;i++){ctx.beginPath();ctx.arc(i*5,-14.5+Math.abs(i)*1.7,1.9,0,TAU);ctx.fill();} // Mund aus Kohle, Winkel nach unten
+  ctx.lineCap='butt';ctx.lineJoin='miter';
+}
+function xmFest(dt){ // Sieg: Sterne platzen am Himmel, Schnee fällt (bei reduzierter Bewegung liegt der Schnee still)
+  var i;if(!xmSnow.length)for(i=0;i<46;i++)xmSnow.push({x:Math.random()*W,y:Math.random()*H,v:26+Math.random()*44,s:1.3+Math.random()*1.8,p:Math.random()*TAU});
+  if(RM.matches)return;
+  for(i=0;i<xmSnow.length;i++){var f=xmSnow[i];f.y+=f.v*dt;f.x+=Math.sin(time*0.9+f.p)*10*dt;if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}}
+  xmFt-=dt;if(xmFt>0)return;xmFt=0.55+Math.random()*0.6;
+  var x=50+Math.random()*(W-100),y=70+Math.random()*H*0.34,c=['#ffd23d','#ffd23d','#ff5d73','#4dffb8','#ffffff'][Math.floor(Math.random()*5)];
+  for(i=0;i<20&&parts.length<400;i++){var a=i*TAU/20,v=150+Math.random()*110;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:0.9+Math.random()*0.5,max:1.2,c:c,s:2.2+Math.random()*1.6,tw:1});}
+  ring(x,y,54,c,0.5);light(x,y,110,c,0.5);
+}
+function xmSnowDraw(){ctx.fillStyle='rgba(232,246,255,.8)';for(var i=0;i<xmSnow.length;i++){var f=xmSnow[i];ctx.fillRect(f.x,f.y,f.s,f.s);}}
+function xmEnd(won){ // Ergebnis: Sieg mit Gruß, sonst wie „Schiff zerstört“; beide führen zurück zum Kalender
+  var hb=0,eb2=0,old=save.xb|0,nb;if(won){hb=Math.round(P.hp)*10;eb2=P.bombs*200;score+=hb+eb2;}
+  nb=score>old;if(nb){save.xb=score;persist();}
+  state=won?'win':'dead';ui(false);en=[];eb=[];pb=[];pu=[];clrT=0;P.inv=0;P.shield=0;xmSnow=[];xmFt=0.3;if(won)sfx.win();else satT=0.28;
+  showOv('<div class="scene" role="dialog" aria-modal="true" aria-labelledby="rT"><div class="low">'+
+    '<h2 class="sec" id="rT"><span class="num">24</span><span class="nm">'+(won?'Frohe Weihnachten!':'Erwischt!')+'</span></h2>'+
+    '<p class="meta">'+(won?'Der Schneemann ist besiegt, der Mond ist wieder frei. Stark geflogen!':'Der Schneemann sitzt noch auf dem Mond. Steig wieder auf und hol ihn dir.')+'</p>'+
+    '<dl class="stats"><dt>Abschüsse</dt><dd>'+kills+'</dd>'+(won?'<dt>Streifschüsse</dt><dd>'+graze+'</dd><dt>Hüllenbonus</dt><dd>+'+fmt(hb)+'</dd><dt>EMP-Bonus</dt><dd>+'+fmt(eb2)+'</dd>':'')+
+    '<dt class="tot">Punkte</dt><dd class="tot" data-to="'+score+'">0</dd></dl>'+
+    (nb&&old>0?'<div class="badges"><span class="badge">Neuer Bestwert</span></div>':'')+
+    (save.xb?'<p class="meta">Bestwert Weihnachtsflug <b>'+fmt(save.xb)+'</b></p>':'')+
+    '<div class="slot" aria-hidden="true"></div>'+
+    '<div class="acts first">'+(won?'<button class="pri wr" data-a="xback">Zurück zum Adventskalender</button><button class="sb" data-a="xgo">Nochmal fliegen</button>'
+      :'<button class="pri" data-a="xgo">Nochmal versuchen</button><button class="sb wr" data-a="xback">Zurück zum Adventskalender</button>')+'</div>'+
+    (won?'<div class="lnks"><button type="button" class="lnk" data-a="xfree">Sternenjäger spielen</button></div>':'')+'</div></div>',true);
+}
+function xmBack(){try{location.href=XBACK;}catch(e){}}
+function xmLeave(){ // weiter ins normale Spiel: Modus aus, Parameter aus der Adresse, Startbildschirm
+  xm=false;xmSkin(false);xmSnow=[];setPl(1);try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}title();
+}
 
 // ---------- Menü: Sektor-Panorama ----------
 function stStatus(n){return n<=save.clr?'done':n<=save.unl?'open':'lk';}
@@ -1339,7 +1460,7 @@ function rpEnc(a){var s='',z=0,i;function fl(){if(z>=3)s+='*'+vlq(z);else while(
 function rpDec(s){var o=[],i=0,v=[];function rd(){var z=0,sh=0,c;do{c=B64.indexOf(s.charAt(i++));z|=(c&31)<<sh;sh+=5;}while(c&32);return z&1?-(z>>>1):z>>>1;}
   while(i<s.length){if(s.charAt(i)==='*'){i++;var n=rd();while(n--)o.push(0,0);}else{o.push(rd());o.push(rd());}}return o;}
 function recStart(){ // je Sektorversuch, nur im echten Spiel
-  rec=demo||god?null:{sh:P.sh,lp:loop,n:lvl,seed:runSeed,dif:dif,wl:P.wl,dn:P.dn,bo:P.bombs,s0:score,md:medal,gz:gzE,ae:cfg.autoEmp?1:0,W:W,H:H,d:[],b:[],lx:0,ly:0,ok:true,c:runC};
+  rec=demo||god||xm?null:{sh:P.sh,lp:loop,n:lvl,seed:runSeed,dif:dif,wl:P.wl,dn:P.dn,bo:P.bombs,s0:score,md:medal,gz:gzE,ae:cfg.autoEmp?1:0,W:W,H:H,d:[],b:[],lx:0,ly:0,ok:true,c:runC};
 }
 function recStep(){if(!rec)return;var x=Math.round(P.x*8),y=Math.round(P.y*8);rec.d.push(x-rec.lx,y-rec.ly);rec.lx=x;rec.ly=y;}
 function recEnd(won){
@@ -1477,7 +1598,7 @@ function updBoss(b,dt){
     if(b.dyT>0.22){b.dyT=0;var s=BOSS[b.kind].s||1,c={x:b.x+(Math.random()-0.5)*150*s,y:b.y+(Math.random()-0.5)*70*s,big:false};chainBoom(c);}
     if(b.dying<=0)bossFinal(b);return;}
   if(b.leaving){b.y-=110*dt;if(b.y<-140){b.gone=true;banner={txt:'ENTKOMMEN',sub:BOSS[b.kind].n+' hat abgedreht',t:1.6,col:'#b9d0df'};}return;}
-  if(b.st===0){b.y+=70*dt;if(b.y>=(b.kind===4?142:b.kind===8?168:b.mid?110:125)){b.st=1;b.pt=0;b.pi=0;b.t0=b.age;b.acc=0.4;b.by=b.y;
+  if(b.st===0){b.y+=70*dt;if(b.y>=(b.kind===4?142:b.kind===8?168:b.mid?110:BOSS[b.kind].y0||125)){b.st=1;b.pt=0;b.pi=0;b.t0=b.age;b.acc=0.4;b.by=b.y;
     banner=b.kind===4?{txt:'DIE KRONE',sub:'Erst die beiden Geschütze zerstören',t:2.6,col:'#ffd76a'}:{txt:BOSS[b.kind].n.toUpperCase(),sub:BOSS[b.kind].sub,t:b.mid?1.8:2.6,col:BOSS[b.kind].col};}return;}
   if(b.kind===4){updBoss4(b,dt);return;}
   updBossD(b,dt);}
@@ -1653,6 +1774,7 @@ function update(dt){
   time+=dt;if(state==='play')runT+=dt;var i,j,e,b,dx,dy,d;
   updStars(dt);if(warp>0)warp=Math.max(0,warp-dt*1.4);
   pl.y+=9*dt;if(pl.y-pl.r*2>H)pl.y=-pl.r*2;
+  if(xm)xmMoon(dt);
   if(shake>0)shake=Math.max(0,shake-40*dt);if(flash>0)flash-=dt;
   if(banner){banner.t-=dt;if(banner.t<=0)banner=null;}
   if(comboT>0){comboT-=dt;if(comboT<=0)combo=0;}
@@ -1665,6 +1787,7 @@ function update(dt){
     else if(useMouse&&mouseT){dx=mouseT.x-P.x;dy=mouseT.y-P.y;d=Math.sqrt(dx*dx+dy*dy);var stp=950*SHIP[P.sh].sp*dt;
       if(d<=stp){P.x=mouseT.x;P.y=mouseT.y;}else{P.x+=dx/d*stp;P.y+=dy/d*stp;}}
     P.x=Math.max(16,Math.min(W-16,P.x));P.y=Math.max(70,Math.min(H-26,P.y));
+    if(xmIn>0)xmArrive(dt);
     if(rpPlay){var rb=rpPlay.q.b;if(rpPlay.bi<rb.length&&rb[rpPlay.bi]===rpPlay.i){rpPlay.bi++;P.bq=1;}if(!rpStep())return;}
     else{if(rec){P.x=Math.round(P.x*8)/8;P.y=Math.round(P.y*8)/8;if(P.bq)rec.b.push(rec.d.length>>1);recStep();}} // gerastert, damit Live und Replay gleich rechnen
     if(P.bq){P.bq=0;doBomb();}
@@ -1692,10 +1815,10 @@ function update(dt){
         else if(midSt===2){var ma=false;for(var mi=0;mi<en.length;mi++)if(en[mi].t==='boss')ma=true;if(!ma){midSt=3;wT=waveGap+lastD;}}}
       else if(waveIdx===0||idle>0.6||(wT>waveGap+lastD&&en.length<12)||wT>waveGap+lastD+7)nextWave();
     }
-  }else if(sect.boss&&!bossSpawned){
+  }else if(bossK()&&!bossSpawned){
     if(en.length===0){
-      if(bossWarn===0){banner={txt:'WARNUNG',sub:'Großes Objekt im Anflug',t:2.2,col:'#ff5d73'};sfx.warn();calmSay();}
-      bossWarn+=dt;if(bossWarn>2.2){spawnBoss(sect.boss);bossSpawned=true;}
+      if(bossWarn===0){banner=xm?{txt:'DA IST ER!',sub:'Der Schneemann steht vor dem Mond',t:2.2,col:'#ffd23d'}:{txt:'WARNUNG',sub:'Großes Objekt im Anflug',t:2.2,col:'#ff5d73'};sfx.warn();calmSay();}
+      bossWarn+=dt;if(bossWarn>2.2){spawnBoss(bossK());bossSpawned=true;}
     }
   }else if(loop&&lvl===NL&&b5St<2&&en.length===0&&!P.dead){ // Runde 2: nach der Krone kommt der Thron
     if(b5St===0){b5St=1;b5T=0;eb.length=0;banner={txt:'WARNUNG',sub:'Das war noch nicht alles',t:2.4,col:'#ff5d73'};sfx.warn();}
@@ -1764,6 +1887,7 @@ function updAmbient(dt){
   time+=dt;updStars(dt);updFx(dt);var k;
   if(shake>0)shake=Math.max(0,shake-40*dt);if(flash>0)flash-=dt; // Wackeln klingt auch auf Ergebnis- und Menübildschirmen ab
   satK+=(satT-satK)*Math.min(1,dt*2.5);
+  if(xm&&state==='win')xmFest(dt);
   if(trans){trans.t+=dt;if(trans.t>=trans.dur){skyN=trans.to;if(state!=='launch')setPl(skyN);trans=null;
     if(state==='clear'){var ac=accFor(SECT[skyN-1].hue),nx=document.getElementById('rNext'),cta=ov.querySelector('.pri');
       if(nx){nx.classList.remove('wait');nx.style.setProperty('--acc',ac);}if(cta)cta.style.setProperty('--acc',ac);
@@ -1771,6 +1895,7 @@ function updAmbient(dt){
   if(state==='clear'&&!trans&&skyN===lvl&&lvl<NL&&(!daily||daily.i<2)){clrT+=dt;if(clrT>1.2){trans={from:lvl,to:nextN(),dir:'y',s:1,t:0,dur:RM.matches?0.6:1.3};}}
   if(state==='launch'){launchT+=dt;warp=Math.min(1,launchT/0.55);
     P.x+=(W/2-P.x)*Math.min(1,dt*6);P.y+=(H-130-P.y)*Math.min(1,dt*5);
+    if(xm)xmTrail(dt,0);
     if(launchT>=0.7){var L=launchTo;launchTo=null;startLevel(L.n,L.mode);}
   }else{if(warp>0)warp=Math.max(0,warp-dt*1.6);
     if(!P.dead){P.x+=(shipT.x-P.x)*Math.min(1,dt*3);P.y+=(shipT.y-P.y)*Math.min(1,dt*3);}}
@@ -1791,7 +1916,7 @@ function drawEnemy(e){
   var c=e.flash>0?'#ffffff':(ECOL[e.t]||'#fff'),i;
   ctx.save();ctx.translate(e.x,e.y);
   switch(e.t){
-  case 'drone':ctx.fillStyle=c;poly([0,15,-13,-6,-6,-12,0,-5,6,-12,13,-6]);ctx.fill();ctx.fillStyle='#2a0a12';ctx.beginPath();ctx.arc(0,1,4,0,TAU);ctx.fill();break;
+  case 'drone':if(xm){xmFlake(e,c);break;}ctx.fillStyle=c;poly([0,15,-13,-6,-6,-12,0,-5,6,-12,13,-6]);ctx.fill();ctx.fillStyle='#2a0a12';ctx.beginPath();ctx.arc(0,1,4,0,TAU);ctx.fill();break;
   case 'weaver':ctx.fillStyle=c;poly([0,14,-15,0,-8,-10,0,-4,8,-10,15,0]);ctx.fill();ctx.fillStyle='#063324';ctx.fillRect(-3,-2,6,7);break;
   case 'fighter':ctx.fillStyle=c;poly([0,18,-8,4,-19,8,-17,-8,-6,-12,0,-6,6,-12,17,-8,19,8,8,4]);ctx.fill();ctx.fillStyle='#3b1d00';poly([0,10,-4,0,4,0]);ctx.fill();break;
   case 'kami':ctx.rotate(e.rot-Math.PI/2);ctx.fillStyle=c;poly([0,17,-10,-10,0,-4,10,-10]);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,3,2.5,0,TAU);ctx.fill();break;
@@ -1822,6 +1947,7 @@ function drawEnemy(e){
   ctx.restore();
 }
 function drawBoss(b){
+  if(b.kind===9){xmSnowman(b);return;}
   if(b.kind===4){var c4=b.flash>0?'#ffffff':'#ffd76a',r4=b.p4===3,p4=10+Math.sin(b.age*(r4?12:5))*3; // Die Krone: Zacken zeigen zum Spieler
     ctx.fillStyle=c4;ctx.fillRect(-100,-2,26,10);ctx.fillRect(74,-2,26,10);
     poly([-80,-30,-60,-48,60,-48,80,-30,72,6,46,20,32,46,16,22,0,42,-16,22,-32,46,-46,20,-72,6]);ctx.fill();
@@ -1892,11 +2018,12 @@ function drawPlayer(){
   var fl=icoM?0:1+P.thr*0.7;
   ctx.globalCompositeOperation='lighter';
   function flm(x,y,w,k){ctx.fillStyle='#ff8a2a';poly([x-w,y,x,y+(11+Math.random()*12)*fl*k,x+w,y]);ctx.fill();ctx.fillStyle='#fff3a0';poly([x-w/2,y,x,y+(5+Math.random()*6)*fl*k,x+w/2,y]);ctx.fill();}
-  if(P.sh===2){flm(-15,26,2.5,0.75);flm(15,26,2.5,0.75);} // Sternenflotte: der Antrieb sitzt am Ende der Gondeln
+  if(xm){} // Schlitten: kein Triebwerk, die Kufen streuen Goldfunken (xmTrail)
+  else if(P.sh===2){flm(-15,26,2.5,0.75);flm(15,26,2.5,0.75);} // Sternenflotte: der Antrieb sitzt am Ende der Gondeln
   else if(P.sh===1){flm(-7,19,3,0.55);flm(0,20,3.5,0.6);flm(7,19,3,0.55);} // Falke: breiter Antrieb hinten am Rumpf
   else flm(0,P.sh===3?19:13,P.sh===3?4:6,1);
   ctx.globalCompositeOperation='source-over';
-  if(P.sh){drawHull(P.sh,bk);ctx.restore();}else{
+  if(xm){xmSleigh(bk);ctx.restore();}else if(P.sh){drawHull(P.sh,bk);ctx.restore();}else{
   ctx.fillStyle='#d6ecff';poly([0,-21,7,-3,19,10,19,16,6,12,0,16,-6,12,-19,16,-19,10,-7,-3]);ctx.fill();
   if(ab>0.05){var sx=bk>0?-19:19,sg=ctx.createLinearGradient(sx,0,-sx*0.35,0); // weicher Schatten von der abgewandten Flügelspitze zur Mitte, ohne Kante
     sg.addColorStop(0,'rgba(11,40,70,'+(ab*0.6)+')');sg.addColorStop(1,'rgba(11,40,70,0)');ctx.fillStyle=sg;poly([0,-21,7,-3,19,10,19,16,6,12,0,16,-6,12,-19,16,-19,10,-7,-3]);ctx.fill();}
@@ -2042,16 +2169,16 @@ function render(){
     // Schüsse
     if(pb.length){ctx.lineCap='round';var ux,uy;
       for(var pd=0;pd<2;pd++){ // Schüsse als Striche entlang der Flugrichtung: Hof, dann heller Kern; Drohnenschüsse in Mint, kürzer
-        ctx.globalCompositeOperation='lighter';ctx.strokeStyle=pd?'rgba(77,255,184,.5)':'rgba(42,212,255,.45)';ctx.lineWidth=pd?4:5;ctx.beginPath();
+        ctx.globalCompositeOperation='lighter';ctx.strokeStyle=pd?'rgba(77,255,184,.5)':xm?'rgba(255,190,60,.5)':'rgba(42,212,255,.45)';ctx.lineWidth=pd?4:5;ctx.beginPath();
         for(i=0;i<pb.length;i++){b=pb[i];if(b.tp||!b.dr!==!pd)continue;ux=b.vx/740;uy=b.vy/740;ctx.moveTo(b.x-ux*5,b.y-uy*5);ctx.lineTo(b.x+ux*(pd?8:13),b.y+uy*(pd?8:13));}ctx.stroke();
-        ctx.globalCompositeOperation='source-over';ctx.strokeStyle=pd?'#d9ffef':'#e6fbff';ctx.lineWidth=pd?1.6:2;ctx.beginPath();
+        ctx.globalCompositeOperation='source-over';ctx.strokeStyle=pd?'#d9ffef':xm?'#fff6d0':'#e6fbff';ctx.lineWidth=pd?1.6:2;ctx.beginPath();
         for(i=0;i<pb.length;i++){b=pb[i];if(b.tp||!b.dr!==!pd)continue;ux=b.vx/740;uy=b.vy/740;ctx.moveTo(b.x-ux*3,b.y-uy*3);ctx.lineTo(b.x+ux*(pd?6:11),b.y+uy*(pd?6:11));}ctx.stroke();}
       ctx.lineCap='butt';
       for(i=0;i<pb.length;i++){b=pb[i];if(!b.tp)continue;ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,120,80,.45)';ctx.beginPath();ctx.arc(b.x,b.y,8,0,TAU);ctx.fill(); // Lenktorpedo: rot glühender Kern
         ctx.globalCompositeOperation='source-over';ctx.fillStyle='#ffd2b8';ctx.beginPath();ctx.arc(b.x,b.y,3.5,0,TAU);ctx.fill();}}
     for(i=0;i<eb.length;i++){b=eb[i];ctx.fillStyle=BCOL[b.c];ctx.beginPath();var br=b.r+1.5;
-      if(cfg.shapes&&b.c===1){br*=1.25;ctx.moveTo(b.x,b.y-br);ctx.lineTo(b.x+br,b.y);ctx.lineTo(b.x,b.y+br);ctx.lineTo(b.x-br,b.y);}       // Form zusätzlich zur Farbe: Raute
-      else if(cfg.shapes&&b.c===2){br*=1.3;ctx.moveTo(b.x,b.y+br);ctx.lineTo(b.x+br,b.y-br*0.8);ctx.lineTo(b.x-br,b.y-br*0.8);}             // Dreieck
+      if((cfg.shapes||xm)&&b.c===1){br*=1.25;ctx.moveTo(b.x,b.y-br);ctx.lineTo(b.x+br,b.y);ctx.lineTo(b.x,b.y+br);ctx.lineTo(b.x-br,b.y);}       // Form zusätzlich zur Farbe: Raute
+      else if((cfg.shapes||xm)&&b.c===2){br*=1.3;ctx.moveTo(b.x,b.y+br);ctx.lineTo(b.x+br,b.y-br*0.8);ctx.lineTo(b.x-br,b.y-br*0.8);}             // Dreieck
       else ctx.arc(b.x,b.y,br,0,TAU);ctx.fill();}
     ctx.fillStyle='#ffffff';ctx.beginPath();for(i=0;i<eb.length;i++){b=eb[i];ctx.moveTo(b.x+b.r*0.5,b.y);ctx.arc(b.x,b.y,b.r*0.5,0,TAU);}ctx.fill();
     for(i=0;i<sm.length;i++){var m=sm[i],ma=m.life/m.ml;ctx.globalAlpha=0.32*ma;ctx.fillStyle='#3a4052';ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,TAU);ctx.fill();}
@@ -2062,12 +2189,14 @@ function render(){
     ctx.lineCap='round';
     for(i=0;i<parts.length;i++){var p=parts[i];ctx.globalAlpha=Math.max(0,p.life/p.max);
       if(p.ln){ctx.strokeStyle=p.c;ctx.lineWidth=p.s;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*0.035,p.y-p.vy*0.035);ctx.stroke();}
+      else if(p.tw){ctx.fillStyle=p.c;var tw=p.s*(0.6+0.4*Math.sin(p.life*22));ctx.fillRect(p.x-tw*1.7,p.y-tw*0.28,tw*3.4,tw*0.56);ctx.fillRect(p.x-tw*0.28,p.y-tw*1.7,tw*0.56,tw*3.4);} // Funkelstern (Weihnachtsmodus)
       else{ctx.fillStyle=p.c;ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s);}}
     for(i=0;i<rings.length;i++){var r=rings[i],ra=Math.max(0,r.life/r.ml);ctx.globalAlpha=ra;ctx.strokeStyle=r.c;ctx.lineWidth=1+5*ra;ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,TAU);ctx.stroke();}
     ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
     ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='700 13px '+FONT;
     for(i=0;i<texts.length;i++){var t=texts[i];ctx.globalAlpha=Math.min(1,t.life*2);ctx.fillStyle=t.c;ctx.fillText(t.txt,Math.max(50,Math.min(W-50,t.x)),t.y);}
     ctx.globalAlpha=1;
+    if(xm&&state==='win')xmSnowDraw();
   }
   ctx.restore();
   if(state==='title'){ctx.fillStyle='rgba(3,6,13,.68)';ctx.fillRect(0,0,W,H);
@@ -2089,7 +2218,7 @@ function hud(){
   ctx.strokeStyle='rgba(127,227,255,.6)';ctx.lineWidth=1;ctx.strokeRect(10.5,12.5,132,14);
   ctx.font='700 10px '+FONT;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle='#bfeaff';ctx.fillText('WAFFE',10,38);
   for(i=0;i<5;i++){ctx.fillStyle=i<P.wl?'#4dffb8':'rgba(255,255,255,.18)';ctx.fillRect(58+i*11,33,8,10);}
-  ctx.fillStyle='#bfeaff';ctx.fillText('SEKTOR '+lvl,10,54);
+  ctx.fillStyle='#bfeaff';ctx.fillText(xm?'ZUM MOND':'SEKTOR '+lvl,10,54);
   if(P.sh===2||P.sh===3){var ql=P.sh===2?P.df:P.tj>0?P.tj/5:Math.min(1,P.flux/FLUX),rd=P.sh===2?P.df>=1:P.tj>0||P.flux>FLUX*0.85; // Deflektor bzw. Fluxkompensator
     ctx.fillStyle=rd?'#bff4ff':'#6c8aa0';ctx.fillText(P.sh===2?'DEFLEKTOR':(P.tj>0?'88 · ZEITSPRUNG':'FLUXKOMPENSATOR'),10,70);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(10,76,60,3);ctx.fillStyle=P.sh===3&&P.tj>0?'#ffd23d':'#bff4ff';ctx.fillRect(10,76,60*ql,3);}
   // Punkte
@@ -2169,7 +2298,7 @@ bMute.addEventListener('click',function(){initAudio();toggleMute();});
 bPause.innerHTML=ICO.pause;syncMute();applyCfg();
 function act(a){
   if(!a)return;initAudio();
-  if(/^(go|next|retry|resume|menu|title|press|newgame|sectors|dgo|l2go)$/.test(a)&&performance.now()-ovT<350)return; // Nachlauf-Eingaben aus dem Spiel abfangen
+  if(/^(go|next|retry|resume|menu|title|press|newgame|sectors|dgo|l2go|xback|xgo|xfree)$/.test(a)&&performance.now()-ovT<350)return; // Nachlauf-Eingaben aus dem Spiel abfangen
   if(/^st\d+$/.test(a))setSel(parseInt(a.slice(2),10));
   else if(a==='sp')setSel(sel-1);
   else if(a==='sn')setSel(sel+1);
@@ -2187,6 +2316,9 @@ function act(a){
   else if(a==='dgo')dailyStart();
   else if(a==='dcopy'){var sh=document.getElementById('dShare');if(sh){var ok2=function(){sh.textContent+=' (kopiert)';};try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(sh.textContent).then(ok2,function(){});}catch(e){}}}
   else if(a==='retry')launch(lvl,'retry');
+  else if(a==='xback')xmBack();
+  else if(a==='xgo')launch(1,'new');
+  else if(a==='xfree')xmLeave();
   else if(a==='resume')resume();
   else if(a==='menu')menu(true);
   else if(a==='help')openHelp();
@@ -2241,7 +2373,7 @@ function frame(t){
   if(state!=='play')padMenu(dt);
   render();requestAnimationFrame(frame);
 }
-resize();initStars();title();
+resize();initStars();if(xm)xmBoot();else title();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layoutShip();if(state==='menu'){P.x=shipT.x;P.y=shipT.y;}});
 
 // ---------- Selbsttest (nur lokal mit #test / #shotN) ----------
@@ -2296,6 +2428,7 @@ if(hash==='#test'){
   window.__labPerf=function(n,skip){fixSeed=20261203;demo=false;god=true;startLevel(n,'new');for(var q=0;q<skip;q++){bot(false);sim2();}
     var t0=performance.now(),k;for(k=0;k<300;k++){bot(false);sim2();}var t1=performance.now();for(k=0;k<300;k++)render();var t2=performance.now();
     return {simMsPerFrame:+((t1-t0)/300).toFixed(2),renderMsPerFrame:+((t2-t1)/300).toFixed(2),eb:eb.length,en:en.length};};
+  window.__labLive=function(g){god=!!g;if(state==='frozen')state='play';ui(true);requestAnimationFrame(frame);}; // nach einer Laborfunktion in Echtzeit weiterspielen
   window.__labL=function(n,g){var o=window.__lab;loop=2;var res=o(n,g);res.b5=b5St;res.loop=loop;return res;};
   window.__labThron=function(){loop=2;fixSeed=20261203;demo=false;god=true;startLevel(16,'new');en=[];waves=[];wavesDone=true;bossSpawned=true;var st=0;
     while(st<60*12){bot(false);sim2();st++;}state='frozen';render();var bb=null;for(var z=0;z<en.length;z++)if(en[z].t==='boss')bb=en[z];return bb&&{k:bb.kind,hp:bb.hp};};
