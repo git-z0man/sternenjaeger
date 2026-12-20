@@ -25,7 +25,7 @@ Die 8-Bit-Musik wird im Browser erzeugt (eigene Stücke für Menü, Sektorflug u
 
 ## Weihnachtsmodus
 
-Mit `?von=adventskalender` in der Adresse startet statt des Startbildschirms ein Weihnachtsflug: Türchen 24 des Adventskalenders schickt den Spieler so dem geflohenen Schneemann hinterher. Der Schlitten des Weihnachtsmanns kommt von unten ins Bild und fliegt durch den Mondorbit (die Wellen von Sektor 1, als Eiskristalle), am Ende wartet der Schneemann vor dem Mond und wirft Schneebälle. Der Schlitten fliegt und schießt wie der Sternenjäger; Steuerung und Wertung sind unverändert.
+Mit `?von=adventskalender` in der Adresse erscheint statt des Startbildschirms ein Weihnachtsflug: Türchen 24 des Adventskalenders schickt den Spieler so dem geflohenen Schneemann hinterher. Der Schlitten des Weihnachtsmanns kommt von unten ins Bild und wartet; ein Tipp auf „Losfliegen“ startet den Flug (dieser eine Tipp gibt auf dem iPhone auch Ton und Musik frei). Dann geht es durch den Mondorbit (die Wellen von Sektor 1, als Eiskristalle), am Ende wartet der Schneemann vor dem Mond und wirft Schneebälle. Der Schlitten fliegt und schießt wie der Sternenjäger; Steuerung und Wertung sind unverändert.
 
 - Stufe: Einsteiger. `&stufe=1` wählt Arcade, `&stufe=2` Veteran.
 - Der Modus gilt nur für diesen Seitenaufruf. Bestenliste, Bestwerte, Fortschritt und Replays bleiben unberührt; gespeichert wird allein ein eigener Bestwert des Weihnachtsflugs.

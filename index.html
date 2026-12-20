@@ -312,10 +312,15 @@ function persist(){try{localStorage.setItem('sternenjaeger',JSON.stringify(save)
 
 // ---------- Ton ----------
 var AC=null,master=null,sbus=null,nbuf=null,nbufB=null,duckUntil=0,lastShot=0;
-function wakeAudio(){ // iOS meldet nach dem App-Wechsel 'interrupted' statt 'suspended'; fortsetzen klappt nur nach einer Berührung
-  if(AC&&AC.state!=='running'&&AC.state!=='closed'){try{var q=AC.resume();if(q&&q.catch)q.catch(function(){});}catch(e){}}
+function wakeAudio(e){ // iOS meldet nach dem App-Wechsel 'interrupted' statt 'suspended'; fortsetzen klappt nur nach einer Berührung
+  if(AC&&AC.state!=='running'&&AC.state!=='closed'){try{var q=AC.resume();if(q&&q.catch)q.catch(function(){});}catch(e2){}
+    if(e&&/^(touchend|click|keydown)$/.test(e.type))unlockAudio();}
 }
-['pointerdown','touchend','keydown','mousedown'].forEach(function(ev){window.addEventListener(ev,wakeAudio,true);});
+function unlockAudio(){ // iOS gibt den Ton erst frei, wenn in einem Tipp (touchend, click) etwas abgespielt wird: ein stilles Sample genügt. Nur solange der Ton noch steht
+  if(!AC||AC.state==='running'||AC.state==='closed')return;
+  try{var s=AC.createBufferSource();s.buffer=AC.createBuffer(1,1,22050);s.connect(AC.destination);s.start(0);var q=AC.resume();if(q&&q.catch)q.catch(function(){});}catch(e){}
+}
+['pointerdown','touchend','click','keydown','mousedown'].forEach(function(ev){window.addEventListener(ev,wakeAudio,true);});
 ['pageshow','focus'].forEach(function(ev){window.addEventListener(ev,wakeAudio);});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)wakeAudio();});
 function initAudio(){
@@ -1167,25 +1172,29 @@ function pad2(n){return n<10?'0'+n:''+n;}
 // Bestenliste, Bestwerte, Fortschritt und Replays bleiben unberührt; der Modus führt nur einen eigenen Bestwert (save.xb).
 // Stufe: Einsteiger, wenn die Adresse nichts anderes sagt (&stufe=0, 1 oder 2 für Einsteiger, Arcade, Veteran).
 var XQ='';try{XQ=location.search||'';}catch(e){}
-var xm=/[?&]von=adventskalender(&|$)/.test(XQ),xmDif=+((/[?&]stufe=([012])(&|$)/.exec(XQ)||[0,0])[1]),xmIn=0,xmArr=false,xmFt=0,xmSnow=[];
-var XIN=1.6,XMY=64,XBACK='../adventskalender/',XCOL={drone:ECOL.drone,b:BCOL}; // XIN: Dauer der Ankunft, XMY: Höhe des Mondes beim Schneemann
+var xm=/[?&]von=adventskalender(&|$)/.test(XQ),xmDif=+((/[?&]stufe=([012])(&|$)/.exec(XQ)||[0,0])[1]),xmFt=0,xmSnow=[];
+var XMY=64,XBACK='../adventskalender/',XCOL={drone:ECOL.drone,b:BCOL}; // XMY: Höhe des Mondes beim Schneemann
 RAD.xs=['Er hat Eiskristalle hinter sich gestreut. Schieß dir den Weg frei.'];RAD.xb=['Da ist der Schneemann! Der EMP löscht seine Schneebälle.'];
 function bossK(){return xm?9:sect.boss;}
 function xmSkin(on){ECOL.drone=on?'#bfe6ff':XCOL.drone;BCOL=on?['#a8dcff','#6fc6ff','#c9bcff']:XCOL.b;} // Eisfarben für Kristalle und Schneebälle; die Formen je Geschossart sind im Modus immer an
-function xmBoot(){booted=true;xmSkin(true);xmArr=!RM.matches;startLevel(1,'new');} // ohne Startbildschirm und Schiffswahl: der Flug aus dem Kalender geht ohne Halt weiter
-function xmLevel(){ // am Ende von startLevel: der Mond als Ziel, der Auftrag statt der Sektorzeile, beim ersten Start die Ankunft
-  pl.n=lvl;pl.x=W/2;pl.r=150;pl.y=-70;
-  banner={txt:'HOL IHN DIR!',sub:'Der Schneemann ist auf dem Mond',t:2.6,col:'#ffd23d'};
-  if(xmArr){xmArr=false;xmIn=XIN;P.y=P.py=H+70;P.inv+=XIN;startDelay+=XIN;banner.t=3.3;warp=1;} // banner.t über 2,6: die Zeile erscheint erst, wenn der Schlitten im Bild ist
+function xmBoot(){ // statt Startbildschirm und Schiffswahl ein einziger Knopf: Der Schlitten kommt von unten ins Bild, so wie er im Kalender abgehoben hat, und wartet.
+  // Der Knopf muss sein: Erst sein Tipp (click) gibt auf dem iPhone den Ton frei; eine Berührung des Spielfelds allein reicht dafür nicht.
+  booted=true;xmSkin(true);state='xstart';ui(false);setAcc(1);xmPl();
+  showOv('<div class="scene" role="dialog" aria-modal="true" aria-labelledby="xT"><div class="low">'+
+    '<h1 class="sec" id="xT"><span class="num">24</span><span class="nm">Hol ihn dir!</span></h1>'+
+    '<p class="meta">Der Schneemann ist auf den Mond geflohen. Flieg ihm mit dem Schlitten nach.</p>'+
+    '<div class="slot" aria-hidden="true"></div><div class="acts first"><button class="pri" data-a="xgo">Losfliegen</button></div></div></div>',true);
+  P.x=shipT.x;P.y=RM.matches?shipT.y:H+70;P.px=P.x;P.py=P.y;
 }
-function xmArrive(dt){ // Ankunft: der Schlitten kommt von unten ins Bild, so wie er im Kalender abgehoben hat, und bremst auf seinen Platz; erst dann steuert der Spieler
-  xmIn-=dt;var k=Math.max(0,xmIn/XIN);P.x=W/2;P.y=H-130+200*k*k*k;P.cd=Math.max(P.cd,0.12);warp=Math.max(warp,k*0.9);
+function xmPl(){pl.n=1;pl.x=W/2;pl.r=150;pl.y=-70;} // der Mond als Ziel: mittig, oben angeschnitten
+function xmLevel(){ // am Ende von startLevel: der Mond als Ziel, der Auftrag statt der Sektorzeile
+  xmPl();banner={txt:'HOL IHN DIR!',sub:'Der Schneemann ist auf dem Mond',t:2.6,col:'#ffd23d'};
 }
 function xmMoon(dt){ // der Mond schiebt sich mit jeder Welle weiter von oben ins Bild; beim Schneemann steht er hinter ihm
   var k=wavesDone?1:waves.length?waveIdx/waves.length:0,ty=-70+k*(XMY+70);pl.x=W/2;pl.r=150;pl.y+=(ty-pl.y)*Math.min(1,dt*0.6);
 }
-function xmTrail(dt,vx){ // Goldspur: beide Kufen streuen Funkelsterne, mehr bei Schub und bei der Ankunft
-  var n=(0.45+Math.max(0,P.thr)*0.35+(xmIn>0?0.4:0))*dt*60,i;
+function xmTrail(dt,vx){ // Goldspur: beide Kufen streuen Funkelsterne, mehr bei Schub
+  var n=(0.45+Math.max(0,P.thr)*0.35)*dt*60,i;
   for(i=-1;i<=1;i+=2)if(parts.length<400&&Math.random()<n)parts.push({x:P.x+i*14.5+(Math.random()-0.5)*3,y:P.y+21,vx:(Math.random()-0.5)*30-vx*0.12,vy:130+Math.random()*90+Math.max(0,P.thr)*90,
     life:0.35+Math.random()*0.45,max:0.6,c:Math.random()<0.65?'#ffd23d':Math.random()<0.5?'#fff3c0':'#ffffff',s:1.5+Math.random()*1.5,tw:Math.random()<0.7?1:0});
 }
@@ -1787,7 +1796,6 @@ function update(dt){
     else if(useMouse&&mouseT){dx=mouseT.x-P.x;dy=mouseT.y-P.y;d=Math.sqrt(dx*dx+dy*dy);var stp=950*SHIP[P.sh].sp*dt;
       if(d<=stp){P.x=mouseT.x;P.y=mouseT.y;}else{P.x+=dx/d*stp;P.y+=dy/d*stp;}}
     P.x=Math.max(16,Math.min(W-16,P.x));P.y=Math.max(70,Math.min(H-26,P.y));
-    if(xmIn>0)xmArrive(dt);
     if(rpPlay){var rb=rpPlay.q.b;if(rpPlay.bi<rb.length&&rb[rpPlay.bi]===rpPlay.i){rpPlay.bi++;P.bq=1;}if(!rpStep())return;}
     else{if(rec){P.x=Math.round(P.x*8)/8;P.y=Math.round(P.y*8)/8;if(P.bq)rec.b.push(rec.d.length>>1);recStep();}} // gerastert, damit Live und Replay gleich rechnen
     if(P.bq){P.bq=0;doBomb();}
@@ -2297,7 +2305,7 @@ function syncMute(){
 bMute.addEventListener('click',function(){initAudio();toggleMute();});
 bPause.innerHTML=ICO.pause;syncMute();applyCfg();
 function act(a){
-  if(!a)return;initAudio();
+  if(!a)return;initAudio();unlockAudio();
   if(/^(go|next|retry|resume|menu|title|press|newgame|sectors|dgo|l2go|xback|xgo|xfree)$/.test(a)&&performance.now()-ovT<350)return; // Nachlauf-Eingaben aus dem Spiel abfangen
   if(/^st\d+$/.test(a))setSel(parseInt(a.slice(2),10));
   else if(a==='sp')setSel(sel-1);
@@ -2357,7 +2365,7 @@ function resize(force){
   stage.style.width=Math.floor(W*scale)+'px';stage.style.height=Math.floor(H*scale)+'px';stage.style.setProperty('--u',scale.toFixed(4));
   cv.width=Math.floor(W*scale*dpr);cv.height=Math.floor(H*scale*dpr);
   P.y=Math.min(P.y,H-26);
-  if(state!=='play'){if(pl.n)setPl(pl.n);layoutShip();if(state==='title')layoutDemo();if(state==='menu'){P.x=shipT.x;P.y=shipT.y;}}
+  if(state!=='play'){if(pl.n&&!xm)setPl(pl.n);layoutShip();if(state==='title')layoutDemo();if(state==='menu'){P.x=shipT.x;P.y=shipT.y;}}
 }
 window.addEventListener('resize',function(){resize();});
 // Fester Zeitschritt: Die Simulation rechnet immer in 1/120 s, unabhängig von der Bildrate (Grundlage für gleiche Läufe und Replays).
